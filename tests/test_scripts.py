@@ -78,6 +78,26 @@ class InventoryTests(unittest.TestCase):
         self.assertIn("`mlmodelc`", text)
 
 
+class ArchDetectionTests(unittest.TestCase):
+    def test_container_names_the_chip(self) -> None:
+        import inspect_metadata
+
+        self.assertEqual(inspect_metadata.path_arch_variant("/x/MLModels/CVM-H13"), "H13")
+        self.assertEqual(inspect_metadata.path_arch_variant("/x/H17.bundle/"), "H17")
+        self.assertEqual(inspect_metadata.path_arch_variant("/x/model.H14.espresso.hwx"), "H14")
+        self.assertIsNone(inspect_metadata.path_arch_variant("/x/U2Head.mlmodelc"))
+
+    def test_summary_counts_container_level_chip(self) -> None:
+        tmp = tempfile.mkdtemp(prefix="siriai-arch-")
+        inventory = os.path.join(tmp, "inv.tsv")
+        write(inventory, TSV_HEADER
+              + "other\t/x/MLModels/CVM-H13\t10\t3\t\tnow\n")
+        metadata = {"entries": [{"path": "/x/MLModels/CVM-H13", "arch_variant": "H13"}]}
+        summary = analyze_inventory.summarize(
+            analyze_inventory.read_tsv(inventory), metadata)
+        self.assertEqual(summary["arch_variant_histogram"].get("H13"), 1)
+
+
 class CompareTests(unittest.TestCase):
     def test_normalise_key_ignores_machine_prefix(self) -> None:
         left = compare_models.normalise_key("/System/Library/A/Foo.framework/Bar.mlmodelc")

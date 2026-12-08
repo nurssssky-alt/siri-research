@@ -64,34 +64,62 @@ def run_tool(name: str, timeout: int = 300) -> Dict[str, Any]:
 
 
 def parse_availability(text: str) -> Dict[str, Any]:
-    """Extract the asset/language matrix from modelcatalogdump output."""
-    result: Dict[str, Any] = {"headers": [], "rows": {}, "ready_anywhere": []}
+    """Extract the asset/language matrix from modelcatalogdump output.
+
+    The tool prints one table per use case, and the tables have different
+    widths: some are per language, some are a single ``(all)`` column, and some
+    are key/value listings. Counting the status glyphs per row is independent
+    of the table shape and therefore the only robust summary.
+    """
+    result: Dict[str, Any] = {
+        "headers": [], "rows": {}, "ready_anywhere": [], "use_cases": {},
+    }
+    current_header: List[str] = []
     for line in text.splitlines():
         stripped = line.strip()
         if stripped.startswith("┃") and "Required Resource Name" in stripped:
             cells = [cell.strip() for cell in stripped.strip("┃").split("┃")]
-            result["headers"] = cells[1:]
+            if len(cells) - 1 > len(result["headers"]):
+                result["headers"] = cells[1:]
+            current_header = cells[1:]
+            continue
+        if stripped.startswith("Availability for "):
+            result["use_cases"][stripped[len("Availability for "):].rstrip(":")] = []
+            continue
+        if result["use_cases"] and ("ready for" in stripped) and stripped.startswith("*"):
+            name = list(result["use_cases"])[-1]
+            result["use_cases"][name].append(stripped)
             continue
         match = AVAILABILITY_RE.match(line)
         if not match:
             continue
         name = match.group(2)
-        if name in {"com.apple.Settings.AppleIntelligence"}:
+        if name == "com.apple.Settings.AppleIntelligence":
             continue
-        rest = line.strip().strip("│").strip()
-        cells = [cell.strip() for cell in rest.split("│")]
-        if len(cells) < 2:
+        marks = [glyph for glyph in line if glyph in "✅❌⚪️✳️🟢"]
+        if not marks:
             continue
-        marks = [cell for cell in cells[1:]]
-        if "✅" in marks:
-            result["ready_anywhere"].append(name)
-        result["rows"][name] = {
-            "marks": marks,
+        entry = {
             "downloaded": marks.count("✅"),
             "not_fetchable": marks.count("❌"),
-            "not_required": len(marks) - marks.count("✅") - marks.count("❌"),
+            "not_required": marks.count("⚪"),
+            "columns": len(current_header) or None,
         }
+        # The same asset can appear in several use-case tables; keep the widest
+        # observation (a per-language table beats a one-column "(all)" table).
+        previous = result["rows"].get(name)
+        if previous and previous["columns"] and entry["columns"]:
+            if previous["columns"] >= entry["columns"]:
+                continue
+        if entry["downloaded"]:
+            result["ready_anywhere"].append(name)
+        result["rows"][name] = entry
     result["asset_count"] = len(result["rows"])
+    result["ready_anywhere"] = sorted(set(result["ready_anywhere"]))
+    result["use_cases_ready"] = sorted(
+        name for name, lines in result["use_cases"].items()
+        if any(line.startswith("* ✅") for line in lines))
+    result["use_case_count"] = len(result["use_cases"])
     return result
 
 

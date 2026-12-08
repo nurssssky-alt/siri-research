@@ -83,8 +83,11 @@ def gather_variants(rows: Iterable[Dict[str, str]],
 
     if metadata:
         for entry in metadata.get("entries", []):
+            key = entry["path"].rstrip("/")
+            own = entry.get("arch_variant")
+            if own:
+                variants[key].add(own)
             for variant in entry.get("arch_variants", []) or []:
-                key = entry["path"].rstrip("/")
                 name = variant.get("variant")
                 if name:
                     variants[key].add(name)

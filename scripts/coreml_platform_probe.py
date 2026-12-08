@@ -104,6 +104,59 @@ def build_probe_model(workdir: str) -> Dict[str, Any]:
     return {"status": "ok", "mlpackage": package, "coremltools": ct.__version__}
 
 
+# Models that ship with macOS and can be loaded by Core ML. They are copied
+# (never modified in place) so Core ML can write its specialisation next to the
+# copy. An ML Program container (one with ``model.mil``) is preferred, because
+# only ML Programs are specialised per ANE platform.
+SYSTEM_MODEL_CANDIDATES = (
+    "/System/Library/DuetExpertCenter/Assets/Assets.bundle/AssetData",
+    "/System/Library/Frameworks/SoundAnalysis.framework/Versions/A/Resources",
+    "/System/Library/PrivateFrameworks/TextRecognition.framework/Versions/A/Resources",
+    "/System/Library/PrivateFrameworks/VoiceActions.framework/Versions/A/Resources",
+)
+
+
+def _is_mlprogram(path: str) -> bool:
+    return os.path.isdir(path) and os.path.exists(os.path.join(path, "model.mil"))
+
+
+def find_system_model() -> Optional[str]:
+    """A loadable ``.mlmodelc`` from the system, preferring an ML Program."""
+    best: Optional[str] = None
+    for root in SYSTEM_MODEL_CANDIDATES:
+        if not os.path.isdir(root):
+            continue
+        for base, dirs, _files in os.walk(root):
+            for name in sorted(dirs):
+                if not name.endswith(".mlmodelc"):
+                    continue
+                candidate = os.path.join(base, name)
+                if _is_mlprogram(candidate):
+                    return candidate
+                best = best or candidate
+            if base.count(os.sep) - root.count(os.sep) > 3:
+                dirs[:] = []
+    return best
+
+
+def copy_system_model(workdir: str, report: Dict[str, Any]) -> Optional[str]:
+    """Copy a shipped model into the work directory and return the copy."""
+    source = find_system_model()
+    report["system_model_source"] = source
+    if not source:
+        return None
+    target = os.path.join(workdir, os.path.basename(source))
+    try:
+        if os.path.isdir(source):
+            shutil.copytree(source, target, symlinks=False)
+        else:
+            shutil.copy2(source, target)
+    except OSError as exc:
+        report["system_model_copy_error"] = str(exc)
+        return None
+    return target
+
+
 def existing_platform_bundles(model_path: str) -> List[Dict[str, Any]]:
     results: List[Dict[str, Any]] = []
     for root, dirs, _files in os.walk(model_path):
@@ -146,25 +199,33 @@ def main() -> int:
 
     compiler = find_coremlcompiler()
     report["coremlcompiler"] = compiler
-    if not compiler:
+    package = report["steps"]["build"].get("mlpackage")
+    if package and not compiler:
         report["status"] = "no-coremlcompiler"
         _write(args.output, report)
         return 0
 
     compiled_dir = os.path.join(workdir, "compiled")
     os.makedirs(compiled_dir, exist_ok=True)
-    package = report["steps"]["build"].get("mlpackage")
-    if not package:
-        report["status"] = "no-model"
-        _write(args.output, report)
-        return 0
 
-    compile_result = run([compiler, "compile", package, compiled_dir])
-    report["steps"]["compile"] = compile_result
-    modelc = os.path.join(compiled_dir, os.path.basename(package).replace(".mlpackage", ".mlmodelc"))
-    report["mlmodelc"] = modelc if os.path.exists(modelc) else None
-    if not report["mlmodelc"]:
-        report["status"] = "compile-failed"
+    modelc: Optional[str] = None
+    if package:
+        compile_result = run([compiler, "compile", package, compiled_dir])
+        report["steps"]["compile"] = compile_result
+        candidate = os.path.join(
+            compiled_dir, os.path.basename(package).replace(".mlpackage", ".mlmodelc"))
+        if os.path.exists(candidate):
+            modelc = candidate
+    else:
+        # coremltools could not build the probe. Fall back to a model that the
+        # system already ships, copied into a writable directory so that Core ML
+        # can specialise it in place. This keeps the experiment available even
+        # on a Python version without coremltools wheels.
+        modelc = copy_system_model(workdir, report)
+
+    report["mlmodelc"] = modelc
+    if not modelc:
+        report["status"] = "no-model"
         _write(args.output, report)
         return 0
 

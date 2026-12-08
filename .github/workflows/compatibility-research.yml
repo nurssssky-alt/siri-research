@@ -66,14 +66,23 @@ jobs:
       - name: Install coremltools
         run: |
           set -uo pipefail
-          python3 -m venv /tmp/cml
+          # coremltools ships native libraries only for some CPython ABIs: the
+          # newest tested interpreter is 3.13. The image default is newer and
+          # fails with "BlobWriter not loaded", so pick an older one explicitly.
+          PY=""
+          for candidate in python3.13 python3.12 python3.11 python3; do
+            if command -v "$candidate" >/dev/null 2>&1; then PY="$candidate"; break; fi
+          done
+          echo "using $PY ($($PY -V 2>&1))" | tee results/system-info/coremltools-install.txt
+          "$PY" -m venv /tmp/cml
           /tmp/cml/bin/python -m pip install --quiet --upgrade pip
           /tmp/cml/bin/python -m pip install --quiet coremltools \
             >> results/system-info/coremltools-install.txt 2>&1 \
             && echo "coremltools installed" || echo "coremltools install failed"
-          /tmp/cml/bin/python -c "import coremltools; print(coremltools.__version__)" \
+          /tmp/cml/bin/python -c "from coremltools.libmilstoragepython import BlobWriter; \
+            print('native BlobWriter ok')" \
             >> results/system-info/coremltools-install.txt 2>&1 || true
-          cat results/system-info/coremltools-install.txt | tail -5
+          tail -5 results/system-info/coremltools-install.txt
 
       - name: E5 platform probe
         run: |

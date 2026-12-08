@@ -113,9 +113,11 @@ while IFS= read -r path; do
   if [ -d "$path" ]; then
     size_kib=$(du -sk "$path" 2>/dev/null | awk '{print $1}')
     file_count=$(find "$path" -type f 2>/dev/null | wc -l | tr -d ' ')
+    # Three naming schemes carry the chip: H13.bundle, CVM-H13/, model.H13.espresso.hwx
     variants=$(ls -1 "$path" 2>/dev/null \
+      | sed -e 's/^CVM-//' -e 's/^model\.//' -e 's/\.espresso\.hwx$//' -e 's/\.hwx$//' \
       | grep -E '^(H[0-9]+[A-Za-z]?|universal|jit|intel|M[0-9]+)(\.bundle)?$' \
-      | paste -sd, -)
+      | sed 's/\.bundle$//' | sort -u | paste -sd, -)
   else
     size_bytes=$(stat -f '%z' "$path" 2>/dev/null)
     size_kib=$(( ${size_bytes:-0} / 1024 ))

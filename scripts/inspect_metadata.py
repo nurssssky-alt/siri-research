@@ -24,6 +24,22 @@ import sys
 from typing import Any, Dict, Iterable, List, Optional
 
 ARCH_VARIANT_RE = re.compile(r"^(H[0-9]+[A-Za-z]?|universal|jit|intel|M[0-9]+)(\.bundle)?$")
+# model.H13.espresso.hwx, H13.e5, ...
+HWX_ARCH_RE = re.compile(r"^(?:model\.)?(H[0-9]+[A-Za-z]?|M[0-9]+|universal|jit)(?:\.espresso)?\.hwx$")
+
+
+def espresso_weight_names(path: str, limit: int = 8) -> List[str]:
+    """Names of Espresso weight files directly inside a chip directory."""
+    names: List[str] = []
+    try:
+        for entry in sorted(os.listdir(path)):
+            if entry.endswith((".hwx", ".e5")):
+                names.append(entry)
+            if len(names) >= limit:
+                break
+    except OSError:
+        pass
+    return names
 
 # Property list keys that describe a model or an asset without exposing content.
 PLIST_INTEREST = (
@@ -115,23 +131,56 @@ def read_small_text(path: str, limit: int = 4000) -> str:
         return "<unreadable>"
 
 
+def path_arch_variant(path: str) -> Optional[str]:
+    """Chip named by the container or file itself (``CVM-H13``, ``model.H13.*``)."""
+    name = os.path.basename(path.rstrip("/"))
+    for candidate in (name, name.split("-")[-1]):
+        match = ARCH_VARIANT_RE.match(candidate)
+        if match:
+            return match.group(1)
+    match = HWX_ARCH_RE.match(name)
+    return match.group(1) if match else None
+
+
 def arch_variants(path: str) -> List[Dict[str, Any]]:
-    """Collect architecture sub-bundles (H13.bundle, universal.bundle, ...)."""
+    """Collect architecture sub-bundles (H13.bundle, universal.bundle, ...).
+
+    Three naming schemes are used by shipping containers:
+
+    * ``H13.bundle`` - one directory per chip inside a ``.mlmodelc``;
+    * ``CVM-H13/model.espresso.hwx`` - a chip directory with Espresso weights
+      (``AppleDepth.framework``);
+    * ``model.H13.espresso.hwx`` - the chip in the file name
+      (``TextRecognition.framework``).
+    """
     found: List[Dict[str, Any]] = []
     try:
         names = sorted(os.listdir(path))
     except OSError:
         return found
     for name in names:
+        full = os.path.join(path, name)
         match = ARCH_VARIANT_RE.match(name)
         if not match:
+            match = ARCH_VARIANT_RE.match(name.split("-")[-1])
+        if not match:
+            file_match = HWX_ARCH_RE.match(name)
+            if file_match:
+                found.append({
+                    "variant": file_match.group(1),
+                    "bundle": name,
+                    "bytes": os.lstat(full).st_size if os.path.exists(full) else 0,
+                    "e5_files": [],
+                    "naming": "espresso-weight-file",
+                })
             continue
-        full = os.path.join(path, name)
         variant = {
             "variant": match.group(1),
             "bundle": name,
             "bytes": dir_bytes(full) if os.path.isdir(full) else os.lstat(full).st_size,
         }
+        if os.path.isdir(full):
+            variant["espresso_weights"] = espresso_weight_names(full)
         variant["e5_files"] = []
         for root, _dirs, files in os.walk(full):
             for filename in files:
@@ -217,6 +266,11 @@ def inspect_row(row: Dict[str, str]) -> Dict[str, Any]:
         "file_count": int(row.get("file_count") or 0),
         "mtime": row.get("mtime_iso"),
     }
+
+    # The container itself can name the chip (``CVM-H13``, ``model.H13...``).
+    own = path_arch_variant(path)
+    if own:
+        item["arch_variant"] = own
 
     if os.path.isdir(path):
         variants = arch_variants(path)
