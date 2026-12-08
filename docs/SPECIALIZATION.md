@@ -145,6 +145,17 @@ sits inside the `"main_ane"` segment descriptor. In other words: **for a given
 model, Apple compiles essentially one graph per ANE family, and the phone and
 the Mac variant of that family receive byte-identical graph bodies.**
 
+## The descriptor itself is one byte apart
+
+The `<PLATFORM>.e5` files of one container are the same size and, compared
+pairwise, differ in **exactly one byte**, at offset `0x1718` — the SoC field.
+That holds for `H16` vs `H16G`, `H17` vs `H17G`, and even for `H16` vs `H17`.
+So the descriptor is a per-graph document that names its chip, not a per-chip
+compilation of anything.
+
+`jit.e5` is shorter (4016 vs 5920 bytes) and reads `0x0100` in that field: it is
+not a chip.
+
 ## What this does and does not establish
 
 Proven by artifact inspection:

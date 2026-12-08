@@ -135,7 +135,7 @@ of metadata.
 | The target chip list of a payload is recorded by Apple inside the artifact | **proven** | `.e5` keeps `espressoc ... --e5-platforms H13,…,jit`; see `SPECIALIZATION.md` |
 | A phone chip is stored as `H16`, its non-phone sibling as `H13G`, `H16G` | **proven** | the requested list and the produced directory names of four containers |
 | The compiled graph is per *family*: phone and Mac variants of one family differ by 0.0115 %, neighbouring families by 40 %+ | **measured** | `H16`/`H16G`, `H17`/`H17G` byte comparison, `results/specialization/graph-diff.md` |
-| `H13` = A14-generation phone ANE, `H13G` = M1-generation desktop ANE | **high-confidence inference** | Espresso chip table pairs phone SoC ids with `h13*` names; letters are documented as distinct chips; ANE architecture enum has `H13E` and `H13GE`; both read the same graph-header generation number `4` |
+| `H13` = A14 (t8101), `H13G` = M1 (t8103) | **proven** | each `.e5` descriptor carries its SoC: `H13` → 0x8101 = t8101 = A14, `H13G` → 0x8103 = t8103 = M1, `H16` → t8130 = A17 Pro, `H16G` → t8132 = M4 |
 | An M1-compiled `H13G` graph executes correctly on an A14 ANE | **not contradicted, still unmeasured on hardware** | same family, same generation number, graph bodies equal within 0.0115 % for the families that could be compared; the H13/H13G pair itself was never in one container |
 | Apple Intelligence models are downloadable on an A14 device | **refuted for the observed case** | the device received an H17-only payload; catalogue readiness is per device class |
 | Linwood/Siri AI features are enabled on A14 | **refuted** | `_siriLinwoodSupported: 0` on the device |
