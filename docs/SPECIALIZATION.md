@@ -129,7 +129,10 @@ observed ordering, not a specification.
 ## How much really differs between two chips
 
 Byte comparison of the same payload across platforms
-(`results/specialization/graph-diff.md`), 22 MiB graphs:
+(`results/specialization/graph-diff.md`), 22 MiB graphs. Values below are from
+the image-captioning decoder container; the same pairs in the bridge container
+differ by less (1.65 %–18.7 %), because a smaller share of that graph runs on
+the ANE at all.
 
 | pair | relation | differing bytes |
 | --- | --- | ---: |
@@ -147,6 +150,12 @@ the file — the segment name table and a length field. The first differing byte
 sits inside the `"main_ane"` segment descriptor. In other words: **for a given
 model, Apple compiles essentially one graph per ANE family, and the phone and
 the Mac variant of that family receive byte-identical graph bodies.**
+
+That claim is exactly as strong as the pairs it rests on. `H16`/`H16G` and
+`H17`/`H17G` were compared; `H13`/`H13G` were not, because no container here
+ships both. The generalisation to H13 is the one extrapolation in this
+document, and it is why the remaining experiment in
+[`NEXT_STEPS.md`](NEXT_STEPS.md) matters.
 
 ## The descriptor itself is one byte apart
 
