@@ -103,6 +103,9 @@ M1 Mac are the same ANE family, one product line apart.
 
 The mapping of `t` numbers to products is public Apple SoC numbering; the
 pairing of each number with a platform name here is read from the artifacts.
+Only the first two rows are load-bearing for this repository (`t8101` = the
+A14 in the phone under investigation, `t8103` = the M1 that compiles the models
+in question); the rest are listed for completeness.
 
 ## The ANE generation number is inside the graph header
 
