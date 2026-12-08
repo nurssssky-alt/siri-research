@@ -106,6 +106,27 @@ jobs:
               > results/apple-intelligence/modelcatalogdump.missing.txt
           fi
 
+      - name: Per-chip specialisation bundles on this host
+        run: |
+          set -uo pipefail
+          # macOS is expected to ship none: the four known containers live in
+          # the iOS simulator runtime, which a runner may not have. Recording
+          # the empty list is the point.
+          find /System/Library /Library -name "model.specialization.bundle" 2>/dev/null \
+            | head -20 > results/platform-probe/specialization-containers.txt || true
+          while read -r spec; do dirname "$spec"; done \
+            < results/platform-probe/specialization-containers.txt \
+            > results/platform-probe/specialization-models.txt || true
+          if [ -s results/platform-probe/specialization-models.txt ]; then
+            python3 scripts/inspect_specialization.py \
+              $(cat results/platform-probe/specialization-models.txt | tr '\n' ' ') \
+              -o results/platform-probe/specialization.json \
+              --markdown results/platform-probe/specialization.md || true
+          else
+            echo "no model.specialization.bundle on this image" \
+              | tee results/platform-probe/specialization.md
+          fi
+
       - name: Sanitize artefacts
         if: always()
         run: python3 scripts/sanitize_results.py results --report results/sanitization.json
