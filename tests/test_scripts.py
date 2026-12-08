@@ -195,3 +195,62 @@ class ScriptSmokeTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SpecializationTests(unittest.TestCase):
+    """The per-chip bundle inspector works on synthetic trees only."""
+
+    def setUp(self) -> None:
+        import inspect_specialization
+
+        self.module = inspect_specialization
+        self.root = tempfile.mkdtemp(prefix="siriai-spec-")
+        self.container = os.path.join(self.root, "Foo.mlmodelc")
+        self.spec = os.path.join(self.container, "model.specialization.bundle")
+        # Bodies are large and nearly identical: same-family bundles differ in
+        # a couple of bytes, exactly as the shipping artifacts do.
+        for platform, tail in (("H13", b"\x01\x02"), ("H13G", b"\x01\x03"),
+                               ("jit", b"\x01\x04")):
+            bundle = os.path.join(self.spec, "%s.bundle" % platform)
+            os.makedirs(os.path.join(bundle, "main_ane"))
+            body = (b"\xce\xfa\xef\xbe\x80\x00\x00\x00" + b"\x04\x00\x00\x00"
+                    + b"\x00" * 4088 + tail)
+            with open(os.path.join(bundle, "main_ane", "model.hwx"), "wb") as fh:
+                fh.write(body)
+            with open(os.path.join(bundle, "%s.e5" % platform), "wb") as fh:
+                fh.write(b"padding\x00espressoc_host -i model.mil -o out"
+                         b" --e5-platforms H13,H13G,jit --e5-compute-units cpu,ane\x00"
+                         b"false\x00on-device-compilation\x003525.1.1\x00espressoc-version\x00")
+
+    def test_container_is_described(self) -> None:
+        document = self.module.inspect_container(self.container)
+        self.assertTrue(document["specialization_bundle"])
+        self.assertEqual(document["platforms"], ["H13", "H13G", "jit"])
+
+    def test_layout_dword_is_read_from_the_graph(self) -> None:
+        document = self.module.inspect_container(self.container)
+        for variant in document["variants"]:
+            self.assertEqual(variant["graph_header"]["layout_dword"], 4)
+            self.assertEqual(variant["graph_header"]["magic_hex"], "cefaefbe")
+
+    def test_build_command_yields_the_target_platforms(self) -> None:
+        path = os.path.join(self.spec, "H13.bundle", "H13.e5")
+        info = self.module.build_info(path)
+        self.assertEqual(info["e5_platforms"], ["H13", "H13G", "jit"])
+        self.assertEqual(info["e5_compute_units"], ["cpu", "ane"])
+        self.assertIs(info["on_device_compilation"], False)
+        self.assertEqual(info["espressoc_version"], "3525.1.1")
+
+    def test_same_family_payloads_are_reported_as_nearly_equal(self) -> None:
+        rows = self.module.diff_platforms(self.container)
+        pair = {(row["left"], row["right"]): row for row in rows}
+        close = pair[("H13", "H13G")]
+        self.assertGreater(close["differing_bytes"], 0)
+        self.assertLess(close["differing_percent"], 1.0)
+        self.assertEqual(close["payload"], "main_ane/model.hwx")
+
+    def test_markdown_is_generated(self) -> None:
+        rows = self.module.diff_platforms(self.container)
+        text = self.module.render_diff_markdown(rows, "Diff")
+        self.assertIn("# Diff", text)
+        self.assertIn("`main_ane/model.hwx`", text)

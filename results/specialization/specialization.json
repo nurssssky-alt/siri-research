@@ -1,0 +1,3081 @@
+{
+  "containers": [
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/text_md7_6bit_ctx_512_77.mlmodelc",
+      "exists": true,
+      "specialization_bundle": true,
+      "top_level": [
+        "analytics",
+        "coremldata.bin",
+        "metadata.json",
+        "model.specialization.bundle"
+      ],
+      "variants": [
+        {
+          "platform": "H13",
+          "bytes": 73458352,
+          "file_count": 4,
+          "roles": [
+            "bnns-ir",
+            "e5-bundle-payload",
+            "espresso-ane-graph"
+          ],
+          "build": {
+            "compilation_command": "/AppleInternal/Library/BuildRoots/4~CNp5ugAhNhlim9NU-gtH_CTv0fehj-fetAgTajM/Applications/Xcode.app/Contents/Developer/Toolchains/iOS26.5.xctoolchain/usr/local/bin/espressoc_host -i /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Sources/CoreSceneUnderstanding_Sim/resources/models/SystemSearch/v7.0.0/text_md7_6bit_ctx_512_77.mlmodelc/model.mil -o /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Binaries/CoreSceneUnderstanding_Sim/install/Symbols/BuiltProducts/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/text_md7_6bit_ctx_512_77.mlmodelc/model.specialization.bundle --e5-platforms H13,H14,H15,H16,H17,H18P,jit --e5-compute-units cpu,ane --mil-entry-points main_ctx_512,main_ctx_77 --ane-options InputAndConstantCaching=YES,EnableMILConstantCoalescing=YES",
+            "e5_platforms": [
+              "H13",
+              "H14",
+              "H15",
+              "H16",
+              "H17",
+              "H18P",
+              "jit"
+            ],
+            "e5_compute_units": [
+              "cpu",
+              "ane"
+            ],
+            "ane_options": [
+              "InputAndConstantCaching=YES",
+              "EnableMILConstantCoalescing=YES"
+            ],
+            "mil_entry_points": [
+              "main_ctx_512",
+              "main_ctx_77"
+            ],
+            "on_device_compilation": false,
+            "espressoc_version": "3525.1.1",
+            "ane_host_compiler_version": "9.509.0",
+            "mil_host_version": "3520.4.1"
+          },
+          "graph_header": {
+            "magic_hex": "cefaefbe",
+            "layout_dword": 4,
+            "head_hex": "cefaefbe800000000400000002000000"
+          },
+          "has_ane_graph": true,
+          "has_e5_payload": true,
+          "has_ml_program": false,
+          "has_bnns_ir": true,
+          "deferred_compilation": false,
+          "payloads": [
+            {
+              "relative_path": "H13.e5",
+              "bytes": 8880,
+              "role": "e5-bundle-payload",
+              "head_hex": "14000000000000000c001400040008000c0010000c00000088220000b41f0000",
+              "sha256_prefix": "57274a2a4a8d77b0"
+            },
+            {
+              "relative_path": "main_ctx_512/multiprocedure/model.hwx",
+              "bytes": 71811072,
+              "role": "espresso-ane-graph",
+              "head_hex": null,
+              "sha256_prefix": "6b29958a8b66a054"
+            },
+            {
+              "relative_path": "main_ctx_512/main_ctx_512_bnns/bnns_program.bnnsir",
+              "bytes": 819200,
+              "role": "bnns-ir",
+              "head_hex": "27a0dbd70000050061470c000000000000470c0000000000c800000000000000",
+              "sha256_prefix": "71c37b8d8e123029"
+            },
+            {
+              "relative_path": "main_ctx_77/main_ctx_77_bnns/bnns_program.bnnsir",
+              "bytes": 819200,
+              "role": "bnns-ir",
+              "head_hex": "27a0dbd70000050061470c000000000000470c0000000000c800000000000000",
+              "sha256_prefix": "4b4f18c92fd9b812"
+            }
+          ]
+        },
+        {
+          "platform": "H14",
+          "bytes": 70051888,
+          "file_count": 4,
+          "roles": [
+            "bnns-ir",
+            "e5-bundle-payload",
+            "espresso-ane-graph"
+          ],
+          "build": {
+            "compilation_command": "/AppleInternal/Library/BuildRoots/4~CNp5ugAhNhlim9NU-gtH_CTv0fehj-fetAgTajM/Applications/Xcode.app/Contents/Developer/Toolchains/iOS26.5.xctoolchain/usr/local/bin/espressoc_host -i /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Sources/CoreSceneUnderstanding_Sim/resources/models/SystemSearch/v7.0.0/text_md7_6bit_ctx_512_77.mlmodelc/model.mil -o /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Binaries/CoreSceneUnderstanding_Sim/install/Symbols/BuiltProducts/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/text_md7_6bit_ctx_512_77.mlmodelc/model.specialization.bundle --e5-platforms H13,H14,H15,H16,H17,H18P,jit --e5-compute-units cpu,ane --mil-entry-points main_ctx_512,main_ctx_77 --ane-options InputAndConstantCaching=YES,EnableMILConstantCoalescing=YES",
+            "e5_platforms": [
+              "H13",
+              "H14",
+              "H15",
+              "H16",
+              "H17",
+              "H18P",
+              "jit"
+            ],
+            "e5_compute_units": [
+              "cpu",
+              "ane"
+            ],
+            "ane_options": [
+              "InputAndConstantCaching=YES",
+              "EnableMILConstantCoalescing=YES"
+            ],
+            "mil_entry_points": [
+              "main_ctx_512",
+              "main_ctx_77"
+            ],
+            "on_device_compilation": false,
+            "espressoc_version": "3525.1.1",
+            "ane_host_compiler_version": "9.509.0",
+            "mil_host_version": "3520.4.1"
+          },
+          "graph_header": {
+            "magic_hex": "cefaefbe",
+            "layout_dword": 5,
+            "head_hex": "cefaefbe800000000500000002000000"
+          },
+          "has_ane_graph": true,
+          "has_e5_payload": true,
+          "has_ml_program": false,
+          "has_bnns_ir": true,
+          "deferred_compilation": false,
+          "payloads": [
+            {
+              "relative_path": "H14.e5",
+              "bytes": 10288,
+              "role": "e5-bundle-payload",
+              "head_hex": "14000000000000000c001400040008000c0010000c0000000828000034250000",
+              "sha256_prefix": "c2167f43a5f854be"
+            },
+            {
+              "relative_path": "main_ctx_512/multiprocedure/model.hwx",
+              "bytes": 69189632,
+              "role": "espresso-ane-graph",
+              "head_hex": null,
+              "sha256_prefix": "f993a9ff8ee6f1db"
+            },
+            {
+              "relative_path": "main_ctx_512/main_ctx_512_bnns/bnns_program.bnnsir",
+              "bytes": 32768,
+              "role": "bnns-ir",
+              "head_hex": "27a0dbd70000050069420000000000000842000000000000c800000000000000",
+              "sha256_prefix": "0f737eac5065e284"
+            },
+            {
+              "relative_path": "main_ctx_77/main_ctx_77_bnns/bnns_program.bnnsir",
+              "bytes": 819200,
+              "role": "bnns-ir",
+              "head_hex": "27a0dbd70000050061470c000000000000470c0000000000c800000000000000",
+              "sha256_prefix": "0abb845666f9038a"
+            }
+          ]
+        },
+        {
+          "platform": "H15",
+          "bytes": 70476464,
+          "file_count": 4,
+          "roles": [
+            "bnns-ir",
+            "e5-bundle-payload",
+            "espresso-ane-graph"
+          ],
+          "build": {
+            "compilation_command": "/AppleInternal/Library/BuildRoots/4~CNp5ugAhNhlim9NU-gtH_CTv0fehj-fetAgTajM/Applications/Xcode.app/Contents/Developer/Toolchains/iOS26.5.xctoolchain/usr/local/bin/espressoc_host -i /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Sources/CoreSceneUnderstanding_Sim/resources/models/SystemSearch/v7.0.0/text_md7_6bit_ctx_512_77.mlmodelc/model.mil -o /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Binaries/CoreSceneUnderstanding_Sim/install/Symbols/BuiltProducts/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/text_md7_6bit_ctx_512_77.mlmodelc/model.specialization.bundle --e5-platforms H13,H14,H15,H16,H17,H18P,jit --e5-compute-units cpu,ane --mil-entry-points main_ctx_512,main_ctx_77 --ane-options InputAndConstantCaching=YES,EnableMILConstantCoalescing=YES",
+            "e5_platforms": [
+              "H13",
+              "H14",
+              "H15",
+              "H16",
+              "H17",
+              "H18P",
+              "jit"
+            ],
+            "e5_compute_units": [
+              "cpu",
+              "ane"
+            ],
+            "ane_options": [
+              "InputAndConstantCaching=YES",
+              "EnableMILConstantCoalescing=YES"
+            ],
+            "mil_entry_points": [
+              "main_ctx_512",
+              "main_ctx_77"
+            ],
+            "on_device_compilation": false,
+            "espressoc_version": "3525.1.1",
+            "ane_host_compiler_version": "9.509.0",
+            "mil_host_version": "3520.4.1"
+          },
+          "graph_header": {
+            "magic_hex": "cefaefbe",
+            "layout_dword": 6,
+            "head_hex": "cefaefbe800000000600000002000000"
+          },
+          "has_ane_graph": true,
+          "has_e5_payload": true,
+          "has_ml_program": false,
+          "has_bnns_ir": true,
+          "deferred_compilation": false,
+          "payloads": [
+            {
+              "relative_path": "H15.e5",
+              "bytes": 8880,
+              "role": "e5-bundle-payload",
+              "head_hex": "14000000000000000c001400040008000c0010000c00000088220000b41f0000",
+              "sha256_prefix": "ae9e1e7b40419b5e"
+            },
+            {
+              "relative_path": "main_ctx_512/multiprocedure/model.hwx",
+              "bytes": 68829184,
+              "role": "espresso-ane-graph",
+              "head_hex": null,
+              "sha256_prefix": "2c1459e572ce6d78"
+            },
+            {
+              "relative_path": "main_ctx_512/main_ctx_512_bnns/bnns_program.bnnsir",
+              "bytes": 819200,
+              "role": "bnns-ir",
+              "head_hex": "27a0dbd70000050061470c000000000000470c0000000000c800000000000000",
+              "sha256_prefix": "f4cd8867c969f3ca"
+            },
+            {
+              "relative_path": "main_ctx_77/main_ctx_77_bnns/bnns_program.bnnsir",
+              "bytes": 819200,
+              "role": "bnns-ir",
+              "head_hex": "27a0dbd70000050061470c000000000000470c0000000000c800000000000000",
+              "sha256_prefix": "0abb845666f9038a"
+            }
+          ]
+        },
+        {
+          "platform": "H16",
+          "bytes": 70558384,
+          "file_count": 4,
+          "roles": [
+            "bnns-ir",
+            "e5-bundle-payload",
+            "espresso-ane-graph"
+          ],
+          "build": {
+            "compilation_command": "/AppleInternal/Library/BuildRoots/4~CNp5ugAhNhlim9NU-gtH_CTv0fehj-fetAgTajM/Applications/Xcode.app/Contents/Developer/Toolchains/iOS26.5.xctoolchain/usr/local/bin/espressoc_host -i /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Sources/CoreSceneUnderstanding_Sim/resources/models/SystemSearch/v7.0.0/text_md7_6bit_ctx_512_77.mlmodelc/model.mil -o /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Binaries/CoreSceneUnderstanding_Sim/install/Symbols/BuiltProducts/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/text_md7_6bit_ctx_512_77.mlmodelc/model.specialization.bundle --e5-platforms H13,H14,H15,H16,H17,H18P,jit --e5-compute-units cpu,ane --mil-entry-points main_ctx_512,main_ctx_77 --ane-options InputAndConstantCaching=YES,EnableMILConstantCoalescing=YES",
+            "e5_platforms": [
+              "H13",
+              "H14",
+              "H15",
+              "H16",
+              "H17",
+              "H18P",
+              "jit"
+            ],
+            "e5_compute_units": [
+              "cpu",
+              "ane"
+            ],
+            "ane_options": [
+              "InputAndConstantCaching=YES",
+              "EnableMILConstantCoalescing=YES"
+            ],
+            "mil_entry_points": [
+              "main_ctx_512",
+              "main_ctx_77"
+            ],
+            "on_device_compilation": false,
+            "espressoc_version": "3525.1.1",
+            "ane_host_compiler_version": "9.509.0",
+            "mil_host_version": "3520.4.1"
+          },
+          "graph_header": {
+            "magic_hex": "cefaefbe",
+            "layout_dword": 7,
+            "head_hex": "cefaefbe800000000700000002000000"
+          },
+          "has_ane_graph": true,
+          "has_e5_payload": true,
+          "has_ml_program": false,
+          "has_bnns_ir": true,
+          "deferred_compilation": false,
+          "payloads": [
+            {
+              "relative_path": "H16.e5",
+              "bytes": 8880,
+              "role": "e5-bundle-payload",
+              "head_hex": "14000000000000000c001400040008000c0010000c00000088220000b41f0000",
+              "sha256_prefix": "41a0c8d96c48aa3d"
+            },
+            {
+              "relative_path": "main_ctx_512/multiprocedure/model.hwx",
+              "bytes": 68911104,
+              "role": "espresso-ane-graph",
+              "head_hex": null,
+              "sha256_prefix": "a63cdf33f00152bd"
+            },
+            {
+              "relative_path": "main_ctx_512/main_ctx_512_bnns/bnns_program.bnnsir",
+              "bytes": 819200,
+              "role": "bnns-ir",
+              "head_hex": "27a0dbd70000050061470c000000000000470c0000000000c800000000000000",
+              "sha256_prefix": "f4cd8867c969f3ca"
+            },
+            {
+              "relative_path": "main_ctx_77/main_ctx_77_bnns/bnns_program.bnnsir",
+              "bytes": 819200,
+              "role": "bnns-ir",
+              "head_hex": "27a0dbd70000050061470c000000000000470c0000000000c800000000000000",
+              "sha256_prefix": "0abb845666f9038a"
+            }
+          ]
+        },
+        {
+          "platform": "H17",
+          "bytes": 70558384,
+          "file_count": 4,
+          "roles": [
+            "bnns-ir",
+            "e5-bundle-payload",
+            "espresso-ane-graph"
+          ],
+          "build": {
+            "compilation_command": "/AppleInternal/Library/BuildRoots/4~CNp5ugAhNhlim9NU-gtH_CTv0fehj-fetAgTajM/Applications/Xcode.app/Contents/Developer/Toolchains/iOS26.5.xctoolchain/usr/local/bin/espressoc_host -i /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Sources/CoreSceneUnderstanding_Sim/resources/models/SystemSearch/v7.0.0/text_md7_6bit_ctx_512_77.mlmodelc/model.mil -o /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Binaries/CoreSceneUnderstanding_Sim/install/Symbols/BuiltProducts/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/text_md7_6bit_ctx_512_77.mlmodelc/model.specialization.bundle --e5-platforms H13,H14,H15,H16,H17,H18P,jit --e5-compute-units cpu,ane --mil-entry-points main_ctx_512,main_ctx_77 --ane-options InputAndConstantCaching=YES,EnableMILConstantCoalescing=YES",
+            "e5_platforms": [
+              "H13",
+              "H14",
+              "H15",
+              "H16",
+              "H17",
+              "H18P",
+              "jit"
+            ],
+            "e5_compute_units": [
+              "cpu",
+              "ane"
+            ],
+            "ane_options": [
+              "InputAndConstantCaching=YES",
+              "EnableMILConstantCoalescing=YES"
+            ],
+            "mil_entry_points": [
+              "main_ctx_512",
+              "main_ctx_77"
+            ],
+            "on_device_compilation": false,
+            "espressoc_version": "3525.1.1",
+            "ane_host_compiler_version": "9.509.0",
+            "mil_host_version": "3520.4.1"
+          },
+          "graph_header": {
+            "magic_hex": "cefaefbe",
+            "layout_dword": 9,
+            "head_hex": "cefaefbe800000000900000002000000"
+          },
+          "has_ane_graph": true,
+          "has_e5_payload": true,
+          "has_ml_program": false,
+          "has_bnns_ir": true,
+          "deferred_compilation": false,
+          "payloads": [
+            {
+              "relative_path": "H17.e5",
+              "bytes": 8880,
+              "role": "e5-bundle-payload",
+              "head_hex": "14000000000000000c001400040008000c0010000c00000088220000b41f0000",
+              "sha256_prefix": "0f847d8448872142"
+            },
+            {
+              "relative_path": "main_ctx_512/multiprocedure/model.hwx",
+              "bytes": 68911104,
+              "role": "espresso-ane-graph",
+              "head_hex": null,
+              "sha256_prefix": "909e163387e0e77b"
+            },
+            {
+              "relative_path": "main_ctx_512/main_ctx_512_bnns/bnns_program.bnnsir",
+              "bytes": 819200,
+              "role": "bnns-ir",
+              "head_hex": "27a0dbd70000050061470c000000000000470c0000000000c800000000000000",
+              "sha256_prefix": "f4cd8867c969f3ca"
+            },
+            {
+              "relative_path": "main_ctx_77/main_ctx_77_bnns/bnns_program.bnnsir",
+              "bytes": 819200,
+              "role": "bnns-ir",
+              "head_hex": "27a0dbd70000050061470c000000000000470c0000000000c800000000000000",
+              "sha256_prefix": "0abb845666f9038a"
+            }
+          ]
+        },
+        {
+          "platform": "H18",
+          "bytes": 70607536,
+          "file_count": 4,
+          "roles": [
+            "bnns-ir",
+            "e5-bundle-payload",
+            "espresso-ane-graph"
+          ],
+          "build": {
+            "compilation_command": "/AppleInternal/Library/BuildRoots/4~CNp5ugAhNhlim9NU-gtH_CTv0fehj-fetAgTajM/Applications/Xcode.app/Contents/Developer/Toolchains/iOS26.5.xctoolchain/usr/local/bin/espressoc_host -i /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Sources/CoreSceneUnderstanding_Sim/resources/models/SystemSearch/v7.0.0/text_md7_6bit_ctx_512_77.mlmodelc/model.mil -o /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Binaries/CoreSceneUnderstanding_Sim/install/Symbols/BuiltProducts/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/text_md7_6bit_ctx_512_77.mlmodelc/model.specialization.bundle --e5-platforms H13,H14,H15,H16,H17,H18P,jit --e5-compute-units cpu,ane --mil-entry-points main_ctx_512,main_ctx_77 --ane-options InputAndConstantCaching=YES,EnableMILConstantCoalescing=YES",
+            "e5_platforms": [
+              "H13",
+              "H14",
+              "H15",
+              "H16",
+              "H17",
+              "H18P",
+              "jit"
+            ],
+            "e5_compute_units": [
+              "cpu",
+              "ane"
+            ],
+            "ane_options": [
+              "InputAndConstantCaching=YES",
+              "EnableMILConstantCoalescing=YES"
+            ],
+            "mil_entry_points": [
+              "main_ctx_512",
+              "main_ctx_77"
+            ],
+            "on_device_compilation": false,
+            "espressoc_version": "3525.1.1",
+            "ane_host_compiler_version": "9.509.0",
+            "mil_host_version": "3520.4.1"
+          },
+          "graph_header": {
+            "magic_hex": "cefaefbe",
+            "layout_dword": 10,
+            "head_hex": "cefaefbe800000000a00000002000000"
+          },
+          "has_ane_graph": true,
+          "has_e5_payload": true,
+          "has_ml_program": false,
+          "has_bnns_ir": true,
+          "deferred_compilation": false,
+          "payloads": [
+            {
+              "relative_path": "H18.e5",
+              "bytes": 8880,
+              "role": "e5-bundle-payload",
+              "head_hex": "14000000000000000c001400040008000c0010000c00000088220000b41f0000",
+              "sha256_prefix": "484306879f0bf0af"
+            },
+            {
+              "relative_path": "main_ctx_512/multiprocedure/model.hwx",
+              "bytes": 68960256,
+              "role": "espresso-ane-graph",
+              "head_hex": null,
+              "sha256_prefix": "caa6bfa0a9473466"
+            },
+            {
+              "relative_path": "main_ctx_512/main_ctx_512_bnns/bnns_program.bnnsir",
+              "bytes": 819200,
+              "role": "bnns-ir",
+              "head_hex": "27a0dbd70000050061470c000000000000470c0000000000c800000000000000",
+              "sha256_prefix": "6af2c9015095191c"
+            },
+            {
+              "relative_path": "main_ctx_77/main_ctx_77_bnns/bnns_program.bnnsir",
+              "bytes": 819200,
+              "role": "bnns-ir",
+              "head_hex": "27a0dbd70000050061470c000000000000470c0000000000c800000000000000",
+              "sha256_prefix": "ec7074189f78daf9"
+            }
+          ]
+        },
+        {
+          "platform": "jit",
+          "bytes": 133116297,
+          "file_count": 5,
+          "roles": [
+            "e5-bundle-payload",
+            "jit-graph-source",
+            "weights"
+          ],
+          "build": {
+            "compilation_command": "/AppleInternal/Library/BuildRoots/4~CNp5ugAhNhlim9NU-gtH_CTv0fehj-fetAgTajM/Applications/Xcode.app/Contents/Developer/Toolchains/iOS26.5.xctoolchain/usr/local/bin/espressoc_host -i /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Sources/CoreSceneUnderstanding_Sim/resources/models/SystemSearch/v7.0.0/text_md7_6bit_ctx_512_77.mlmodelc/model.mil -o /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Binaries/CoreSceneUnderstanding_Sim/install/Symbols/BuiltProducts/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/text_md7_6bit_ctx_512_77.mlmodelc/model.specialization.bundle --e5-platforms H13,H14,H15,H16,H17,H18P,jit --e5-compute-units cpu,ane --mil-entry-points main_ctx_512,main_ctx_77 --ane-options InputAndConstantCaching=YES,EnableMILConstantCoalescing=YES",
+            "e5_platforms": [
+              "H13",
+              "H14",
+              "H15",
+              "H16",
+              "H17",
+              "H18P",
+              "jit"
+            ],
+            "e5_compute_units": [
+              "cpu",
+              "ane"
+            ],
+            "ane_options": [
+              "InputAndConstantCaching=YES",
+              "EnableMILConstantCoalescing=YES"
+            ],
+            "mil_entry_points": [
+              "main_ctx_512",
+              "main_ctx_77"
+            ],
+            "on_device_compilation": false,
+            "espressoc_version": "3525.1.1",
+            "ane_host_compiler_version": "9.509.0",
+            "mil_host_version": "3520.4.1"
+          },
+          "graph_header": {},
+          "has_ane_graph": false,
+          "has_e5_payload": true,
+          "has_ml_program": true,
+          "has_bnns_ir": false,
+          "deferred_compilation": true,
+          "payloads": [
+            {
+              "relative_path": "jit.e5",
+              "bytes": 6864,
+              "role": "e5-bundle-payload",
+              "head_hex": "14000000000000000c001400040008000c0010000c000000a81a000054180000",
+              "sha256_prefix": "079512a3432eeee9"
+            },
+            {
+              "relative_path": "main_ctx_512/main_ctx_512_jit_call/jit_call.mil",
+              "bytes": 375212,
+              "role": "jit-graph-source",
+              "head_hex": "70726f6772616d28312e33290a5b6275696c64496e666f203d20646963743c73",
+              "sha256_prefix": "2f2ba492e87338db"
+            },
+            {
+              "relative_path": "main_ctx_512/main_ctx_512_jit_call/weights.bin",
+              "bytes": 66548032,
+              "role": "weights",
+              "head_hex": "3801000002000000000000000000000000000000000000000000000000000000",
+              "sha256_prefix": "3bbf00ea0e0a8fc0"
+            },
+            {
+              "relative_path": "main_ctx_77/main_ctx_77_jit_call/jit_call.mil",
+              "bytes": 373261,
+              "role": "jit-graph-source",
+              "head_hex": "70726f6772616d28312e33290a5b6275696c64496e666f203d20646963743c73",
+              "sha256_prefix": "49c712e16a49771d"
+            },
+            {
+              "relative_path": "main_ctx_77/main_ctx_77_jit_call/weights.bin",
+              "bytes": 65812928,
+              "role": "weights",
+              "head_hex": "3801000002000000000000000000000000000000000000000000000000000000",
+              "sha256_prefix": "3bbf00ea0e0a8fc0"
+            }
+          ]
+        }
+      ],
+      "platforms": [
+        "H13",
+        "H14",
+        "H15",
+        "H16",
+        "H17",
+        "H18",
+        "jit"
+      ],
+      "identical_payload_groups": []
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/token_md7_6bit.mlmodelc",
+      "exists": true,
+      "specialization_bundle": true,
+      "top_level": [
+        "analytics",
+        "coremldata.bin",
+        "metadata.json",
+        "model.specialization.bundle"
+      ],
+      "variants": [
+        {
+          "platform": "H13",
+          "bytes": 20828872,
+          "file_count": 2,
+          "roles": [
+            "bnns-ir",
+            "e5-bundle-payload"
+          ],
+          "build": {
+            "compilation_command": "/AppleInternal/Library/BuildRoots/4~CNp5ugAhNhlim9NU-gtH_CTv0fehj-fetAgTajM/Applications/Xcode.app/Contents/Developer/Toolchains/iOS26.5.xctoolchain/usr/local/bin/espressoc_host -i /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Sources/CoreSceneUnderstanding_Sim/resources/models/SystemSearch/v7.0.0/token_md7_6bit.mlmodelc/model.mil -o /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Binaries/CoreSceneUnderstanding_Sim/install/Symbols/BuiltProducts/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/token_md7_6bit.mlmodelc/model.specialization.bundle --e5-platforms H13,H14,H15,H16,H17,H18P,jit --e5-compute-units cpu,ane",
+            "e5_platforms": [
+              "H13",
+              "H14",
+              "H15",
+              "H16",
+              "H17",
+              "H18P",
+              "jit"
+            ],
+            "e5_compute_units": [
+              "cpu",
+              "ane"
+            ],
+            "on_device_compilation": false,
+            "espressoc_version": "3525.1.1",
+            "ane_host_compiler_version": "9.509.0",
+            "mil_host_version": "3520.4.1"
+          },
+          "graph_header": {},
+          "has_ane_graph": false,
+          "has_e5_payload": true,
+          "has_ml_program": false,
+          "has_bnns_ir": true,
+          "deferred_compilation": false,
+          "payloads": [
+            {
+              "relative_path": "H13.e5",
+              "bytes": 4808,
+              "role": "e5-bundle-payload",
+              "head_hex": "100000000c001400040008000c0010000c000000a412000040100000840b0000",
+              "sha256_prefix": "d62fff949d649444"
+            },
+            {
+              "relative_path": "main_c5dc6880/main_bnns/bnns_program.bnnsir",
+              "bytes": 20824064,
+              "role": "bnns-ir",
+              "head_hex": "27a0dbd70000050061a23d010000000000a23d0100000000c800000000000000",
+              "sha256_prefix": "bbb5360f1be0c867"
+            }
+          ]
+        },
+        {
+          "platform": "H14",
+          "bytes": 20828872,
+          "file_count": 2,
+          "roles": [
+            "bnns-ir",
+            "e5-bundle-payload"
+          ],
+          "build": {
+            "compilation_command": "/AppleInternal/Library/BuildRoots/4~CNp5ugAhNhlim9NU-gtH_CTv0fehj-fetAgTajM/Applications/Xcode.app/Contents/Developer/Toolchains/iOS26.5.xctoolchain/usr/local/bin/espressoc_host -i /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Sources/CoreSceneUnderstanding_Sim/resources/models/SystemSearch/v7.0.0/token_md7_6bit.mlmodelc/model.mil -o /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Binaries/CoreSceneUnderstanding_Sim/install/Symbols/BuiltProducts/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/token_md7_6bit.mlmodelc/model.specialization.bundle --e5-platforms H13,H14,H15,H16,H17,H18P,jit --e5-compute-units cpu,ane",
+            "e5_platforms": [
+              "H13",
+              "H14",
+              "H15",
+              "H16",
+              "H17",
+              "H18P",
+              "jit"
+            ],
+            "e5_compute_units": [
+              "cpu",
+              "ane"
+            ],
+            "on_device_compilation": false,
+            "espressoc_version": "3525.1.1",
+            "ane_host_compiler_version": "9.509.0",
+            "mil_host_version": "3520.4.1"
+          },
+          "graph_header": {},
+          "has_ane_graph": false,
+          "has_e5_payload": true,
+          "has_ml_program": false,
+          "has_bnns_ir": true,
+          "deferred_compilation": false,
+          "payloads": [
+            {
+              "relative_path": "H14.e5",
+              "bytes": 4808,
+              "role": "e5-bundle-payload",
+              "head_hex": "100000000c001400040008000c0010000c000000a412000040100000840b0000",
+              "sha256_prefix": "e9ee29da62538776"
+            },
+            {
+              "relative_path": "main_c5dc6880/main_bnns/bnns_program.bnnsir",
+              "bytes": 20824064,
+              "role": "bnns-ir",
+              "head_hex": "27a0dbd70000050061a23d010000000000a23d0100000000c800000000000000",
+              "sha256_prefix": "bbb5360f1be0c867"
+            }
+          ]
+        },
+        {
+          "platform": "H15",
+          "bytes": 20828872,
+          "file_count": 2,
+          "roles": [
+            "bnns-ir",
+            "e5-bundle-payload"
+          ],
+          "build": {
+            "compilation_command": "/AppleInternal/Library/BuildRoots/4~CNp5ugAhNhlim9NU-gtH_CTv0fehj-fetAgTajM/Applications/Xcode.app/Contents/Developer/Toolchains/iOS26.5.xctoolchain/usr/local/bin/espressoc_host -i /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Sources/CoreSceneUnderstanding_Sim/resources/models/SystemSearch/v7.0.0/token_md7_6bit.mlmodelc/model.mil -o /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Binaries/CoreSceneUnderstanding_Sim/install/Symbols/BuiltProducts/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/token_md7_6bit.mlmodelc/model.specialization.bundle --e5-platforms H13,H14,H15,H16,H17,H18P,jit --e5-compute-units cpu,ane",
+            "e5_platforms": [
+              "H13",
+              "H14",
+              "H15",
+              "H16",
+              "H17",
+              "H18P",
+              "jit"
+            ],
+            "e5_compute_units": [
+              "cpu",
+              "ane"
+            ],
+            "on_device_compilation": false,
+            "espressoc_version": "3525.1.1",
+            "ane_host_compiler_version": "9.509.0",
+            "mil_host_version": "3520.4.1"
+          },
+          "graph_header": {},
+          "has_ane_graph": false,
+          "has_e5_payload": true,
+          "has_ml_program": false,
+          "has_bnns_ir": true,
+          "deferred_compilation": false,
+          "payloads": [
+            {
+              "relative_path": "H15.e5",
+              "bytes": 4808,
+              "role": "e5-bundle-payload",
+              "head_hex": "100000000c001400040008000c0010000c000000a412000040100000840b0000",
+              "sha256_prefix": "9103e83ac7aab18c"
+            },
+            {
+              "relative_path": "main_c5dc6880/main_bnns/bnns_program.bnnsir",
+              "bytes": 20824064,
+              "role": "bnns-ir",
+              "head_hex": "27a0dbd70000050061a23d010000000000a23d0100000000c800000000000000",
+              "sha256_prefix": "bbb5360f1be0c867"
+            }
+          ]
+        },
+        {
+          "platform": "H16",
+          "bytes": 20828872,
+          "file_count": 2,
+          "roles": [
+            "bnns-ir",
+            "e5-bundle-payload"
+          ],
+          "build": {
+            "compilation_command": "/AppleInternal/Library/BuildRoots/4~CNp5ugAhNhlim9NU-gtH_CTv0fehj-fetAgTajM/Applications/Xcode.app/Contents/Developer/Toolchains/iOS26.5.xctoolchain/usr/local/bin/espressoc_host -i /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Sources/CoreSceneUnderstanding_Sim/resources/models/SystemSearch/v7.0.0/token_md7_6bit.mlmodelc/model.mil -o /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Binaries/CoreSceneUnderstanding_Sim/install/Symbols/BuiltProducts/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/token_md7_6bit.mlmodelc/model.specialization.bundle --e5-platforms H13,H14,H15,H16,H17,H18P,jit --e5-compute-units cpu,ane",
+            "e5_platforms": [
+              "H13",
+              "H14",
+              "H15",
+              "H16",
+              "H17",
+              "H18P",
+              "jit"
+            ],
+            "e5_compute_units": [
+              "cpu",
+              "ane"
+            ],
+            "on_device_compilation": false,
+            "espressoc_version": "3525.1.1",
+            "ane_host_compiler_version": "9.509.0",
+            "mil_host_version": "3520.4.1"
+          },
+          "graph_header": {},
+          "has_ane_graph": false,
+          "has_e5_payload": true,
+          "has_ml_program": false,
+          "has_bnns_ir": true,
+          "deferred_compilation": false,
+          "payloads": [
+            {
+              "relative_path": "H16.e5",
+              "bytes": 4808,
+              "role": "e5-bundle-payload",
+              "head_hex": "100000000c001400040008000c0010000c000000a412000040100000840b0000",
+              "sha256_prefix": "66c9947ce1574bef"
+            },
+            {
+              "relative_path": "main_c5dc6880/main_bnns/bnns_program.bnnsir",
+              "bytes": 20824064,
+              "role": "bnns-ir",
+              "head_hex": "27a0dbd70000050061a23d010000000000a23d0100000000c800000000000000",
+              "sha256_prefix": "bbb5360f1be0c867"
+            }
+          ]
+        },
+        {
+          "platform": "H17",
+          "bytes": 20828872,
+          "file_count": 2,
+          "roles": [
+            "bnns-ir",
+            "e5-bundle-payload"
+          ],
+          "build": {
+            "compilation_command": "/AppleInternal/Library/BuildRoots/4~CNp5ugAhNhlim9NU-gtH_CTv0fehj-fetAgTajM/Applications/Xcode.app/Contents/Developer/Toolchains/iOS26.5.xctoolchain/usr/local/bin/espressoc_host -i /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Sources/CoreSceneUnderstanding_Sim/resources/models/SystemSearch/v7.0.0/token_md7_6bit.mlmodelc/model.mil -o /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Binaries/CoreSceneUnderstanding_Sim/install/Symbols/BuiltProducts/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/token_md7_6bit.mlmodelc/model.specialization.bundle --e5-platforms H13,H14,H15,H16,H17,H18P,jit --e5-compute-units cpu,ane",
+            "e5_platforms": [
+              "H13",
+              "H14",
+              "H15",
+              "H16",
+              "H17",
+              "H18P",
+              "jit"
+            ],
+            "e5_compute_units": [
+              "cpu",
+              "ane"
+            ],
+            "on_device_compilation": false,
+            "espressoc_version": "3525.1.1",
+            "ane_host_compiler_version": "9.509.0",
+            "mil_host_version": "3520.4.1"
+          },
+          "graph_header": {},
+          "has_ane_graph": false,
+          "has_e5_payload": true,
+          "has_ml_program": false,
+          "has_bnns_ir": true,
+          "deferred_compilation": false,
+          "payloads": [
+            {
+              "relative_path": "H17.e5",
+              "bytes": 4808,
+              "role": "e5-bundle-payload",
+              "head_hex": "100000000c001400040008000c0010000c000000a412000040100000840b0000",
+              "sha256_prefix": "7a886b5cbcb0374f"
+            },
+            {
+              "relative_path": "main_c5dc6880/main_bnns/bnns_program.bnnsir",
+              "bytes": 20824064,
+              "role": "bnns-ir",
+              "head_hex": "27a0dbd70000050061a23d010000000000a23d0100000000c800000000000000",
+              "sha256_prefix": "bbb5360f1be0c867"
+            }
+          ]
+        },
+        {
+          "platform": "H18",
+          "bytes": 20828872,
+          "file_count": 2,
+          "roles": [
+            "bnns-ir",
+            "e5-bundle-payload"
+          ],
+          "build": {
+            "compilation_command": "/AppleInternal/Library/BuildRoots/4~CNp5ugAhNhlim9NU-gtH_CTv0fehj-fetAgTajM/Applications/Xcode.app/Contents/Developer/Toolchains/iOS26.5.xctoolchain/usr/local/bin/espressoc_host -i /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Sources/CoreSceneUnderstanding_Sim/resources/models/SystemSearch/v7.0.0/token_md7_6bit.mlmodelc/model.mil -o /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Binaries/CoreSceneUnderstanding_Sim/install/Symbols/BuiltProducts/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/token_md7_6bit.mlmodelc/model.specialization.bundle --e5-platforms H13,H14,H15,H16,H17,H18P,jit --e5-compute-units cpu,ane",
+            "e5_platforms": [
+              "H13",
+              "H14",
+              "H15",
+              "H16",
+              "H17",
+              "H18P",
+              "jit"
+            ],
+            "e5_compute_units": [
+              "cpu",
+              "ane"
+            ],
+            "on_device_compilation": false,
+            "espressoc_version": "3525.1.1",
+            "ane_host_compiler_version": "9.509.0",
+            "mil_host_version": "3520.4.1"
+          },
+          "graph_header": {},
+          "has_ane_graph": false,
+          "has_e5_payload": true,
+          "has_ml_program": false,
+          "has_bnns_ir": true,
+          "deferred_compilation": false,
+          "payloads": [
+            {
+              "relative_path": "H18.e5",
+              "bytes": 4808,
+              "role": "e5-bundle-payload",
+              "head_hex": "100000000c001400040008000c0010000c000000a412000040100000840b0000",
+              "sha256_prefix": "52c987d70e78a23c"
+            },
+            {
+              "relative_path": "main_c5dc6880/main_bnns/bnns_program.bnnsir",
+              "bytes": 20824064,
+              "role": "bnns-ir",
+              "head_hex": "27a0dbd70000050061a23d010000000000a23d0100000000c800000000000000",
+              "sha256_prefix": "bbb5360f1be0c867"
+            }
+          ]
+        },
+        {
+          "platform": "jit",
+          "bytes": 20806653,
+          "file_count": 3,
+          "roles": [
+            "e5-bundle-payload",
+            "jit-graph-source",
+            "weights"
+          ],
+          "build": {
+            "compilation_command": "/AppleInternal/Library/BuildRoots/4~CNp5ugAhNhlim9NU-gtH_CTv0fehj-fetAgTajM/Applications/Xcode.app/Contents/Developer/Toolchains/iOS26.5.xctoolchain/usr/local/bin/espressoc_host -i /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Sources/CoreSceneUnderstanding_Sim/resources/models/SystemSearch/v7.0.0/token_md7_6bit.mlmodelc/model.mil -o /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Binaries/CoreSceneUnderstanding_Sim/install/Symbols/BuiltProducts/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/token_md7_6bit.mlmodelc/model.specialization.bundle --e5-platforms H13,H14,H15,H16,H17,H18P,jit --e5-compute-units cpu,ane",
+            "e5_platforms": [
+              "H13",
+              "H14",
+              "H15",
+              "H16",
+              "H17",
+              "H18P",
+              "jit"
+            ],
+            "e5_compute_units": [
+              "cpu",
+              "ane"
+            ],
+            "on_device_compilation": false,
+            "espressoc_version": "3525.1.1",
+            "ane_host_compiler_version": "9.509.0",
+            "mil_host_version": "3520.4.1"
+          },
+          "graph_header": {},
+          "has_ane_graph": false,
+          "has_e5_payload": true,
+          "has_ml_program": true,
+          "has_bnns_ir": false,
+          "deferred_compilation": true,
+          "payloads": [
+            {
+              "relative_path": "jit.e5",
+              "bytes": 4936,
+              "role": "e5-bundle-payload",
+              "head_hex": "100000000c001400040008000c0010000c00000024130000c0100000340c0000",
+              "sha256_prefix": "f2cbe25b8f54fdcf"
+            },
+            {
+              "relative_path": "main_c5dc6880/main_jit_call/jit_call.mil",
+              "bytes": 1525,
+              "role": "jit-graph-source",
+              "head_hex": "70726f6772616d28312e33290a5b6275696c64496e666f203d20646963743c73",
+              "sha256_prefix": "c807f057e0f5b021"
+            },
+            {
+              "relative_path": "main_c5dc6880/main_jit_call/weights.bin",
+              "bytes": 20800192,
+              "role": "weights",
+              "head_hex": "0200000002000000000000000000000000000000000000000000000000000000",
+              "sha256_prefix": "13fdb3d9279a643d"
+            }
+          ]
+        }
+      ],
+      "platforms": [
+        "H13",
+        "H14",
+        "H15",
+        "H16",
+        "H17",
+        "H18",
+        "jit"
+      ],
+      "identical_payload_groups": []
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_decoder_kmeans-6bit-cgs8.mlmodelc",
+      "exists": true,
+      "specialization_bundle": true,
+      "top_level": [
+        "analytics",
+        "coremldata.bin",
+        "metadata.json",
+        "model.specialization.bundle"
+      ],
+      "variants": [
+        {
+          "platform": "H13G",
+          "bytes": 20486048,
+          "file_count": 3,
+          "roles": [
+            "bnns-ir",
+            "e5-bundle-payload",
+            "espresso-ane-graph"
+          ],
+          "build": {
+            "compilation_command": "/AppleInternal/Library/BuildRoots/4~CNp5ugAhNhlim9NU-gtH_CTv0fehj-fetAgTajM/Applications/Xcode.app/Contents/Developer/Toolchains/iOS26.5.xctoolchain/usr/local/bin/espressoc_host -i /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Sources/CoreSceneUnderstanding_Sim/resources/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_decoder_kmeans-6bit-cgs8.mlmodelc/model.mil -o /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Binaries/CoreSceneUnderstanding_Sim/install/Symbols/BuiltProducts/CoreSceneUnderstanding.framework/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_decoder_kmeans-6bit-cgs8.mlmodelc/model.specialization.bundle --e5-platforms H13G,H14G,H15G,H16G,H16P,H17P,H17G,H18P,jit --e5-compute-units cpu,ane",
+            "e5_platforms": [
+              "H13G",
+              "H14G",
+              "H15G",
+              "H16G",
+              "H16P",
+              "H17P",
+              "H17G",
+              "H18P",
+              "jit"
+            ],
+            "e5_compute_units": [
+              "cpu",
+              "ane"
+            ],
+            "on_device_compilation": false,
+            "espressoc_version": "3525.1.1",
+            "ane_host_compiler_version": "9.509.0",
+            "mil_host_version": "3520.4.1"
+          },
+          "graph_header": {
+            "magic_hex": "cefaefbe",
+            "layout_dword": 4,
+            "head_hex": "cefaefbe800000000400000002000000"
+          },
+          "has_ane_graph": true,
+          "has_e5_payload": true,
+          "has_ml_program": false,
+          "has_bnns_ir": true,
+          "deferred_compilation": false,
+          "payloads": [
+            {
+              "relative_path": "H13G.e5",
+              "bytes": 6048,
+              "role": "e5-bundle-payload",
+              "head_hex": "14000000000000000c001400040008000c0010000c0000007817000080150000",
+              "sha256_prefix": "8242e0b0c9a25536"
+            },
+            {
+              "relative_path": "main/main_ane/model.hwx",
+              "bytes": 13942784,
+              "role": "espresso-ane-graph",
+              "head_hex": "cefaefbe80000000040000000200000011000000104100000000200000000000",
+              "sha256_prefix": "489d1db53d2fc40b"
+            },
+            {
+              "relative_path": "main/main_bnns/bnns_program.bnnsir",
+              "bytes": 6537216,
+              "role": "bnns-ir",
+              "head_hex": "27a0dbd700000500619e630000000000009e630000000000c800000000000000",
+              "sha256_prefix": "9e938877702fc241"
+            }
+          ]
+        },
+        {
+          "platform": "H14G",
+          "bytes": 22173472,
+          "file_count": 2,
+          "roles": [
+            "e5-bundle-payload",
+            "espresso-ane-graph"
+          ],
+          "build": {
+            "compilation_command": "/AppleInternal/Library/BuildRoots/4~CNp5ugAhNhlim9NU-gtH_CTv0fehj-fetAgTajM/Applications/Xcode.app/Contents/Developer/Toolchains/iOS26.5.xctoolchain/usr/local/bin/espressoc_host -i /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Sources/CoreSceneUnderstanding_Sim/resources/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_decoder_kmeans-6bit-cgs8.mlmodelc/model.mil -o /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Binaries/CoreSceneUnderstanding_Sim/install/Symbols/BuiltProducts/CoreSceneUnderstanding.framework/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_decoder_kmeans-6bit-cgs8.mlmodelc/model.specialization.bundle --e5-platforms H13G,H14G,H15G,H16G,H16P,H17P,H17G,H18P,jit --e5-compute-units cpu,ane",
+            "e5_platforms": [
+              "H13G",
+              "H14G",
+              "H15G",
+              "H16G",
+              "H16P",
+              "H17P",
+              "H17G",
+              "H18P",
+              "jit"
+            ],
+            "e5_compute_units": [
+              "cpu",
+              "ane"
+            ],
+            "on_device_compilation": false,
+            "espressoc_version": "3525.1.1",
+            "ane_host_compiler_version": "9.509.0",
+            "mil_host_version": "3520.4.1"
+          },
+          "graph_header": {
+            "magic_hex": "cefaefbe",
+            "layout_dword": 5,
+            "head_hex": "cefaefbe800000000500000002000000"
+          },
+          "has_ane_graph": true,
+          "has_e5_payload": true,
+          "has_ml_program": false,
+          "has_bnns_ir": false,
+          "deferred_compilation": false,
+          "payloads": [
+            {
+              "relative_path": "H14G.e5",
+              "bytes": 5920,
+              "role": "e5-bundle-payload",
+              "head_hex": "14000000000000000c001400040008000c0010000c000000f816000000150000",
+              "sha256_prefix": "4e1effd7c6c823a1"
+            },
+            {
+              "relative_path": "main/main_ane/model.hwx",
+              "bytes": 22167552,
+              "role": "espresso-ane-graph",
+              "head_hex": "cefaefbe80000000050000000200000011000000f84000000000200000000000",
+              "sha256_prefix": "4779baa4bf91cc1f"
+            }
+          ]
+        },
+        {
+          "platform": "H15G",
+          "bytes": 22173472,
+          "file_count": 2,
+          "roles": [
+            "e5-bundle-payload",
+            "espresso-ane-graph"
+          ],
+          "build": {
+            "compilation_command": "/AppleInternal/Library/BuildRoots/4~CNp5ugAhNhlim9NU-gtH_CTv0fehj-fetAgTajM/Applications/Xcode.app/Contents/Developer/Toolchains/iOS26.5.xctoolchain/usr/local/bin/espressoc_host -i /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Sources/CoreSceneUnderstanding_Sim/resources/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_decoder_kmeans-6bit-cgs8.mlmodelc/model.mil -o /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Binaries/CoreSceneUnderstanding_Sim/install/Symbols/BuiltProducts/CoreSceneUnderstanding.framework/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_decoder_kmeans-6bit-cgs8.mlmodelc/model.specialization.bundle --e5-platforms H13G,H14G,H15G,H16G,H16P,H17P,H17G,H18P,jit --e5-compute-units cpu,ane",
+            "e5_platforms": [
+              "H13G",
+              "H14G",
+              "H15G",
+              "H16G",
+              "H16P",
+              "H17P",
+              "H17G",
+              "H18P",
+              "jit"
+            ],
+            "e5_compute_units": [
+              "cpu",
+              "ane"
+            ],
+            "on_device_compilation": false,
+            "espressoc_version": "3525.1.1",
+            "ane_host_compiler_version": "9.509.0",
+            "mil_host_version": "3520.4.1"
+          },
+          "graph_header": {
+            "magic_hex": "cefaefbe",
+            "layout_dword": 6,
+            "head_hex": "cefaefbe800000000600000002000000"
+          },
+          "has_ane_graph": true,
+          "has_e5_payload": true,
+          "has_ml_program": false,
+          "has_bnns_ir": false,
+          "deferred_compilation": false,
+          "payloads": [
+            {
+              "relative_path": "H15G.e5",
+              "bytes": 5920,
+              "role": "e5-bundle-payload",
+              "head_hex": "14000000000000000c001400040008000c0010000c000000f816000000150000",
+              "sha256_prefix": "88895db24a12685a"
+            },
+            {
+              "relative_path": "main/main_ane/model.hwx",
+              "bytes": 22167552,
+              "role": "espresso-ane-graph",
+              "head_hex": "cefaefbe80000000060000000200000011000000184100000000200000000000",
+              "sha256_prefix": "8275314804930962"
+            }
+          ]
+        },
+        {
+          "platform": "H16",
+          "bytes": 22189856,
+          "file_count": 2,
+          "roles": [
+            "e5-bundle-payload",
+            "espresso-ane-graph"
+          ],
+          "build": {
+            "compilation_command": "/AppleInternal/Library/BuildRoots/4~CNp5ugAhNhlim9NU-gtH_CTv0fehj-fetAgTajM/Applications/Xcode.app/Contents/Developer/Toolchains/iOS26.5.xctoolchain/usr/local/bin/espressoc_host -i /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Sources/CoreSceneUnderstanding_Sim/resources/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_decoder_kmeans-6bit-cgs8.mlmodelc/model.mil -o /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Binaries/CoreSceneUnderstanding_Sim/install/Symbols/BuiltProducts/CoreSceneUnderstanding.framework/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_decoder_kmeans-6bit-cgs8.mlmodelc/model.specialization.bundle --e5-platforms H13G,H14G,H15G,H16G,H16P,H17P,H17G,H18P,jit --e5-compute-units cpu,ane",
+            "e5_platforms": [
+              "H13G",
+              "H14G",
+              "H15G",
+              "H16G",
+              "H16P",
+              "H17P",
+              "H17G",
+              "H18P",
+              "jit"
+            ],
+            "e5_compute_units": [
+              "cpu",
+              "ane"
+            ],
+            "on_device_compilation": false,
+            "espressoc_version": "3525.1.1",
+            "ane_host_compiler_version": "9.509.0",
+            "mil_host_version": "3520.4.1"
+          },
+          "graph_header": {
+            "magic_hex": "cefaefbe",
+            "layout_dword": 7,
+            "head_hex": "cefaefbe800000000700000002000000"
+          },
+          "has_ane_graph": true,
+          "has_e5_payload": true,
+          "has_ml_program": false,
+          "has_bnns_ir": false,
+          "deferred_compilation": false,
+          "payloads": [
+            {
+              "relative_path": "H16.e5",
+              "bytes": 5920,
+              "role": "e5-bundle-payload",
+              "head_hex": "14000000000000000c001400040008000c0010000c000000f816000000150000",
+              "sha256_prefix": "21ec942c014bdf95"
+            },
+            {
+              "relative_path": "main/main_ane/model.hwx",
+              "bytes": 22183936,
+              "role": "espresso-ane-graph",
+              "head_hex": "cefaefbe80000000070000000200000011000000184100000000200000000000",
+              "sha256_prefix": "219e73cbd636f3bc"
+            }
+          ]
+        },
+        {
+          "platform": "H16G",
+          "bytes": 22189856,
+          "file_count": 2,
+          "roles": [
+            "e5-bundle-payload",
+            "espresso-ane-graph"
+          ],
+          "build": {
+            "compilation_command": "/AppleInternal/Library/BuildRoots/4~CNp5ugAhNhlim9NU-gtH_CTv0fehj-fetAgTajM/Applications/Xcode.app/Contents/Developer/Toolchains/iOS26.5.xctoolchain/usr/local/bin/espressoc_host -i /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Sources/CoreSceneUnderstanding_Sim/resources/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_decoder_kmeans-6bit-cgs8.mlmodelc/model.mil -o /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Binaries/CoreSceneUnderstanding_Sim/install/Symbols/BuiltProducts/CoreSceneUnderstanding.framework/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_decoder_kmeans-6bit-cgs8.mlmodelc/model.specialization.bundle --e5-platforms H13G,H14G,H15G,H16G,H16P,H17P,H17G,H18P,jit --e5-compute-units cpu,ane",
+            "e5_platforms": [
+              "H13G",
+              "H14G",
+              "H15G",
+              "H16G",
+              "H16P",
+              "H17P",
+              "H17G",
+              "H18P",
+              "jit"
+            ],
+            "e5_compute_units": [
+              "cpu",
+              "ane"
+            ],
+            "on_device_compilation": false,
+            "espressoc_version": "3525.1.1",
+            "ane_host_compiler_version": "9.509.0",
+            "mil_host_version": "3520.4.1"
+          },
+          "graph_header": {
+            "magic_hex": "cefaefbe",
+            "layout_dword": 7,
+            "head_hex": "cefaefbe800000000700000002000000"
+          },
+          "has_ane_graph": true,
+          "has_e5_payload": true,
+          "has_ml_program": false,
+          "has_bnns_ir": false,
+          "deferred_compilation": false,
+          "payloads": [
+            {
+              "relative_path": "H16G.e5",
+              "bytes": 5920,
+              "role": "e5-bundle-payload",
+              "head_hex": "14000000000000000c001400040008000c0010000c000000f816000000150000",
+              "sha256_prefix": "271bd81955d5bdc3"
+            },
+            {
+              "relative_path": "main/main_ane/model.hwx",
+              "bytes": 22183936,
+              "role": "espresso-ane-graph",
+              "head_hex": "cefaefbe80000000070000000200000011000000184100000000200000000000",
+              "sha256_prefix": "3eb29d6d2da2b171"
+            }
+          ]
+        },
+        {
+          "platform": "H17",
+          "bytes": 22189856,
+          "file_count": 2,
+          "roles": [
+            "e5-bundle-payload",
+            "espresso-ane-graph"
+          ],
+          "build": {
+            "compilation_command": "/AppleInternal/Library/BuildRoots/4~CNp5ugAhNhlim9NU-gtH_CTv0fehj-fetAgTajM/Applications/Xcode.app/Contents/Developer/Toolchains/iOS26.5.xctoolchain/usr/local/bin/espressoc_host -i /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Sources/CoreSceneUnderstanding_Sim/resources/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_decoder_kmeans-6bit-cgs8.mlmodelc/model.mil -o /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Binaries/CoreSceneUnderstanding_Sim/install/Symbols/BuiltProducts/CoreSceneUnderstanding.framework/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_decoder_kmeans-6bit-cgs8.mlmodelc/model.specialization.bundle --e5-platforms H13G,H14G,H15G,H16G,H16P,H17P,H17G,H18P,jit --e5-compute-units cpu,ane",
+            "e5_platforms": [
+              "H13G",
+              "H14G",
+              "H15G",
+              "H16G",
+              "H16P",
+              "H17P",
+              "H17G",
+              "H18P",
+              "jit"
+            ],
+            "e5_compute_units": [
+              "cpu",
+              "ane"
+            ],
+            "on_device_compilation": false,
+            "espressoc_version": "3525.1.1",
+            "ane_host_compiler_version": "9.509.0",
+            "mil_host_version": "3520.4.1"
+          },
+          "graph_header": {
+            "magic_hex": "cefaefbe",
+            "layout_dword": 9,
+            "head_hex": "cefaefbe800000000900000002000000"
+          },
+          "has_ane_graph": true,
+          "has_e5_payload": true,
+          "has_ml_program": false,
+          "has_bnns_ir": false,
+          "deferred_compilation": false,
+          "payloads": [
+            {
+              "relative_path": "H17.e5",
+              "bytes": 5920,
+              "role": "e5-bundle-payload",
+              "head_hex": "14000000000000000c001400040008000c0010000c000000f816000000150000",
+              "sha256_prefix": "46a0d6f5cc797ba6"
+            },
+            {
+              "relative_path": "main/main_ane/model.hwx",
+              "bytes": 22183936,
+              "role": "espresso-ane-graph",
+              "head_hex": "cefaefbe80000000090000000200000011000000184100000000200000000000",
+              "sha256_prefix": "3065a614ee1308e1"
+            }
+          ]
+        },
+        {
+          "platform": "H17G",
+          "bytes": 22189856,
+          "file_count": 2,
+          "roles": [
+            "e5-bundle-payload",
+            "espresso-ane-graph"
+          ],
+          "build": {
+            "compilation_command": "/AppleInternal/Library/BuildRoots/4~CNp5ugAhNhlim9NU-gtH_CTv0fehj-fetAgTajM/Applications/Xcode.app/Contents/Developer/Toolchains/iOS26.5.xctoolchain/usr/local/bin/espressoc_host -i /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Sources/CoreSceneUnderstanding_Sim/resources/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_decoder_kmeans-6bit-cgs8.mlmodelc/model.mil -o /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Binaries/CoreSceneUnderstanding_Sim/install/Symbols/BuiltProducts/CoreSceneUnderstanding.framework/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_decoder_kmeans-6bit-cgs8.mlmodelc/model.specialization.bundle --e5-platforms H13G,H14G,H15G,H16G,H16P,H17P,H17G,H18P,jit --e5-compute-units cpu,ane",
+            "e5_platforms": [
+              "H13G",
+              "H14G",
+              "H15G",
+              "H16G",
+              "H16P",
+              "H17P",
+              "H17G",
+              "H18P",
+              "jit"
+            ],
+            "e5_compute_units": [
+              "cpu",
+              "ane"
+            ],
+            "on_device_compilation": false,
+            "espressoc_version": "3525.1.1",
+            "ane_host_compiler_version": "9.509.0",
+            "mil_host_version": "3520.4.1"
+          },
+          "graph_header": {
+            "magic_hex": "cefaefbe",
+            "layout_dword": 9,
+            "head_hex": "cefaefbe800000000900000002000000"
+          },
+          "has_ane_graph": true,
+          "has_e5_payload": true,
+          "has_ml_program": false,
+          "has_bnns_ir": false,
+          "deferred_compilation": false,
+          "payloads": [
+            {
+              "relative_path": "H17G.e5",
+              "bytes": 5920,
+              "role": "e5-bundle-payload",
+              "head_hex": "14000000000000000c001400040008000c0010000c000000f816000000150000",
+              "sha256_prefix": "3efed4a09f72cf5d"
+            },
+            {
+              "relative_path": "main/main_ane/model.hwx",
+              "bytes": 22183936,
+              "role": "espresso-ane-graph",
+              "head_hex": "cefaefbe80000000090000000200000011000000184100000000200000000000",
+              "sha256_prefix": "fc9e05d0fbd64e88"
+            }
+          ]
+        },
+        {
+          "platform": "H18",
+          "bytes": 22189856,
+          "file_count": 2,
+          "roles": [
+            "e5-bundle-payload",
+            "espresso-ane-graph"
+          ],
+          "build": {
+            "compilation_command": "/AppleInternal/Library/BuildRoots/4~CNp5ugAhNhlim9NU-gtH_CTv0fehj-fetAgTajM/Applications/Xcode.app/Contents/Developer/Toolchains/iOS26.5.xctoolchain/usr/local/bin/espressoc_host -i /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Sources/CoreSceneUnderstanding_Sim/resources/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_decoder_kmeans-6bit-cgs8.mlmodelc/model.mil -o /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Binaries/CoreSceneUnderstanding_Sim/install/Symbols/BuiltProducts/CoreSceneUnderstanding.framework/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_decoder_kmeans-6bit-cgs8.mlmodelc/model.specialization.bundle --e5-platforms H13G,H14G,H15G,H16G,H16P,H17P,H17G,H18P,jit --e5-compute-units cpu,ane",
+            "e5_platforms": [
+              "H13G",
+              "H14G",
+              "H15G",
+              "H16G",
+              "H16P",
+              "H17P",
+              "H17G",
+              "H18P",
+              "jit"
+            ],
+            "e5_compute_units": [
+              "cpu",
+              "ane"
+            ],
+            "on_device_compilation": false,
+            "espressoc_version": "3525.1.1",
+            "ane_host_compiler_version": "9.509.0",
+            "mil_host_version": "3520.4.1"
+          },
+          "graph_header": {
+            "magic_hex": "cefaefbe",
+            "layout_dword": 10,
+            "head_hex": "cefaefbe800000000a00000002000000"
+          },
+          "has_ane_graph": true,
+          "has_e5_payload": true,
+          "has_ml_program": false,
+          "has_bnns_ir": false,
+          "deferred_compilation": false,
+          "payloads": [
+            {
+              "relative_path": "H18.e5",
+              "bytes": 5920,
+              "role": "e5-bundle-payload",
+              "head_hex": "14000000000000000c001400040008000c0010000c000000f816000000150000",
+              "sha256_prefix": "d9b0abf4219aa610"
+            },
+            {
+              "relative_path": "main/main_ane/model.hwx",
+              "bytes": 22183936,
+              "role": "espresso-ane-graph",
+              "head_hex": "cefaefbe800000000a0000000200000011000000184100000000200000000000",
+              "sha256_prefix": "37fdc43a37c16bc7"
+            }
+          ]
+        },
+        {
+          "platform": "jit",
+          "bytes": 12883834,
+          "file_count": 3,
+          "roles": [
+            "e5-bundle-payload",
+            "jit-graph-source",
+            "weights"
+          ],
+          "build": {
+            "compilation_command": "/AppleInternal/Library/BuildRoots/4~CNp5ugAhNhlim9NU-gtH_CTv0fehj-fetAgTajM/Applications/Xcode.app/Contents/Developer/Toolchains/iOS26.5.xctoolchain/usr/local/bin/espressoc_host -i /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Sources/CoreSceneUnderstanding_Sim/resources/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_decoder_kmeans-6bit-cgs8.mlmodelc/model.mil -o /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Binaries/CoreSceneUnderstanding_Sim/install/Symbols/BuiltProducts/CoreSceneUnderstanding.framework/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_decoder_kmeans-6bit-cgs8.mlmodelc/model.specialization.bundle --e5-platforms H13G,H14G,H15G,H16G,H16P,H17P,H17G,H18P,jit --e5-compute-units cpu,ane",
+            "e5_platforms": [
+              "H13G",
+              "H14G",
+              "H15G",
+              "H16G",
+              "H16P",
+              "H17P",
+              "H17G",
+              "H18P",
+              "jit"
+            ],
+            "e5_compute_units": [
+              "cpu",
+              "ane"
+            ],
+            "on_device_compilation": false,
+            "espressoc_version": "3525.1.1",
+            "ane_host_compiler_version": "9.509.0",
+            "mil_host_version": "3520.4.1"
+          },
+          "graph_header": {},
+          "has_ane_graph": false,
+          "has_e5_payload": true,
+          "has_ml_program": true,
+          "has_bnns_ir": false,
+          "deferred_compilation": true,
+          "payloads": [
+            {
+              "relative_path": "jit.e5",
+              "bytes": 4016,
+              "role": "e5-bundle-payload",
+              "head_hex": "14000000000000000c001400040008000c0010000c000000880f0000c40d0000",
+              "sha256_prefix": "3a5625d6fd75821a"
+            },
+            {
+              "relative_path": "main/main_jit_call/jit_call.mil",
+              "bytes": 143114,
+              "role": "jit-graph-source",
+              "head_hex": "70726f6772616d28312e33290a5b6275696c64496e666f203d20646963743c73",
+              "sha256_prefix": "bef06c0a04d960ea"
+            },
+            {
+              "relative_path": "main/main_jit_call/weights.bin",
+              "bytes": 12736704,
+              "role": "weights",
+              "head_hex": "7300000002000000000000000000000000000000000000000000000000000000",
+              "sha256_prefix": "075bc0ef0f7136ae"
+            }
+          ]
+        }
+      ],
+      "platforms": [
+        "H13G",
+        "H14G",
+        "H15G",
+        "H16",
+        "H16G",
+        "H17",
+        "H17G",
+        "H18",
+        "jit"
+      ],
+      "identical_payload_groups": []
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_bridge_kmeans-8bit-cgs8.mlmodelc",
+      "exists": true,
+      "specialization_bundle": true,
+      "top_level": [
+        "analytics",
+        "coremldata.bin",
+        "metadata.json",
+        "model.specialization.bundle"
+      ],
+      "variants": [
+        {
+          "platform": "H13G",
+          "bytes": 4247840,
+          "file_count": 2,
+          "roles": [
+            "e5-bundle-payload",
+            "espresso-ane-graph"
+          ],
+          "build": {
+            "compilation_command": "/AppleInternal/Library/BuildRoots/4~CNp5ugAhNhlim9NU-gtH_CTv0fehj-fetAgTajM/Applications/Xcode.app/Contents/Developer/Toolchains/iOS26.5.xctoolchain/usr/local/bin/espressoc_host -i /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Sources/CoreSceneUnderstanding_Sim/resources/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_bridge_kmeans-8bit-cgs8.mlmodelc/model.mil -o /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Binaries/CoreSceneUnderstanding_Sim/install/Symbols/BuiltProducts/CoreSceneUnderstanding.framework/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_bridge_kmeans-8bit-cgs8.mlmodelc/model.specialization.bundle --e5-platforms H13G,H14G,H15G,H16G,H16P,H17P,H17G,H18P,jit --e5-compute-units cpu,ane",
+            "e5_platforms": [
+              "H13G",
+              "H14G",
+              "H15G",
+              "H16G",
+              "H16P",
+              "H17P",
+              "H17G",
+              "H18P",
+              "jit"
+            ],
+            "e5_compute_units": [
+              "cpu",
+              "ane"
+            ],
+            "on_device_compilation": false,
+            "espressoc_version": "3525.1.1",
+            "ane_host_compiler_version": "9.509.0",
+            "mil_host_version": "3520.4.1"
+          },
+          "graph_header": {
+            "magic_hex": "cefaefbe",
+            "layout_dword": 4,
+            "head_hex": "cefaefbe800000000400000002000000"
+          },
+          "has_ane_graph": true,
+          "has_e5_payload": true,
+          "has_ml_program": false,
+          "has_bnns_ir": false,
+          "deferred_compilation": false,
+          "payloads": [
+            {
+              "relative_path": "H13G.e5",
+              "bytes": 4384,
+              "role": "e5-bundle-payload",
+              "head_hex": "14000000000000000c001400040008000c0010000c000000f8100000000f0000",
+              "sha256_prefix": "67cfa9f80cc7607c"
+            },
+            {
+              "relative_path": "main/main_ane/model.hwx",
+              "bytes": 4243456,
+              "role": "espresso-ane-graph",
+              "head_hex": "cefaefbe8000000004000000020000000e000000883200000000200000000000",
+              "sha256_prefix": "dec979774a18b574"
+            }
+          ]
+        },
+        {
+          "platform": "H14G",
+          "bytes": 4198688,
+          "file_count": 2,
+          "roles": [
+            "e5-bundle-payload",
+            "espresso-ane-graph"
+          ],
+          "build": {
+            "compilation_command": "/AppleInternal/Library/BuildRoots/4~CNp5ugAhNhlim9NU-gtH_CTv0fehj-fetAgTajM/Applications/Xcode.app/Contents/Developer/Toolchains/iOS26.5.xctoolchain/usr/local/bin/espressoc_host -i /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Sources/CoreSceneUnderstanding_Sim/resources/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_bridge_kmeans-8bit-cgs8.mlmodelc/model.mil -o /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Binaries/CoreSceneUnderstanding_Sim/install/Symbols/BuiltProducts/CoreSceneUnderstanding.framework/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_bridge_kmeans-8bit-cgs8.mlmodelc/model.specialization.bundle --e5-platforms H13G,H14G,H15G,H16G,H16P,H17P,H17G,H18P,jit --e5-compute-units cpu,ane",
+            "e5_platforms": [
+              "H13G",
+              "H14G",
+              "H15G",
+              "H16G",
+              "H16P",
+              "H17P",
+              "H17G",
+              "H18P",
+              "jit"
+            ],
+            "e5_compute_units": [
+              "cpu",
+              "ane"
+            ],
+            "on_device_compilation": false,
+            "espressoc_version": "3525.1.1",
+            "ane_host_compiler_version": "9.509.0",
+            "mil_host_version": "3520.4.1"
+          },
+          "graph_header": {
+            "magic_hex": "cefaefbe",
+            "layout_dword": 5,
+            "head_hex": "cefaefbe800000000500000002000000"
+          },
+          "has_ane_graph": true,
+          "has_e5_payload": true,
+          "has_ml_program": false,
+          "has_bnns_ir": false,
+          "deferred_compilation": false,
+          "payloads": [
+            {
+              "relative_path": "H14G.e5",
+              "bytes": 4384,
+              "role": "e5-bundle-payload",
+              "head_hex": "14000000000000000c001400040008000c0010000c000000f8100000000f0000",
+              "sha256_prefix": "d81ae06257a8b2f5"
+            },
+            {
+              "relative_path": "main/main_ane/model.hwx",
+              "bytes": 4194304,
+              "role": "espresso-ane-graph",
+              "head_hex": "cefaefbe8000000005000000020000000e000000983200000000200000000000",
+              "sha256_prefix": "352e2961fcdfd032"
+            }
+          ]
+        },
+        {
+          "platform": "H15G",
+          "bytes": 4198688,
+          "file_count": 2,
+          "roles": [
+            "e5-bundle-payload",
+            "espresso-ane-graph"
+          ],
+          "build": {
+            "compilation_command": "/AppleInternal/Library/BuildRoots/4~CNp5ugAhNhlim9NU-gtH_CTv0fehj-fetAgTajM/Applications/Xcode.app/Contents/Developer/Toolchains/iOS26.5.xctoolchain/usr/local/bin/espressoc_host -i /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Sources/CoreSceneUnderstanding_Sim/resources/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_bridge_kmeans-8bit-cgs8.mlmodelc/model.mil -o /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Binaries/CoreSceneUnderstanding_Sim/install/Symbols/BuiltProducts/CoreSceneUnderstanding.framework/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_bridge_kmeans-8bit-cgs8.mlmodelc/model.specialization.bundle --e5-platforms H13G,H14G,H15G,H16G,H16P,H17P,H17G,H18P,jit --e5-compute-units cpu,ane",
+            "e5_platforms": [
+              "H13G",
+              "H14G",
+              "H15G",
+              "H16G",
+              "H16P",
+              "H17P",
+              "H17G",
+              "H18P",
+              "jit"
+            ],
+            "e5_compute_units": [
+              "cpu",
+              "ane"
+            ],
+            "on_device_compilation": false,
+            "espressoc_version": "3525.1.1",
+            "ane_host_compiler_version": "9.509.0",
+            "mil_host_version": "3520.4.1"
+          },
+          "graph_header": {
+            "magic_hex": "cefaefbe",
+            "layout_dword": 6,
+            "head_hex": "cefaefbe800000000600000002000000"
+          },
+          "has_ane_graph": true,
+          "has_e5_payload": true,
+          "has_ml_program": false,
+          "has_bnns_ir": false,
+          "deferred_compilation": false,
+          "payloads": [
+            {
+              "relative_path": "H15G.e5",
+              "bytes": 4384,
+              "role": "e5-bundle-payload",
+              "head_hex": "14000000000000000c001400040008000c0010000c000000f8100000000f0000",
+              "sha256_prefix": "08bf56a5b811175a"
+            },
+            {
+              "relative_path": "main/main_ane/model.hwx",
+              "bytes": 4194304,
+              "role": "espresso-ane-graph",
+              "head_hex": "cefaefbe8000000006000000020000000e000000b83200000000200000000000",
+              "sha256_prefix": "27c19f1452d315c6"
+            }
+          ]
+        },
+        {
+          "platform": "H16",
+          "bytes": 4198688,
+          "file_count": 2,
+          "roles": [
+            "e5-bundle-payload",
+            "espresso-ane-graph"
+          ],
+          "build": {
+            "compilation_command": "/AppleInternal/Library/BuildRoots/4~CNp5ugAhNhlim9NU-gtH_CTv0fehj-fetAgTajM/Applications/Xcode.app/Contents/Developer/Toolchains/iOS26.5.xctoolchain/usr/local/bin/espressoc_host -i /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Sources/CoreSceneUnderstanding_Sim/resources/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_bridge_kmeans-8bit-cgs8.mlmodelc/model.mil -o /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Binaries/CoreSceneUnderstanding_Sim/install/Symbols/BuiltProducts/CoreSceneUnderstanding.framework/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_bridge_kmeans-8bit-cgs8.mlmodelc/model.specialization.bundle --e5-platforms H13G,H14G,H15G,H16G,H16P,H17P,H17G,H18P,jit --e5-compute-units cpu,ane",
+            "e5_platforms": [
+              "H13G",
+              "H14G",
+              "H15G",
+              "H16G",
+              "H16P",
+              "H17P",
+              "H17G",
+              "H18P",
+              "jit"
+            ],
+            "e5_compute_units": [
+              "cpu",
+              "ane"
+            ],
+            "on_device_compilation": false,
+            "espressoc_version": "3525.1.1",
+            "ane_host_compiler_version": "9.509.0",
+            "mil_host_version": "3520.4.1"
+          },
+          "graph_header": {
+            "magic_hex": "cefaefbe",
+            "layout_dword": 7,
+            "head_hex": "cefaefbe800000000700000002000000"
+          },
+          "has_ane_graph": true,
+          "has_e5_payload": true,
+          "has_ml_program": false,
+          "has_bnns_ir": false,
+          "deferred_compilation": false,
+          "payloads": [
+            {
+              "relative_path": "H16.e5",
+              "bytes": 4384,
+              "role": "e5-bundle-payload",
+              "head_hex": "14000000000000000c001400040008000c0010000c000000f8100000000f0000",
+              "sha256_prefix": "1642e6941c30cc3c"
+            },
+            {
+              "relative_path": "main/main_ane/model.hwx",
+              "bytes": 4194304,
+              "role": "espresso-ane-graph",
+              "head_hex": "cefaefbe8000000007000000020000000e000000b83200000000200000000000",
+              "sha256_prefix": "0988e7eff165dc08"
+            }
+          ]
+        },
+        {
+          "platform": "H16G",
+          "bytes": 4198688,
+          "file_count": 2,
+          "roles": [
+            "e5-bundle-payload",
+            "espresso-ane-graph"
+          ],
+          "build": {
+            "compilation_command": "/AppleInternal/Library/BuildRoots/4~CNp5ugAhNhlim9NU-gtH_CTv0fehj-fetAgTajM/Applications/Xcode.app/Contents/Developer/Toolchains/iOS26.5.xctoolchain/usr/local/bin/espressoc_host -i /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Sources/CoreSceneUnderstanding_Sim/resources/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_bridge_kmeans-8bit-cgs8.mlmodelc/model.mil -o /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Binaries/CoreSceneUnderstanding_Sim/install/Symbols/BuiltProducts/CoreSceneUnderstanding.framework/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_bridge_kmeans-8bit-cgs8.mlmodelc/model.specialization.bundle --e5-platforms H13G,H14G,H15G,H16G,H16P,H17P,H17G,H18P,jit --e5-compute-units cpu,ane",
+            "e5_platforms": [
+              "H13G",
+              "H14G",
+              "H15G",
+              "H16G",
+              "H16P",
+              "H17P",
+              "H17G",
+              "H18P",
+              "jit"
+            ],
+            "e5_compute_units": [
+              "cpu",
+              "ane"
+            ],
+            "on_device_compilation": false,
+            "espressoc_version": "3525.1.1",
+            "ane_host_compiler_version": "9.509.0",
+            "mil_host_version": "3520.4.1"
+          },
+          "graph_header": {
+            "magic_hex": "cefaefbe",
+            "layout_dword": 7,
+            "head_hex": "cefaefbe800000000700000002000000"
+          },
+          "has_ane_graph": true,
+          "has_e5_payload": true,
+          "has_ml_program": false,
+          "has_bnns_ir": false,
+          "deferred_compilation": false,
+          "payloads": [
+            {
+              "relative_path": "H16G.e5",
+              "bytes": 4384,
+              "role": "e5-bundle-payload",
+              "head_hex": "14000000000000000c001400040008000c0010000c000000f8100000000f0000",
+              "sha256_prefix": "4b016ca1b2fba11a"
+            },
+            {
+              "relative_path": "main/main_ane/model.hwx",
+              "bytes": 4194304,
+              "role": "espresso-ane-graph",
+              "head_hex": "cefaefbe8000000007000000020000000e000000b83200000000200000000000",
+              "sha256_prefix": "d976f6eb7d85e3b3"
+            }
+          ]
+        },
+        {
+          "platform": "H17",
+          "bytes": 4198688,
+          "file_count": 2,
+          "roles": [
+            "e5-bundle-payload",
+            "espresso-ane-graph"
+          ],
+          "build": {
+            "compilation_command": "/AppleInternal/Library/BuildRoots/4~CNp5ugAhNhlim9NU-gtH_CTv0fehj-fetAgTajM/Applications/Xcode.app/Contents/Developer/Toolchains/iOS26.5.xctoolchain/usr/local/bin/espressoc_host -i /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Sources/CoreSceneUnderstanding_Sim/resources/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_bridge_kmeans-8bit-cgs8.mlmodelc/model.mil -o /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Binaries/CoreSceneUnderstanding_Sim/install/Symbols/BuiltProducts/CoreSceneUnderstanding.framework/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_bridge_kmeans-8bit-cgs8.mlmodelc/model.specialization.bundle --e5-platforms H13G,H14G,H15G,H16G,H16P,H17P,H17G,H18P,jit --e5-compute-units cpu,ane",
+            "e5_platforms": [
+              "H13G",
+              "H14G",
+              "H15G",
+              "H16G",
+              "H16P",
+              "H17P",
+              "H17G",
+              "H18P",
+              "jit"
+            ],
+            "e5_compute_units": [
+              "cpu",
+              "ane"
+            ],
+            "on_device_compilation": false,
+            "espressoc_version": "3525.1.1",
+            "ane_host_compiler_version": "9.509.0",
+            "mil_host_version": "3520.4.1"
+          },
+          "graph_header": {
+            "magic_hex": "cefaefbe",
+            "layout_dword": 9,
+            "head_hex": "cefaefbe800000000900000002000000"
+          },
+          "has_ane_graph": true,
+          "has_e5_payload": true,
+          "has_ml_program": false,
+          "has_bnns_ir": false,
+          "deferred_compilation": false,
+          "payloads": [
+            {
+              "relative_path": "H17.e5",
+              "bytes": 4384,
+              "role": "e5-bundle-payload",
+              "head_hex": "14000000000000000c001400040008000c0010000c000000f8100000000f0000",
+              "sha256_prefix": "44d76e731ca9b20f"
+            },
+            {
+              "relative_path": "main/main_ane/model.hwx",
+              "bytes": 4194304,
+              "role": "espresso-ane-graph",
+              "head_hex": "cefaefbe8000000009000000020000000e000000b83200000000200000000000",
+              "sha256_prefix": "88cf58b9d3cb09f7"
+            }
+          ]
+        },
+        {
+          "platform": "H17G",
+          "bytes": 4198688,
+          "file_count": 2,
+          "roles": [
+            "e5-bundle-payload",
+            "espresso-ane-graph"
+          ],
+          "build": {
+            "compilation_command": "/AppleInternal/Library/BuildRoots/4~CNp5ugAhNhlim9NU-gtH_CTv0fehj-fetAgTajM/Applications/Xcode.app/Contents/Developer/Toolchains/iOS26.5.xctoolchain/usr/local/bin/espressoc_host -i /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Sources/CoreSceneUnderstanding_Sim/resources/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_bridge_kmeans-8bit-cgs8.mlmodelc/model.mil -o /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Binaries/CoreSceneUnderstanding_Sim/install/Symbols/BuiltProducts/CoreSceneUnderstanding.framework/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_bridge_kmeans-8bit-cgs8.mlmodelc/model.specialization.bundle --e5-platforms H13G,H14G,H15G,H16G,H16P,H17P,H17G,H18P,jit --e5-compute-units cpu,ane",
+            "e5_platforms": [
+              "H13G",
+              "H14G",
+              "H15G",
+              "H16G",
+              "H16P",
+              "H17P",
+              "H17G",
+              "H18P",
+              "jit"
+            ],
+            "e5_compute_units": [
+              "cpu",
+              "ane"
+            ],
+            "on_device_compilation": false,
+            "espressoc_version": "3525.1.1",
+            "ane_host_compiler_version": "9.509.0",
+            "mil_host_version": "3520.4.1"
+          },
+          "graph_header": {
+            "magic_hex": "cefaefbe",
+            "layout_dword": 9,
+            "head_hex": "cefaefbe800000000900000002000000"
+          },
+          "has_ane_graph": true,
+          "has_e5_payload": true,
+          "has_ml_program": false,
+          "has_bnns_ir": false,
+          "deferred_compilation": false,
+          "payloads": [
+            {
+              "relative_path": "H17G.e5",
+              "bytes": 4384,
+              "role": "e5-bundle-payload",
+              "head_hex": "14000000000000000c001400040008000c0010000c000000f8100000000f0000",
+              "sha256_prefix": "8ab623de5c49e3f1"
+            },
+            {
+              "relative_path": "main/main_ane/model.hwx",
+              "bytes": 4194304,
+              "role": "espresso-ane-graph",
+              "head_hex": "cefaefbe8000000009000000020000000e000000b83200000000200000000000",
+              "sha256_prefix": "68163187b0f3d638"
+            }
+          ]
+        },
+        {
+          "platform": "H18",
+          "bytes": 4198688,
+          "file_count": 2,
+          "roles": [
+            "e5-bundle-payload",
+            "espresso-ane-graph"
+          ],
+          "build": {
+            "compilation_command": "/AppleInternal/Library/BuildRoots/4~CNp5ugAhNhlim9NU-gtH_CTv0fehj-fetAgTajM/Applications/Xcode.app/Contents/Developer/Toolchains/iOS26.5.xctoolchain/usr/local/bin/espressoc_host -i /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Sources/CoreSceneUnderstanding_Sim/resources/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_bridge_kmeans-8bit-cgs8.mlmodelc/model.mil -o /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Binaries/CoreSceneUnderstanding_Sim/install/Symbols/BuiltProducts/CoreSceneUnderstanding.framework/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_bridge_kmeans-8bit-cgs8.mlmodelc/model.specialization.bundle --e5-platforms H13G,H14G,H15G,H16G,H16P,H17P,H17G,H18P,jit --e5-compute-units cpu,ane",
+            "e5_platforms": [
+              "H13G",
+              "H14G",
+              "H15G",
+              "H16G",
+              "H16P",
+              "H17P",
+              "H17G",
+              "H18P",
+              "jit"
+            ],
+            "e5_compute_units": [
+              "cpu",
+              "ane"
+            ],
+            "on_device_compilation": false,
+            "espressoc_version": "3525.1.1",
+            "ane_host_compiler_version": "9.509.0",
+            "mil_host_version": "3520.4.1"
+          },
+          "graph_header": {
+            "magic_hex": "cefaefbe",
+            "layout_dword": 10,
+            "head_hex": "cefaefbe800000000a00000002000000"
+          },
+          "has_ane_graph": true,
+          "has_e5_payload": true,
+          "has_ml_program": false,
+          "has_bnns_ir": false,
+          "deferred_compilation": false,
+          "payloads": [
+            {
+              "relative_path": "H18.e5",
+              "bytes": 4384,
+              "role": "e5-bundle-payload",
+              "head_hex": "14000000000000000c001400040008000c0010000c000000f8100000000f0000",
+              "sha256_prefix": "982c29ef732a91a4"
+            },
+            {
+              "relative_path": "main/main_ane/model.hwx",
+              "bytes": 4194304,
+              "role": "espresso-ane-graph",
+              "head_hex": "cefaefbe800000000a000000020000000e000000b83200000000200000000000",
+              "sha256_prefix": "c738e3426e21a0ec"
+            }
+          ]
+        },
+        {
+          "platform": "jit",
+          "bytes": 4012024,
+          "file_count": 3,
+          "roles": [
+            "e5-bundle-payload",
+            "jit-graph-source",
+            "weights"
+          ],
+          "build": {
+            "compilation_command": "/AppleInternal/Library/BuildRoots/4~CNp5ugAhNhlim9NU-gtH_CTv0fehj-fetAgTajM/Applications/Xcode.app/Contents/Developer/Toolchains/iOS26.5.xctoolchain/usr/local/bin/espressoc_host -i /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Sources/CoreSceneUnderstanding_Sim/resources/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_bridge_kmeans-8bit-cgs8.mlmodelc/model.mil -o /Library/Caches/com.apple.xbs/2B7F5254-E73E-45D5-917C-28747839297D/TemporaryDirectory.VMBjrf/Binaries/CoreSceneUnderstanding_Sim/install/Symbols/BuiltProducts/CoreSceneUnderstanding.framework/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_bridge_kmeans-8bit-cgs8.mlmodelc/model.specialization.bundle --e5-platforms H13G,H14G,H15G,H16G,H16P,H17P,H17G,H18P,jit --e5-compute-units cpu,ane",
+            "e5_platforms": [
+              "H13G",
+              "H14G",
+              "H15G",
+              "H16G",
+              "H16P",
+              "H17P",
+              "H17G",
+              "H18P",
+              "jit"
+            ],
+            "e5_compute_units": [
+              "cpu",
+              "ane"
+            ],
+            "on_device_compilation": false,
+            "espressoc_version": "3525.1.1",
+            "ane_host_compiler_version": "9.509.0",
+            "mil_host_version": "3520.4.1"
+          },
+          "graph_header": {},
+          "has_ane_graph": false,
+          "has_e5_payload": true,
+          "has_ml_program": true,
+          "has_bnns_ir": false,
+          "deferred_compilation": true,
+          "payloads": [
+            {
+              "relative_path": "jit.e5",
+              "bytes": 3720,
+              "role": "e5-bundle-payload",
+              "head_hex": "14000000000000000c001400040008000c0010000c000000600e00009c0c0000",
+              "sha256_prefix": "10cd50c4775a0bb4"
+            },
+            {
+              "relative_path": "main/main_jit_call/jit_call.mil",
+              "bytes": 25968,
+              "role": "jit-graph-source",
+              "head_hex": "70726f6772616d28312e33290a5b6275696c64496e666f203d20646963743c73",
+              "sha256_prefix": "1890b98efb29c3d2"
+            },
+            {
+              "relative_path": "main/main_jit_call/weights.bin",
+              "bytes": 3982336,
+              "role": "weights",
+              "head_hex": "1f00000002000000000000000000000000000000000000000000000000000000",
+              "sha256_prefix": "e49bd44d5d1fa7ed"
+            }
+          ]
+        }
+      ],
+      "platforms": [
+        "H13G",
+        "H14G",
+        "H15G",
+        "H16",
+        "H16G",
+        "H17",
+        "H17G",
+        "H18",
+        "jit"
+      ],
+      "identical_payload_groups": []
+    }
+  ],
+  "count": 4,
+  "differences": [
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/text_md7_6bit_ctx_512_77.mlmodelc",
+      "payload": "main_ctx_77/main_ctx_77_bnns/bnns_program.bnnsir",
+      "comparable": true,
+      "left_bytes": 819200,
+      "right_bytes": 819200,
+      "differing_bytes": 3,
+      "differing_percent": 0.000366,
+      "differing_mib_chunks": 1,
+      "first_difference_offset": 336,
+      "identical": false,
+      "left": "H13",
+      "right": "H14"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/text_md7_6bit_ctx_512_77.mlmodelc",
+      "payload": "main_ctx_512/main_ctx_512_bnns/bnns_program.bnnsir",
+      "comparable": true,
+      "left_bytes": 819200,
+      "right_bytes": 819200,
+      "differing_bytes": 3,
+      "differing_percent": 0.000366,
+      "differing_mib_chunks": 1,
+      "first_difference_offset": 336,
+      "identical": false,
+      "left": "H13",
+      "right": "H15"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/text_md7_6bit_ctx_512_77.mlmodelc",
+      "payload": "main_ctx_77/main_ctx_77_bnns/bnns_program.bnnsir",
+      "comparable": true,
+      "left_bytes": 819200,
+      "right_bytes": 819200,
+      "differing_bytes": 3,
+      "differing_percent": 0.000366,
+      "differing_mib_chunks": 1,
+      "first_difference_offset": 336,
+      "identical": false,
+      "left": "H13",
+      "right": "H15"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/text_md7_6bit_ctx_512_77.mlmodelc",
+      "payload": "main_ctx_512/main_ctx_512_bnns/bnns_program.bnnsir",
+      "comparable": true,
+      "left_bytes": 819200,
+      "right_bytes": 819200,
+      "differing_bytes": 3,
+      "differing_percent": 0.000366,
+      "differing_mib_chunks": 1,
+      "first_difference_offset": 336,
+      "identical": false,
+      "left": "H13",
+      "right": "H16"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/text_md7_6bit_ctx_512_77.mlmodelc",
+      "payload": "main_ctx_77/main_ctx_77_bnns/bnns_program.bnnsir",
+      "comparable": true,
+      "left_bytes": 819200,
+      "right_bytes": 819200,
+      "differing_bytes": 3,
+      "differing_percent": 0.000366,
+      "differing_mib_chunks": 1,
+      "first_difference_offset": 336,
+      "identical": false,
+      "left": "H13",
+      "right": "H16"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/text_md7_6bit_ctx_512_77.mlmodelc",
+      "payload": "main_ctx_512/main_ctx_512_bnns/bnns_program.bnnsir",
+      "comparable": true,
+      "left_bytes": 819200,
+      "right_bytes": 819200,
+      "differing_bytes": 3,
+      "differing_percent": 0.000366,
+      "differing_mib_chunks": 1,
+      "first_difference_offset": 336,
+      "identical": false,
+      "left": "H13",
+      "right": "H17"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/text_md7_6bit_ctx_512_77.mlmodelc",
+      "payload": "main_ctx_77/main_ctx_77_bnns/bnns_program.bnnsir",
+      "comparable": true,
+      "left_bytes": 819200,
+      "right_bytes": 819200,
+      "differing_bytes": 3,
+      "differing_percent": 0.000366,
+      "differing_mib_chunks": 1,
+      "first_difference_offset": 336,
+      "identical": false,
+      "left": "H13",
+      "right": "H17"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/text_md7_6bit_ctx_512_77.mlmodelc",
+      "payload": "main_ctx_512/main_ctx_512_bnns/bnns_program.bnnsir",
+      "comparable": true,
+      "left_bytes": 819200,
+      "right_bytes": 819200,
+      "differing_bytes": 1035,
+      "differing_percent": 0.126343,
+      "differing_mib_chunks": 1,
+      "first_difference_offset": 48,
+      "identical": false,
+      "left": "H13",
+      "right": "H18"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/text_md7_6bit_ctx_512_77.mlmodelc",
+      "payload": "main_ctx_77/main_ctx_77_bnns/bnns_program.bnnsir",
+      "comparable": true,
+      "left_bytes": 819200,
+      "right_bytes": 819200,
+      "differing_bytes": 1037,
+      "differing_percent": 0.126587,
+      "differing_mib_chunks": 1,
+      "first_difference_offset": 48,
+      "identical": false,
+      "left": "H13",
+      "right": "H18"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/text_md7_6bit_ctx_512_77.mlmodelc",
+      "payload": "main_ctx_77/main_ctx_77_bnns/bnns_program.bnnsir",
+      "comparable": true,
+      "left_bytes": 819200,
+      "right_bytes": 819200,
+      "differing_bytes": 0,
+      "differing_percent": 0.0,
+      "differing_mib_chunks": 0,
+      "first_difference_offset": null,
+      "identical": true,
+      "left": "H14",
+      "right": "H15"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/text_md7_6bit_ctx_512_77.mlmodelc",
+      "payload": "main_ctx_77/main_ctx_77_bnns/bnns_program.bnnsir",
+      "comparable": true,
+      "left_bytes": 819200,
+      "right_bytes": 819200,
+      "differing_bytes": 0,
+      "differing_percent": 0.0,
+      "differing_mib_chunks": 0,
+      "first_difference_offset": null,
+      "identical": true,
+      "left": "H14",
+      "right": "H16"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/text_md7_6bit_ctx_512_77.mlmodelc",
+      "payload": "main_ctx_77/main_ctx_77_bnns/bnns_program.bnnsir",
+      "comparable": true,
+      "left_bytes": 819200,
+      "right_bytes": 819200,
+      "differing_bytes": 0,
+      "differing_percent": 0.0,
+      "differing_mib_chunks": 0,
+      "first_difference_offset": null,
+      "identical": true,
+      "left": "H14",
+      "right": "H17"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/text_md7_6bit_ctx_512_77.mlmodelc",
+      "payload": "main_ctx_77/main_ctx_77_bnns/bnns_program.bnnsir",
+      "comparable": true,
+      "left_bytes": 819200,
+      "right_bytes": 819200,
+      "differing_bytes": 1037,
+      "differing_percent": 0.126587,
+      "differing_mib_chunks": 1,
+      "first_difference_offset": 48,
+      "identical": false,
+      "left": "H14",
+      "right": "H18"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/text_md7_6bit_ctx_512_77.mlmodelc",
+      "payload": "main_ctx_512/main_ctx_512_bnns/bnns_program.bnnsir",
+      "comparable": true,
+      "left_bytes": 819200,
+      "right_bytes": 819200,
+      "differing_bytes": 0,
+      "differing_percent": 0.0,
+      "differing_mib_chunks": 0,
+      "first_difference_offset": null,
+      "identical": true,
+      "left": "H15",
+      "right": "H16"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/text_md7_6bit_ctx_512_77.mlmodelc",
+      "payload": "main_ctx_77/main_ctx_77_bnns/bnns_program.bnnsir",
+      "comparable": true,
+      "left_bytes": 819200,
+      "right_bytes": 819200,
+      "differing_bytes": 0,
+      "differing_percent": 0.0,
+      "differing_mib_chunks": 0,
+      "first_difference_offset": null,
+      "identical": true,
+      "left": "H15",
+      "right": "H16"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/text_md7_6bit_ctx_512_77.mlmodelc",
+      "payload": "main_ctx_512/main_ctx_512_bnns/bnns_program.bnnsir",
+      "comparable": true,
+      "left_bytes": 819200,
+      "right_bytes": 819200,
+      "differing_bytes": 0,
+      "differing_percent": 0.0,
+      "differing_mib_chunks": 0,
+      "first_difference_offset": null,
+      "identical": true,
+      "left": "H15",
+      "right": "H17"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/text_md7_6bit_ctx_512_77.mlmodelc",
+      "payload": "main_ctx_77/main_ctx_77_bnns/bnns_program.bnnsir",
+      "comparable": true,
+      "left_bytes": 819200,
+      "right_bytes": 819200,
+      "differing_bytes": 0,
+      "differing_percent": 0.0,
+      "differing_mib_chunks": 0,
+      "first_difference_offset": null,
+      "identical": true,
+      "left": "H15",
+      "right": "H17"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/text_md7_6bit_ctx_512_77.mlmodelc",
+      "payload": "main_ctx_512/main_ctx_512_bnns/bnns_program.bnnsir",
+      "comparable": true,
+      "left_bytes": 819200,
+      "right_bytes": 819200,
+      "differing_bytes": 1035,
+      "differing_percent": 0.126343,
+      "differing_mib_chunks": 1,
+      "first_difference_offset": 48,
+      "identical": false,
+      "left": "H15",
+      "right": "H18"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/text_md7_6bit_ctx_512_77.mlmodelc",
+      "payload": "main_ctx_77/main_ctx_77_bnns/bnns_program.bnnsir",
+      "comparable": true,
+      "left_bytes": 819200,
+      "right_bytes": 819200,
+      "differing_bytes": 1037,
+      "differing_percent": 0.126587,
+      "differing_mib_chunks": 1,
+      "first_difference_offset": 48,
+      "identical": false,
+      "left": "H15",
+      "right": "H18"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/text_md7_6bit_ctx_512_77.mlmodelc",
+      "payload": "main_ctx_512/multiprocedure/model.hwx",
+      "comparable": true,
+      "left_bytes": 68911104,
+      "right_bytes": 68911104,
+      "differing_bytes": 1133867,
+      "differing_percent": 1.645405,
+      "differing_mib_chunks": 3,
+      "first_difference_offset": 8,
+      "identical": false,
+      "left": "H16",
+      "right": "H17"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/text_md7_6bit_ctx_512_77.mlmodelc",
+      "payload": "main_ctx_512/main_ctx_512_bnns/bnns_program.bnnsir",
+      "comparable": true,
+      "left_bytes": 819200,
+      "right_bytes": 819200,
+      "differing_bytes": 0,
+      "differing_percent": 0.0,
+      "differing_mib_chunks": 0,
+      "first_difference_offset": null,
+      "identical": true,
+      "left": "H16",
+      "right": "H17"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/text_md7_6bit_ctx_512_77.mlmodelc",
+      "payload": "main_ctx_77/main_ctx_77_bnns/bnns_program.bnnsir",
+      "comparable": true,
+      "left_bytes": 819200,
+      "right_bytes": 819200,
+      "differing_bytes": 0,
+      "differing_percent": 0.0,
+      "differing_mib_chunks": 0,
+      "first_difference_offset": null,
+      "identical": true,
+      "left": "H16",
+      "right": "H17"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/text_md7_6bit_ctx_512_77.mlmodelc",
+      "payload": "main_ctx_512/main_ctx_512_bnns/bnns_program.bnnsir",
+      "comparable": true,
+      "left_bytes": 819200,
+      "right_bytes": 819200,
+      "differing_bytes": 1035,
+      "differing_percent": 0.126343,
+      "differing_mib_chunks": 1,
+      "first_difference_offset": 48,
+      "identical": false,
+      "left": "H16",
+      "right": "H18"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/text_md7_6bit_ctx_512_77.mlmodelc",
+      "payload": "main_ctx_77/main_ctx_77_bnns/bnns_program.bnnsir",
+      "comparable": true,
+      "left_bytes": 819200,
+      "right_bytes": 819200,
+      "differing_bytes": 1037,
+      "differing_percent": 0.126587,
+      "differing_mib_chunks": 1,
+      "first_difference_offset": 48,
+      "identical": false,
+      "left": "H16",
+      "right": "H18"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/text_md7_6bit_ctx_512_77.mlmodelc",
+      "payload": "main_ctx_512/main_ctx_512_bnns/bnns_program.bnnsir",
+      "comparable": true,
+      "left_bytes": 819200,
+      "right_bytes": 819200,
+      "differing_bytes": 1035,
+      "differing_percent": 0.126343,
+      "differing_mib_chunks": 1,
+      "first_difference_offset": 48,
+      "identical": false,
+      "left": "H17",
+      "right": "H18"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/text_md7_6bit_ctx_512_77.mlmodelc",
+      "payload": "main_ctx_77/main_ctx_77_bnns/bnns_program.bnnsir",
+      "comparable": true,
+      "left_bytes": 819200,
+      "right_bytes": 819200,
+      "differing_bytes": 1037,
+      "differing_percent": 0.126587,
+      "differing_mib_chunks": 1,
+      "first_difference_offset": 48,
+      "identical": false,
+      "left": "H17",
+      "right": "H18"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/token_md7_6bit.mlmodelc",
+      "payload": "main_c5dc6880/main_bnns/bnns_program.bnnsir",
+      "comparable": true,
+      "left_bytes": 20824064,
+      "right_bytes": 20824064,
+      "differing_bytes": 0,
+      "differing_percent": 0.0,
+      "differing_mib_chunks": 0,
+      "first_difference_offset": null,
+      "identical": true,
+      "left": "H13",
+      "right": "H14"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/token_md7_6bit.mlmodelc",
+      "payload": "main_c5dc6880/main_bnns/bnns_program.bnnsir",
+      "comparable": true,
+      "left_bytes": 20824064,
+      "right_bytes": 20824064,
+      "differing_bytes": 0,
+      "differing_percent": 0.0,
+      "differing_mib_chunks": 0,
+      "first_difference_offset": null,
+      "identical": true,
+      "left": "H13",
+      "right": "H15"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/token_md7_6bit.mlmodelc",
+      "payload": "main_c5dc6880/main_bnns/bnns_program.bnnsir",
+      "comparable": true,
+      "left_bytes": 20824064,
+      "right_bytes": 20824064,
+      "differing_bytes": 0,
+      "differing_percent": 0.0,
+      "differing_mib_chunks": 0,
+      "first_difference_offset": null,
+      "identical": true,
+      "left": "H13",
+      "right": "H16"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/token_md7_6bit.mlmodelc",
+      "payload": "main_c5dc6880/main_bnns/bnns_program.bnnsir",
+      "comparable": true,
+      "left_bytes": 20824064,
+      "right_bytes": 20824064,
+      "differing_bytes": 0,
+      "differing_percent": 0.0,
+      "differing_mib_chunks": 0,
+      "first_difference_offset": null,
+      "identical": true,
+      "left": "H13",
+      "right": "H17"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/token_md7_6bit.mlmodelc",
+      "payload": "main_c5dc6880/main_bnns/bnns_program.bnnsir",
+      "comparable": true,
+      "left_bytes": 20824064,
+      "right_bytes": 20824064,
+      "differing_bytes": 0,
+      "differing_percent": 0.0,
+      "differing_mib_chunks": 0,
+      "first_difference_offset": null,
+      "identical": true,
+      "left": "H13",
+      "right": "H18"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/token_md7_6bit.mlmodelc",
+      "payload": "main_c5dc6880/main_bnns/bnns_program.bnnsir",
+      "comparable": true,
+      "left_bytes": 20824064,
+      "right_bytes": 20824064,
+      "differing_bytes": 0,
+      "differing_percent": 0.0,
+      "differing_mib_chunks": 0,
+      "first_difference_offset": null,
+      "identical": true,
+      "left": "H14",
+      "right": "H15"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/token_md7_6bit.mlmodelc",
+      "payload": "main_c5dc6880/main_bnns/bnns_program.bnnsir",
+      "comparable": true,
+      "left_bytes": 20824064,
+      "right_bytes": 20824064,
+      "differing_bytes": 0,
+      "differing_percent": 0.0,
+      "differing_mib_chunks": 0,
+      "first_difference_offset": null,
+      "identical": true,
+      "left": "H14",
+      "right": "H16"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/token_md7_6bit.mlmodelc",
+      "payload": "main_c5dc6880/main_bnns/bnns_program.bnnsir",
+      "comparable": true,
+      "left_bytes": 20824064,
+      "right_bytes": 20824064,
+      "differing_bytes": 0,
+      "differing_percent": 0.0,
+      "differing_mib_chunks": 0,
+      "first_difference_offset": null,
+      "identical": true,
+      "left": "H14",
+      "right": "H17"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/token_md7_6bit.mlmodelc",
+      "payload": "main_c5dc6880/main_bnns/bnns_program.bnnsir",
+      "comparable": true,
+      "left_bytes": 20824064,
+      "right_bytes": 20824064,
+      "differing_bytes": 0,
+      "differing_percent": 0.0,
+      "differing_mib_chunks": 0,
+      "first_difference_offset": null,
+      "identical": true,
+      "left": "H14",
+      "right": "H18"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/token_md7_6bit.mlmodelc",
+      "payload": "main_c5dc6880/main_bnns/bnns_program.bnnsir",
+      "comparable": true,
+      "left_bytes": 20824064,
+      "right_bytes": 20824064,
+      "differing_bytes": 0,
+      "differing_percent": 0.0,
+      "differing_mib_chunks": 0,
+      "first_difference_offset": null,
+      "identical": true,
+      "left": "H15",
+      "right": "H16"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/token_md7_6bit.mlmodelc",
+      "payload": "main_c5dc6880/main_bnns/bnns_program.bnnsir",
+      "comparable": true,
+      "left_bytes": 20824064,
+      "right_bytes": 20824064,
+      "differing_bytes": 0,
+      "differing_percent": 0.0,
+      "differing_mib_chunks": 0,
+      "first_difference_offset": null,
+      "identical": true,
+      "left": "H15",
+      "right": "H17"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/token_md7_6bit.mlmodelc",
+      "payload": "main_c5dc6880/main_bnns/bnns_program.bnnsir",
+      "comparable": true,
+      "left_bytes": 20824064,
+      "right_bytes": 20824064,
+      "differing_bytes": 0,
+      "differing_percent": 0.0,
+      "differing_mib_chunks": 0,
+      "first_difference_offset": null,
+      "identical": true,
+      "left": "H15",
+      "right": "H18"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/token_md7_6bit.mlmodelc",
+      "payload": "main_c5dc6880/main_bnns/bnns_program.bnnsir",
+      "comparable": true,
+      "left_bytes": 20824064,
+      "right_bytes": 20824064,
+      "differing_bytes": 0,
+      "differing_percent": 0.0,
+      "differing_mib_chunks": 0,
+      "first_difference_offset": null,
+      "identical": true,
+      "left": "H16",
+      "right": "H17"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/token_md7_6bit.mlmodelc",
+      "payload": "main_c5dc6880/main_bnns/bnns_program.bnnsir",
+      "comparable": true,
+      "left_bytes": 20824064,
+      "right_bytes": 20824064,
+      "differing_bytes": 0,
+      "differing_percent": 0.0,
+      "differing_mib_chunks": 0,
+      "first_difference_offset": null,
+      "identical": true,
+      "left": "H16",
+      "right": "H18"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/SystemSearch/v7.0.0/token_md7_6bit.mlmodelc",
+      "payload": "main_c5dc6880/main_bnns/bnns_program.bnnsir",
+      "comparable": true,
+      "left_bytes": 20824064,
+      "right_bytes": 20824064,
+      "differing_bytes": 0,
+      "differing_percent": 0.0,
+      "differing_mib_chunks": 0,
+      "first_difference_offset": null,
+      "identical": true,
+      "left": "H17",
+      "right": "H18"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_decoder_kmeans-6bit-cgs8.mlmodelc",
+      "payload": "main/main_ane/model.hwx",
+      "comparable": true,
+      "left_bytes": 22167552,
+      "right_bytes": 22167552,
+      "differing_bytes": 9079607,
+      "differing_percent": 40.958997,
+      "differing_mib_chunks": 9,
+      "first_difference_offset": 8,
+      "identical": false,
+      "left": "H14G",
+      "right": "H15G"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_decoder_kmeans-6bit-cgs8.mlmodelc",
+      "payload": "main/main_ane/model.hwx",
+      "comparable": true,
+      "left_bytes": 22183936,
+      "right_bytes": 22183936,
+      "differing_bytes": 2544,
+      "differing_percent": 0.011468,
+      "differing_mib_chunks": 1,
+      "first_difference_offset": 3480,
+      "identical": false,
+      "left": "H16",
+      "right": "H16G"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_decoder_kmeans-6bit-cgs8.mlmodelc",
+      "payload": "main/main_ane/model.hwx",
+      "comparable": true,
+      "left_bytes": 22183936,
+      "right_bytes": 22183936,
+      "differing_bytes": 8735149,
+      "differing_percent": 39.376011,
+      "differing_mib_chunks": 9,
+      "first_difference_offset": 8,
+      "identical": false,
+      "left": "H16",
+      "right": "H17"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_decoder_kmeans-6bit-cgs8.mlmodelc",
+      "payload": "main/main_ane/model.hwx",
+      "comparable": true,
+      "left_bytes": 22183936,
+      "right_bytes": 22183936,
+      "differing_bytes": 8737472,
+      "differing_percent": 39.386482,
+      "differing_mib_chunks": 9,
+      "first_difference_offset": 8,
+      "identical": false,
+      "left": "H16",
+      "right": "H17G"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_decoder_kmeans-6bit-cgs8.mlmodelc",
+      "payload": "main/main_ane/model.hwx",
+      "comparable": true,
+      "left_bytes": 22183936,
+      "right_bytes": 22183936,
+      "differing_bytes": 11313893,
+      "differing_percent": 51.000386,
+      "differing_mib_chunks": 15,
+      "first_difference_offset": 8,
+      "identical": false,
+      "left": "H16",
+      "right": "H18"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_decoder_kmeans-6bit-cgs8.mlmodelc",
+      "payload": "main/main_ane/model.hwx",
+      "comparable": true,
+      "left_bytes": 22183936,
+      "right_bytes": 22183936,
+      "differing_bytes": 8737463,
+      "differing_percent": 39.386442,
+      "differing_mib_chunks": 9,
+      "first_difference_offset": 8,
+      "identical": false,
+      "left": "H16G",
+      "right": "H17"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_decoder_kmeans-6bit-cgs8.mlmodelc",
+      "payload": "main/main_ane/model.hwx",
+      "comparable": true,
+      "left_bytes": 22183936,
+      "right_bytes": 22183936,
+      "differing_bytes": 8735140,
+      "differing_percent": 39.37597,
+      "differing_mib_chunks": 9,
+      "first_difference_offset": 8,
+      "identical": false,
+      "left": "H16G",
+      "right": "H17G"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_decoder_kmeans-6bit-cgs8.mlmodelc",
+      "payload": "main/main_ane/model.hwx",
+      "comparable": true,
+      "left_bytes": 22183936,
+      "right_bytes": 22183936,
+      "differing_bytes": 11316184,
+      "differing_percent": 51.010713,
+      "differing_mib_chunks": 15,
+      "first_difference_offset": 8,
+      "identical": false,
+      "left": "H16G",
+      "right": "H18"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_decoder_kmeans-6bit-cgs8.mlmodelc",
+      "payload": "main/main_ane/model.hwx",
+      "comparable": true,
+      "left_bytes": 22183936,
+      "right_bytes": 22183936,
+      "differing_bytes": 2543,
+      "differing_percent": 0.011463,
+      "differing_mib_chunks": 1,
+      "first_difference_offset": 3480,
+      "identical": false,
+      "left": "H17",
+      "right": "H17G"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_decoder_kmeans-6bit-cgs8.mlmodelc",
+      "payload": "main/main_ane/model.hwx",
+      "comparable": true,
+      "left_bytes": 22183936,
+      "right_bytes": 22183936,
+      "differing_bytes": 11313391,
+      "differing_percent": 50.998123,
+      "differing_mib_chunks": 15,
+      "first_difference_offset": 8,
+      "identical": false,
+      "left": "H17",
+      "right": "H18"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_decoder_kmeans-6bit-cgs8.mlmodelc",
+      "payload": "main/main_ane/model.hwx",
+      "comparable": true,
+      "left_bytes": 22183936,
+      "right_bytes": 22183936,
+      "differing_bytes": 11315688,
+      "differing_percent": 51.008477,
+      "differing_mib_chunks": 15,
+      "first_difference_offset": 8,
+      "identical": false,
+      "left": "H17G",
+      "right": "H18"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_bridge_kmeans-8bit-cgs8.mlmodelc",
+      "payload": "main/main_ane/model.hwx",
+      "comparable": true,
+      "left_bytes": 4194304,
+      "right_bytes": 4194304,
+      "differing_bytes": 191776,
+      "differing_percent": 4.572296,
+      "differing_mib_chunks": 1,
+      "first_difference_offset": 8,
+      "identical": false,
+      "left": "H14G",
+      "right": "H15G"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_bridge_kmeans-8bit-cgs8.mlmodelc",
+      "payload": "main/main_ane/model.hwx",
+      "comparable": true,
+      "left_bytes": 4194304,
+      "right_bytes": 4194304,
+      "differing_bytes": 195600,
+      "differing_percent": 4.663467,
+      "differing_mib_chunks": 1,
+      "first_difference_offset": 8,
+      "identical": false,
+      "left": "H14G",
+      "right": "H16"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_bridge_kmeans-8bit-cgs8.mlmodelc",
+      "payload": "main/main_ane/model.hwx",
+      "comparable": true,
+      "left_bytes": 4194304,
+      "right_bytes": 4194304,
+      "differing_bytes": 195563,
+      "differing_percent": 4.662585,
+      "differing_mib_chunks": 1,
+      "first_difference_offset": 8,
+      "identical": false,
+      "left": "H14G",
+      "right": "H16G"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_bridge_kmeans-8bit-cgs8.mlmodelc",
+      "payload": "main/main_ane/model.hwx",
+      "comparable": true,
+      "left_bytes": 4194304,
+      "right_bytes": 4194304,
+      "differing_bytes": 195271,
+      "differing_percent": 4.655623,
+      "differing_mib_chunks": 1,
+      "first_difference_offset": 8,
+      "identical": false,
+      "left": "H14G",
+      "right": "H17"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_bridge_kmeans-8bit-cgs8.mlmodelc",
+      "payload": "main/main_ane/model.hwx",
+      "comparable": true,
+      "left_bytes": 4194304,
+      "right_bytes": 4194304,
+      "differing_bytes": 195233,
+      "differing_percent": 4.654717,
+      "differing_mib_chunks": 1,
+      "first_difference_offset": 8,
+      "identical": false,
+      "left": "H14G",
+      "right": "H17G"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_bridge_kmeans-8bit-cgs8.mlmodelc",
+      "payload": "main/main_ane/model.hwx",
+      "comparable": true,
+      "left_bytes": 4194304,
+      "right_bytes": 4194304,
+      "differing_bytes": 784656,
+      "differing_percent": 18.707657,
+      "differing_mib_chunks": 2,
+      "first_difference_offset": 8,
+      "identical": false,
+      "left": "H14G",
+      "right": "H18"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_bridge_kmeans-8bit-cgs8.mlmodelc",
+      "payload": "main/main_ane/model.hwx",
+      "comparable": true,
+      "left_bytes": 4194304,
+      "right_bytes": 4194304,
+      "differing_bytes": 147624,
+      "differing_percent": 3.51963,
+      "differing_mib_chunks": 1,
+      "first_difference_offset": 8,
+      "identical": false,
+      "left": "H15G",
+      "right": "H16"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_bridge_kmeans-8bit-cgs8.mlmodelc",
+      "payload": "main/main_ane/model.hwx",
+      "comparable": true,
+      "left_bytes": 4194304,
+      "right_bytes": 4194304,
+      "differing_bytes": 145300,
+      "differing_percent": 3.464222,
+      "differing_mib_chunks": 1,
+      "first_difference_offset": 8,
+      "identical": false,
+      "left": "H15G",
+      "right": "H16G"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_bridge_kmeans-8bit-cgs8.mlmodelc",
+      "payload": "main/main_ane/model.hwx",
+      "comparable": true,
+      "left_bytes": 4194304,
+      "right_bytes": 4194304,
+      "differing_bytes": 147757,
+      "differing_percent": 3.522801,
+      "differing_mib_chunks": 1,
+      "first_difference_offset": 8,
+      "identical": false,
+      "left": "H15G",
+      "right": "H17"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_bridge_kmeans-8bit-cgs8.mlmodelc",
+      "payload": "main/main_ane/model.hwx",
+      "comparable": true,
+      "left_bytes": 4194304,
+      "right_bytes": 4194304,
+      "differing_bytes": 145434,
+      "differing_percent": 3.467417,
+      "differing_mib_chunks": 1,
+      "first_difference_offset": 8,
+      "identical": false,
+      "left": "H15G",
+      "right": "H17G"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_bridge_kmeans-8bit-cgs8.mlmodelc",
+      "payload": "main/main_ane/model.hwx",
+      "comparable": true,
+      "left_bytes": 4194304,
+      "right_bytes": 4194304,
+      "differing_bytes": 744336,
+      "differing_percent": 17.746353,
+      "differing_mib_chunks": 2,
+      "first_difference_offset": 8,
+      "identical": false,
+      "left": "H15G",
+      "right": "H18"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_bridge_kmeans-8bit-cgs8.mlmodelc",
+      "payload": "main/main_ane/model.hwx",
+      "comparable": true,
+      "left_bytes": 4194304,
+      "right_bytes": 4194304,
+      "differing_bytes": 2341,
+      "differing_percent": 0.055814,
+      "differing_mib_chunks": 1,
+      "first_difference_offset": 3264,
+      "identical": false,
+      "left": "H16",
+      "right": "H16G"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_bridge_kmeans-8bit-cgs8.mlmodelc",
+      "payload": "main/main_ane/model.hwx",
+      "comparable": true,
+      "left_bytes": 4194304,
+      "right_bytes": 4194304,
+      "differing_bytes": 141108,
+      "differing_percent": 3.364277,
+      "differing_mib_chunks": 1,
+      "first_difference_offset": 8,
+      "identical": false,
+      "left": "H16",
+      "right": "H17"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_bridge_kmeans-8bit-cgs8.mlmodelc",
+      "payload": "main/main_ane/model.hwx",
+      "comparable": true,
+      "left_bytes": 4194304,
+      "right_bytes": 4194304,
+      "differing_bytes": 143434,
+      "differing_percent": 3.419733,
+      "differing_mib_chunks": 1,
+      "first_difference_offset": 8,
+      "identical": false,
+      "left": "H16",
+      "right": "H17G"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_bridge_kmeans-8bit-cgs8.mlmodelc",
+      "payload": "main/main_ane/model.hwx",
+      "comparable": true,
+      "left_bytes": 4194304,
+      "right_bytes": 4194304,
+      "differing_bytes": 738783,
+      "differing_percent": 17.613959,
+      "differing_mib_chunks": 2,
+      "first_difference_offset": 8,
+      "identical": false,
+      "left": "H16",
+      "right": "H18"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_bridge_kmeans-8bit-cgs8.mlmodelc",
+      "payload": "main/main_ane/model.hwx",
+      "comparable": true,
+      "left_bytes": 4194304,
+      "right_bytes": 4194304,
+      "differing_bytes": 143435,
+      "differing_percent": 3.419757,
+      "differing_mib_chunks": 1,
+      "first_difference_offset": 8,
+      "identical": false,
+      "left": "H16G",
+      "right": "H17"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_bridge_kmeans-8bit-cgs8.mlmodelc",
+      "payload": "main/main_ane/model.hwx",
+      "comparable": true,
+      "left_bytes": 4194304,
+      "right_bytes": 4194304,
+      "differing_bytes": 141107,
+      "differing_percent": 3.364253,
+      "differing_mib_chunks": 1,
+      "first_difference_offset": 8,
+      "identical": false,
+      "left": "H16G",
+      "right": "H17G"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_bridge_kmeans-8bit-cgs8.mlmodelc",
+      "payload": "main/main_ane/model.hwx",
+      "comparable": true,
+      "left_bytes": 4194304,
+      "right_bytes": 4194304,
+      "differing_bytes": 741100,
+      "differing_percent": 17.669201,
+      "differing_mib_chunks": 2,
+      "first_difference_offset": 8,
+      "identical": false,
+      "left": "H16G",
+      "right": "H18"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_bridge_kmeans-8bit-cgs8.mlmodelc",
+      "payload": "main/main_ane/model.hwx",
+      "comparable": true,
+      "left_bytes": 4194304,
+      "right_bytes": 4194304,
+      "differing_bytes": 2343,
+      "differing_percent": 0.055861,
+      "differing_mib_chunks": 1,
+      "first_difference_offset": 3264,
+      "identical": false,
+      "left": "H17",
+      "right": "H17G"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_bridge_kmeans-8bit-cgs8.mlmodelc",
+      "payload": "main/main_ane/model.hwx",
+      "comparable": true,
+      "left_bytes": 4194304,
+      "right_bytes": 4194304,
+      "differing_bytes": 739213,
+      "differing_percent": 17.624211,
+      "differing_mib_chunks": 2,
+      "first_difference_offset": 8,
+      "identical": false,
+      "left": "H17",
+      "right": "H18"
+    },
+    {
+      "container": "/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/image_captioning/ImageCaptioningMD7_iyz2icc7y5-1200/ImageCaptioning-mica_v7.0.0_iyz2icc7y5-1200_bridge_kmeans-8bit-cgs8.mlmodelc",
+      "payload": "main/main_ane/model.hwx",
+      "comparable": true,
+      "left_bytes": 4194304,
+      "right_bytes": 4194304,
+      "differing_bytes": 741530,
+      "differing_percent": 17.679453,
+      "differing_mib_chunks": 2,
+      "first_difference_offset": 8,
+      "identical": false,
+      "left": "H17G",
+      "right": "H18"
+    }
+  ]
+}

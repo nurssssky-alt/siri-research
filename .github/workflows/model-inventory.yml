@@ -20,14 +20,14 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: model-inventory-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   inventory:
     name: Inventory (${{ matrix.label }})
     runs-on: ${{ matrix.label }}
+    # Per label, so the two matrix jobs cannot cancel each other.
+    concurrency:
+      group: model-inventory-${{ matrix.label }}-${{ github.ref }}
+      cancel-in-progress: true
     timeout-minutes: 60
     continue-on-error: true
     strategy:
