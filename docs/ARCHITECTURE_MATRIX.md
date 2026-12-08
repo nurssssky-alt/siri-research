@@ -102,6 +102,21 @@ This is the validator table: the architectures for which a model validator
 exists. `H13G` appears, `H13` appears in the lowercase validator list next to
 it (`h13 h13g`), and no `H13P/H13S/H13C/H13D` validator entries exist.
 
+### 3a. The generation number inside the compiled graph
+
+A fourth, independent source of the same ordering is the compiled artifact
+itself. The `model.hwx` that Apple ships per chip starts with
+`cefaefbe 0000 0080 <dword>`, and that dword is constant per family:
+
+| family | `H13` | `H14` | `H15` | `H16` | `H17` | `H18` |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| dword at offset 8 | 4 | 5 | 6 | 7 | 9 | 10 |
+
+`H13` and `H13G` both read `4`; `H14` and `H14G` both read `5`; `H16`,
+`H16G`, `H17`, `H17G` read `7`, `7`, `9`, `9`. This is measured on four
+shipping containers, see [`SPECIALIZATION.md`](SPECIALIZATION.md). Value `8`
+was not observed, so the ordering is empirical, not a specification.
+
 ## 4. Which family an A14 device searches
 
 The authoritative answer comes from the device itself. On `iPhone13,3` the E5

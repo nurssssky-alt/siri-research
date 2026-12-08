@@ -1,9 +1,23 @@
 # Collected artefacts
 
 This directory is where the scripts write their output. Everything except this
-file is git-ignored: the artefacts describe a specific machine, and some of
-them can contain hostnames or user paths. CI uploads them as a build artefact
-instead, after `scripts/sanitize_results.py` has run.
+file and `specialization/` is git-ignored: the artefacts describe a specific
+machine, and some of them can contain hostnames or user paths. CI uploads them
+as a build artefact instead, after `scripts/sanitize_results.py` has run.
+
+`specialization/` is committed on purpose. It holds only container names,
+platform names, sizes, short hashes, 16-byte graph headers and the compiler
+command line Apple recorded inside the artifact — no weight, no user path, no
+device or account identifier. It is the evidence behind
+[`docs/SPECIALIZATION.md`](../docs/SPECIALIZATION.md), so it belongs in the
+repository rather than in a build artefact.
+
+```sh
+python3 scripts/inspect_specialization.py <container.mlmodelc> [...] \
+    -o results/specialization/specialization.json \
+    --markdown results/specialization/specialization.md \
+    --diff --diff-markdown results/specialization/graph-diff.md
+```
 
 Typical layout of a run:
 

@@ -55,13 +55,42 @@ output-comparison mode to classify the result as in the table above.
    compiled for H17 and forced onto an H13 device would answer whether the
    `H17` payload was rejected only because of its name.
 
+## The cheapest decisive experiment: list the asset, do not run it
+
+Before the wire-level experiment above, one read-only observation on an M1 Mac
+that already has Apple Intelligence active answers the question that matters
+for *this* research:
+
+```sh
+# names only, no content, no weights
+find /System/Library/AssetsV2 ~/Library/AssetsV2 \
+     -path "*com.apple.fm.language.instruct*" -name "*.bundle" -maxdepth 12
+find /System/Library/AssetsV2 -name "model.specialization.bundle" \
+     -exec ls {} \; | sort -u
+```
+
+Three outcomes, each decisive on its own:
+
+| what is found | what it means for an A14 target |
+| --- | --- |
+| `model.specialization.bundle/jit.bundle` | portable: the device compiles the MIL itself, chip generation is irrelevant |
+| only `H13G.bundle` | same family as A14, graph differs by ~0.01 %, plausibly executable |
+| only `H14.bundle`/`H15.bundle` (i.e. not H13) | the M1 build would not apply to an A14 at all |
+
+Nothing here needs a developer account, a jailbreak, or a modified system file,
+and the output contains no weight, no user path and no identifier.
+
 ## Infrastructure gaps
 
-- GitHub-hosted ARM64 macOS runners are virtual machines. If
-  `kern.hv_vmm_present` is 1 and no ANE device is present, the platform probe
-  will report `platforms_observed: []` there too, and CI cannot answer the
-  chip question. That result is itself worth recording: it tells the next
-  researcher not to spend runner minutes on it.
+- GitHub-hosted ARM64 macOS runners are virtual machines without an ANE:
+  `hw.model VirtualMac2,1`, `kern.hv_vmm_present 1`, `neural_engine.count 0`,
+  GPU `Apple Paravirtual device`. The platform probe therefore reports
+  `platforms_observed: []` there and CI cannot answer the chip question. This is
+  now measured, not suspected: see [`EXPERIMENTS-RUNNER.md`](EXPERIMENTS-RUNNER.md).
+- The same runners are also not eligible for Apple Intelligence: 533 catalogue
+  assets, 0 ready, `com.apple.fm.language.instruct_3b.base` unavailable in all
+  25 languages. No asset can be fetched there, so the listing experiment above
+  cannot run in CI either.
 - `ParavirtualizedANE.framework` exists on macOS 26 and implements
   `_ANEVirtualPlatformClient requestWithVirtualANEModel:`. If a VM can be given
   a paravirtualised ANE, a runner *could* exercise the ANE path - but that
