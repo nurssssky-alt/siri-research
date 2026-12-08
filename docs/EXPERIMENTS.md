@@ -116,3 +116,54 @@ specifiers (`com.apple.if.planner.plist`). Conclusion: availability is gated
 twice - by device class and by enabled language. A device in an unsupported
 region sees a catalogue full of assets it may not fetch, which is exactly what
 the 0-available result on H-host shows.
+
+## E9 - What did Apple tell the compiler to target?
+
+**Status:** done, positive.
+
+The `.e5` descriptor of every platform bundle keeps the compiler invocation
+that produced it, so the platform list is read rather than inferred.
+
+```sh
+python3 scripts/inspect_specialization.py \
+    "<simruntime>/…/text_md7_6bit_ctx_512_77.mlmodelc" \
+    -o results/specialization/specialization.json \
+    --markdown results/specialization/specialization.md \
+    --diff --diff-markdown results/specialization/graph-diff.md
+```
+
+Result: `--e5-platforms H13,H14,H15,H16,H17,H18P,jit` with
+`--e5-compute-units cpu,ane`, `on-device-compilation = false`,
+`espressoc-version 3525.1.1`. The eight platform directories that ship are
+exactly the requested list. The image-captioning containers request
+`H13G,H14G,H15G,H16G,H16P,H17P,H17G,H18P,jit`, which also shows the naming
+rule: a phone chip (`H16P`) is stored as `H16`, a non-phone chip keeps its
+letter (`H13G`).
+
+Four containers on this machine carry a specialisation bundle; all four are in
+the iOS 26.5 simulator runtime (`CoreSceneUnderstanding.framework`). The macOS
+host itself ships none.
+
+## E10 - How much does the compiled graph differ between two chips?
+
+**Status:** done, positive. This is the quantitative answer to the question.
+
+Same payload, two platform bundles, byte comparison:
+
+| pair | relation | differing bytes |
+| --- | --- | ---: |
+| `H16` vs `H16G` | same family, phone vs Mac | 0.0115 % |
+| `H17` vs `H17G` | same family, phone vs Mac | 0.0115 % |
+| `H13G` vs `H14G` | neighbouring families | 40.96 % |
+| `H17` vs `H18` | neighbouring families | 51.00 % |
+
+Same-family differences are confined to four 64 KiB blocks at the start of the
+file, the first one inside the `"main_ane"` segment descriptor. Neighbouring
+families are a genuine recompile. The graph header carries the family: the
+dword at offset 8 of `model.hwx` reads 4 for `H13`/`H13G`, 5 for `H14`/`H14G`,
+6 for `H15`, 7 for `H16`, 9 for `H17`, 10 for `H18` — identical for the phone
+and the Mac variant of one family.
+
+Limits: the H13/H13G pair never co-occurs in one container here, so their
+0.0115 % relationship is inferred from H16/H16G and H17/H17G, not measured
+directly. Details in `docs/SPECIALIZATION.md`.

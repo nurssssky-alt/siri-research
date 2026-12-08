@@ -4,13 +4,25 @@ A read-only investigation of the on-device model packaging Apple ships, and of
 the loader rules that decide whether a compiled model can run on a given
 Apple Neural Engine generation.
 
-**Short answer:** the compiled-model *loader* is family-based, and the family
-list that an A14 device (iPhone 12 Pro, `iPhone13,3`) searches includes the M1
-platform bundle name (`H13G.bundle`). Bundle naming is therefore not the
-blocker. Whether the ANE instruction stream is identical between those two
-chips is a separate question, and Apple does not document it. The investigated
-evidence and the experiments that remain are in
-[`docs/RESEARCH.md`](docs/RESEARCH.md).
+**Short answer: the graph is not the blocker, selection is.** Apple compiles one
+ANE graph per *family*, not per chip. Every shipping container was measured to
+carry `model.specialization.bundle/<PLATFORM>.bundle` for each requested
+platform, and the compiler records the request itself
+(`--e5-platforms H13,H14,H15,H16,H17,H18P,jit`). The phone and the Mac variant
+of one family share the same ANE generation number in the graph header (`H13`
+and `H13G` both read `4`), and where both are present in one container their
+graph bodies differ by 0.0115 % — metadata only — while neighbouring families
+differ by 40 %+. The A14 loader asks for the whole family list
+(`H13, H13P, H13G, H13S, H13C, H13D, universal, jit`), so an M1-compiled
+artifact is findable on an A14. What stops the reported Siri setup is asset and
+catalogue selection (`Found bundles : { H17.bundle }`, missing `com.apple.fm.*`
+assets), not an instruction-set mismatch.
+
+The limit of the claim: the H13/H13G pair itself was never seen inside one
+container, and no Apple Intelligence asset carrying a specialisation bundle was
+ever observed, because neither test host could download one. See
+[`docs/SPECIALIZATION.md`](docs/SPECIALIZATION.md) for the measurements and
+[`docs/RESEARCH.md`](docs/RESEARCH.md) for the uncertainty that remains.
 
 Everything here is collected without modifying the machine, without
 entitlement or eligibility bypasses, and without downloading or publishing a
@@ -24,6 +36,7 @@ single model weight.
 | A NE / Metal presence | `scripts/probes/{ane,metal}_probe.swift` | runtime probe results |
 | Model inventory | `scripts/discover_models.sh` | TSV: kind, path, size, arch variants |
 | Container metadata | `scripts/inspect_metadata.py` | JSON: layout, arch sub-bundles, plist summaries, 32-byte headers |
+| Per-chip bundles | `scripts/inspect_specialization.py` | JSON + Markdown: platform list, compiler record, graph header, payload diff |
 | Aggregate analysis | `scripts/analyze_inventory.py` | JSON + Markdown summary |
 | Cross-machine diff | `scripts/compare_models.py` | JSON: what differs between two inventories |
 | E5 platform experiment | `scripts/coreml_platform_probe.py` | JSON: which `*.bundle` platform the host produces |
@@ -56,6 +69,7 @@ build artefacts and never committed.
 ## Documentation
 
 - [`docs/RESEARCH.md`](docs/RESEARCH.md) - the question, the method, what is proven and what is not
+- [`docs/SPECIALIZATION.md`](docs/SPECIALIZATION.md) - per-chip bundles, the compiler's own target list, and how much two chips really differ
 - [`docs/ARCHITECTURE_MATRIX.md`](docs/ARCHITECTURE_MATRIX.md) - the E5 platform taxonomy extracted from the binaries
 - [`docs/MODEL_INVENTORY.md`](docs/MODEL_INVENTORY.md) - what actually ships on macOS and in the iOS simulator runtime
 - [`docs/EXPERIMENTS.md`](docs/EXPERIMENTS.md) - every experiment, with commands and results
