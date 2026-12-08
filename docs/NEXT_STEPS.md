@@ -69,6 +69,20 @@ find /System/Library/AssetsV2 -name "model.specialization.bundle" \
      -exec ls {} \; | sort -u
 ```
 
+If a container is found, one command names its chip without decoding a weight:
+
+```sh
+python3 scripts/inspect_specialization.py "<that .mlmodelc or .bundle>" -o out.json
+# or, without the script, read the last 8 bytes of each descriptor:
+for f in <PLATFORM>.bundle/*.e5; do
+  printf '%s ' "$f"; xxd -p -s $(( $(stat -f %z "$f") - 8 )) -l 4 "$f"
+done
+```
+
+`03810000` = t8103 = **M1**, `01810000` = t8101 = **A14**, `01820000` = t8102 =
+M1 (binned). Anything in the `0x81xx` range is the family this repository cares
+about.
+
 Three outcomes, each decisive on its own:
 
 | what is found | what it means for an A14 target |
