@@ -7,10 +7,19 @@ Runs referenced here:
 
 | run | workflow | outcome |
 | --- | --- | --- |
-| 48098753330 | Architecture compatibility research | success (probe build failed on both images) |
-| 48098753154 | Model inventory | inventory ok, second matrix job cancelled |
-| 48103039684 | Architecture compatibility research | success; probe built and ran, no platform bundle |
-| 48103039512 | Model inventory | both images finished after the concurrency fix |
+| [48098753330](https://github.com/nurssssky-alt/siri-research/actions/runs/48098753330) | Architecture compatibility research | success; probe build failed on both images |
+| [48098753154](https://github.com/nurssssky-alt/siri-research/actions/runs/48098753154) | Model inventory | `macos-26` ok, `macos-15` cancelled by the next run |
+| [48103039684](https://github.com/nurssssky-alt/siri-research/actions/runs/48103039684) | Architecture compatibility research | probe built and ran; no platform bundle |
+| [48103039512](https://github.com/nurssssky-alt/siri-research/actions/runs/48103039512) | Model inventory | both images finished |
+| [48111851200](https://github.com/nurssssky-alt/siri-research/actions/runs/48111851200) | Architecture compatibility research | first run that looked for specialisation bundles on the image |
+| [48114812108](https://github.com/nurssssky-alt/siri-research/actions/runs/48114812108) | Model inventory | **final numbers used below**; both images |
+| [48114775779](https://github.com/nurssssky-alt/siri-research/actions/runs/48114775779) | Architecture compatibility research | **final probe numbers**; `macos-26` |
+
+Runner capacity is the operational problem, not the code: a macOS job waits
+10-25 minutes for a slot, and a matrix job that waits too long is dropped. Both
+workflows therefore now carry a per-image concurrency group with
+`cancel-in-progress: false`, and a dispatch that only needs one image is run on
+its own.
 
 ## R1 - The runners are virtual machines without a Neural Engine
 
@@ -82,33 +91,38 @@ exist with per-chip names, see `docs/SPECIALIZATION.md`.
 | `macos-15` (15.8.2) | 228 | 63 | 7 | 3 | 106 | 407 |
 | `macos-26` (26.7.2) | 318 | 77 | 7 | 3 | 107 | 512 |
 
-Architecture variants found in the containers:
+Chip variants found in those containers (counted per container, so one
+container that carries seven weight files counts once):
 
-| image | variants | histogram |
-| --- | --- | --- |
-| `macos-15` | `H13`, `H14`, `H15`, `universal` | 7 / 7 / 7 / 8 |
-| `macos-26` | `universal` only | 4 (under-counted, see below) |
+| image | `H13` | `H14` | `H15` | `H16` | `H17` | `H18` | `universal` | containers |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `macos-15` | 15 | 15 | 15 | 8 | 1 | — | 12 | 66 |
+| `macos-26` | 16 | 16 | 16 | 9 | 9 | 1 | 12 | 79 |
 
-Every `H13`/`H14`/`H15` entry on `macos-15` is one shape:
-`CVM-H13/model.H13.espresso.hwx` under `AppleDepth`. That is the older
-classic-AOT scheme: one precompiled weight file per phone family, shipped
-*inside a macOS install*. So "a Mac only ever has `H13G`" is false as a general
-statement — the `H13G`/`H=H13G` strings belong to frameworks that name the Mac
-variant explicitly (the macOS `Espresso` binary), while other frameworks ship
-the phone-named artifacts and let the loader pick.
+Reading: a macOS install ships precompiled weight files **for the phone
+families too** — `AppleDepth`-style containers carry
+`CVM-H13/model.H13.espresso.hwx` next to `CVM-H17/…`, and split-weight models
+carry one file per family (`net.H13.espresso.hwx` … `net.H18.espresso.hwx`).
+So "a Mac only ever gets `H13G`" is false as a general statement. `H13G` and the
+`H=H13G` constant belong to the runtime-selected path (`Espresso` decides the
+platform at load time, `ane_arch_override` overrides it), while a large part of
+the shipped material is named by phone family and selected at runtime.
 
-The `macos-26` histogram is under-counted by a known bug: at the time of that
-run `inspect_metadata.py` only recognised variant directories ending in
-`.bundle`, not `CVM-H13` containers or `model.H13.espresso.hwx` files. The fix
-(container-level chip detection, `path_arch_variant`) landed afterwards, and the
-`macos-26` metadata of that run still lists `AppleDepth CVM-H13..CVM-H17`
-explicitly, so the next run reports them. The row counts (407 vs 512) are not
-affected by the bug; the newer image simply ships 114 more containers.
+The newer image has 114 more containers and additionally carries `H18` (A19).
 
 Neither image contains an Apple Intelligence weight: the 15
-`apple_intelligence_payload_hits` on `macos-26` are all `UsageAliases` plists
+`apple_intelligence_payload_hits` are all `UsageAliases` plists
 (`com.apple.fm.language.instruct_3b.{ui_previews,…}`), i.e. catalogue metadata,
-not a model.
+not a model. And neither image ships a single `model.specialization.bundle`:
+
+```
+$ find /System/Library /Library -name model.specialization.bundle
+no model.specialization.bundle on this image
+```
+
+That last line matters: the four containers with per-chip bundles described in
+`docs/SPECIALIZATION.md` come from an iOS simulator runtime, which a runner
+does not have. A plain macOS install does not carry them.
 
 ## R4 - Catalogue availability on the runners
 
