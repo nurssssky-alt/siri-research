@@ -147,6 +147,13 @@ class SanitizeTests(unittest.TestCase):
         self.assertIn("serial", counts)
         self.assertIn("ecid", counts)
 
+    def test_asset_content_hash_is_kept(self) -> None:
+        # A MobileAsset directory name is a 40-char content hash, not a device
+        # identifier, and it is useful evidence.
+        text = "/System/Library/AssetsV2/x/purpose_auto/" + "a" * 40 + ".asset/AssetData\n"
+        cleaned, _counts = sanitize_results.sanitize_text(text, None, None)
+        self.assertIn("a" * 40, cleaned)
+
     def test_json_document_is_sanitized(self) -> None:
         document = {"hostname": "mac-1", "nested": [{"user": "alice"}]}
         counts: dict = {}

@@ -26,7 +26,9 @@ TEXT_SUFFIXES = {".json", ".md", ".txt", ".tsv", ".log", ".plist", ".csv", ".yam
 # or a nearby label makes the meaning explicit, plus a few unambiguous shapes.
 PATTERNS: List[Tuple[str, re.Pattern]] = [
     ("email", re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")),
-    ("udid", re.compile(r"\b[0-9a-fA-F]{8}-?[0-9a-fA-F]{32}\b")),
+    # A UDID is 40 hex characters, but so is a MobileAsset content hash, which
+    # is useful evidence. Only redact it when a label says what it is.
+    ("udid", re.compile(r"(?i)\b(udid|unique_device_id)[\"'=:\s]+([0-9a-f-]{24,45})\b")),
     ("uuid", re.compile(r"\b[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-"
                         r"[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}\b")),
     ("serial", re.compile(r"(?i)\b(serial(number)?|serial_number)[\"'=:\s]+([A-Z0-9]{8,14})\b")),
