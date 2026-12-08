@@ -11,12 +11,13 @@ platform, and the compiler records the request itself
 (`--e5-platforms H13,H14,H15,H16,H17,H18P,jit`). The phone and the Mac variant
 of one family share the same ANE generation number in the graph header (`H13`
 and `H13G` both read `4`), and where both are present in one container their
-graph bodies differ by 0.0115 % — metadata only — while neighbouring families
-differ by 40 %+. The A14 loader asks for the whole family list
-(`H13, H13P, H13G, H13S, H13C, H13D, universal, jit`), so an M1-compiled
-artifact is findable on an A14. What stops the reported Siri setup is asset and
-catalogue selection (`Found bundles : { H17.bundle }`, missing `com.apple.fm.*`
-assets), not an instruction-set mismatch.
+graph bodies differ by 0.01 %–0.06 % — metadata only — while neighbouring
+families differ by 2 %–51 %. Each `.e5` descriptor also names its SoC outright:
+`H13` → `t8101` (A14), `H13G` → `t8103` (M1). The A14 loader asks for the whole
+family list (`H13, H13P, H13G, H13S, H13C, H13D, universal, jit`), so an
+M1-compiled artifact is findable on an A14. What stops the reported Siri setup
+is asset and catalogue selection (`Found bundles : { H17.bundle }`, missing
+`com.apple.fm.*` assets), not an instruction-set mismatch.
 
 The limit of the claim: the H13/H13G pair itself was never seen inside one
 container, and no Apple Intelligence asset carrying a specialisation bundle was

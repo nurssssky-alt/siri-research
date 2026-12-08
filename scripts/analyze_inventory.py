@@ -66,6 +66,7 @@ def family_of(path: str) -> str:
 def gather_variants(rows: Iterable[Dict[str, str]],
                     metadata: Dict[str, Any] | None) -> Dict[str, List[str]]:
     """Map every model container to the architecture variants it carries."""
+    rows = list(rows)
     variants: Dict[str, set] = collections.defaultdict(set)
 
     for row in rows:
@@ -91,6 +92,14 @@ def gather_variants(rows: Iterable[Dict[str, str]],
                 name = variant.get("variant")
                 if name:
                     variants[key].add(name)
+
+    # Split weight files carry the chip in their own name, next to the model:
+    # ``cnn_frame_enhancer_1080p.H13.espresso.hwx``.
+    for row in rows:
+        key = row["path"].rstrip("/")
+        for token in re.split(r"[/.]", row["path"]):
+            if ARCH_RE.match(token) and token not in ("model",):
+                variants[key].add(token)
 
     return {key: sorted(value) for key, value in variants.items()}
 

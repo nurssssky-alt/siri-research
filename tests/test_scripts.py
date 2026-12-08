@@ -265,3 +265,19 @@ class SpecializationTests(unittest.TestCase):
         info = self.module.build_info(path)
         self.assertEqual(info["soc_id"], "0x8103")
         self.assertEqual(info["soc_name"], "t8103")
+
+
+class VariantFromFileNameTests(unittest.TestCase):
+    def test_split_weight_file_names_are_counted(self) -> None:
+        tmp = tempfile.mkdtemp(prefix="siriai-variant-")
+        inventory = os.path.join(tmp, "inv.tsv")
+        write(inventory, TSV_HEADER
+              + "hwx-weight-file\t/L/F.framework/M/net.H13.espresso.hwx\t10\t1\t\tnow\n"
+              + "hwx-weight-file\t/L/F.framework/M/net.H17.espresso.hwx\t10\t1\t\tnow\n")
+        rows = analyze_inventory.read_tsv(inventory)
+        variants = analyze_inventory.gather_variants(rows, None)
+        found = set()
+        for names in variants.values():
+            found.update(names)
+        self.assertIn("H13", found)
+        self.assertIn("H17", found)
