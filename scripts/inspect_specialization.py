@@ -134,6 +134,15 @@ def build_info(path: str) -> Dict[str, Any]:
                 return candidate
         return None
 
+    # The last words of the descriptor identify the exact SoC it was built for.
+    # ``0x8103`` is t8103 (Apple M1), ``0x8130`` is t8130 (A17 Pro).
+    if len(raw) >= 16:
+        soc = int.from_bytes(raw[-8:-4], "little")
+        if 0 < soc < 0x100000:
+            info["soc_id"] = "0x%04x" % soc
+            if soc >= 0x8000:
+                info["soc_name"] = "t%04x" % soc
+
     flag = value_before("on-device-compilation")
     if flag in ("true", "false"):
         info["on_device_compilation"] = flag == "true"
@@ -241,10 +250,11 @@ def inspect_container(path: str) -> Dict[str, Any]:
     return result
 
 
-def compare_payloads(left_dir: str, right_dir: str, name: str) -> Dict[str, Any]:
+def compare_payloads(left_dir: str, right_dir: str, name: str,
+                     right_name: Optional[str] = None) -> Dict[str, Any]:
     """Byte-compare the same payload under two chip bundles."""
     left = os.path.join(left_dir, name)
-    right = os.path.join(right_dir, name)
+    right = os.path.join(right_dir, right_name or name)
     result: Dict[str, Any] = {"payload": name, "comparable": False}
     if not (os.path.isfile(left) and os.path.isfile(right)):
         return result
@@ -295,25 +305,41 @@ def diff_platforms(container: str) -> List[Dict[str, Any]]:
     rows: List[Dict[str, Any]] = []
     for index, variant in enumerate(variants):
         for other in variants[index + 1:]:
-            shared = set()
-            for item in variant["payloads"]:
-                if item["role"] == "other":
-                    continue
-                shared.add(item["relative_path"])
-            for item in other["payloads"]:
-                if item["role"] == "other":
-                    continue
-                if item["relative_path"] not in shared:
-                    continue
-                comparison = compare_payloads(
-                    os.path.join(root, "%s.bundle" % variant["platform"]),
-                    os.path.join(root, "%s.bundle" % other["platform"]),
-                    item["relative_path"])
+            pairs = match_payloads(variant, other)
+            left_dir = os.path.join(root, "%s.bundle" % variant["platform"])
+            right_dir = os.path.join(root, "%s.bundle" % other["platform"])
+            for left_name, right_name in pairs:
+                comparison = compare_payloads(left_dir, right_dir, left_name,
+                                              right_name=right_name)
                 if comparison.get("comparable"):
                     comparison["left"] = variant["platform"]
                     comparison["right"] = other["platform"]
                     rows.append(comparison)
     return rows
+
+
+def match_payloads(left: Dict[str, Any], right: Dict[str, Any]) -> List[tuple]:
+    """Pair payloads of two bundles: same path first, then a unique role."""
+    left_items = [item for item in left["payloads"] if item["role"] != "other"]
+    right_items = [item for item in right["payloads"] if item["role"] != "other"]
+    by_path = {item["relative_path"]: item for item in right_items}
+    by_role: Dict[str, List[Dict[str, Any]]] = {}
+    for item in right_items:
+        by_role.setdefault(item["role"], []).append(item)
+
+    pairs = []
+    for item in left_items:
+        other = by_path.get(item["relative_path"])
+        if other is not None:
+            pairs.append((item["relative_path"], other["relative_path"]))
+            continue
+        # ``<PLATFORM>.e5`` is named after its chip, so the path never matches
+        # across platforms even though the descriptor describes the same graph.
+        candidates = by_role.get(item["role"]) or []
+        if len(candidates) == 1 and len([candidate for candidate in left_items
+                                        if candidate["role"] == item["role"]]) == 1:
+            pairs.append((item["relative_path"], candidates[0]["relative_path"]))
+    return pairs
 
 
 def render_diff_markdown(rows: List[Dict[str, Any]], title: str) -> str:

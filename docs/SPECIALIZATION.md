@@ -73,8 +73,36 @@ Two naming rules follow from the pairs:
 * a **non-phone** chip keeps its letter (`H13G`, `H16G`, `H17G`).
 
 So `H13` and `H13G` are the same family, two variants: `H13` = the phone part
-(A14), `H13G` = the Mac/iPad part (M1/M2-class). This is what makes the
-question of this repository meaningful at all.
+(A14), `H13G` = the Mac part (M1). The SoC numbers embedded in the descriptors
+below make that identification exact rather than inferred.
+
+## Which chip each platform name really is
+
+The last words of every `<PLATFORM>.e5` descriptor hold the SoC this payload was
+built for, as a `t<xxxx>` number. This removes the last guesswork:
+
+| platform | SoC in the descriptor | SoC | product |
+| --- | --- | --- | --- |
+| `H13` | `t8101` | 0x8101 | A14 Bionic |
+| `H13G` | `t8103` | 0x8103 | **Apple M1** |
+| `H14` | `t8110` | 0x8110 | A15 Bionic |
+| `H14G` | `t8112` | 0x8112 | M2 |
+| `H15` | `t8120` | 0x8120 | A16 Bionic |
+| `H15G` | `t8122` | 0x8122 | M3 |
+| `H16` | `t8130` | 0x8130 | A17 Pro |
+| `H16G` | `t8132` | 0x8132 | M4 |
+| `H17` | `t8140` | 0x8140 | A18 |
+| `H18` | `t8150` | 0x8150 | A19 |
+| `jit` | `0x0100` | — | not a chip: the portable target |
+
+So the naming rule is exact: **`H<gen>` is the phone SoC of that generation,
+`H<gen>G` is the Mac SoC of the same ANE generation**, and the pair shares one
+generation number in the graph header. For this repository the two relevant
+rows are `H13 = t8101 = A14` and `H13G = t8103 = M1`: the iPhone 12 Pro and the
+M1 Mac are the same ANE family, one product line apart.
+
+The mapping of `t` numbers to products is public Apple SoC numbering; the
+pairing of each number with a platform name here is read from the artifacts.
 
 ## The ANE generation number is inside the graph header
 

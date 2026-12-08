@@ -27,7 +27,7 @@ jobs:
     # Per label, so the two matrix jobs cannot cancel each other.
     concurrency:
       group: model-inventory-${{ matrix.label }}-${{ github.ref }}
-      cancel-in-progress: true
+      cancel-in-progress: false
     timeout-minutes: 60
     continue-on-error: true
     strategy:

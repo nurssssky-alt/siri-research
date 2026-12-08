@@ -254,3 +254,14 @@ class SpecializationTests(unittest.TestCase):
         text = self.module.render_diff_markdown(rows, "Diff")
         self.assertIn("# Diff", text)
         self.assertIn("`main_ane/model.hwx`", text)
+
+    def test_descriptor_names_the_soc(self) -> None:
+        # The last words of an .e5 identify the SoC: 0x8101 = t8101 = A14,
+        # 0x8103 = t8103 = M1.
+        path = os.path.join(self.root, "soc.e5")
+        with open(path, "wb") as fh:
+            fh.write(b"padding\x00" + b"\x00" * 8
+                     + b"\x0c\x00\x00\x00\xe5\xe4\x02\x00\x03\x81\x00\x00\x00\x00\x00\x00")
+        info = self.module.build_info(path)
+        self.assertEqual(info["soc_id"], "0x8103")
+        self.assertEqual(info["soc_name"], "t8103")
