@@ -1,0 +1,32 @@
+# Research outputs that may contain device-specific or proprietary data
+results/system-info/
+results/inventory/
+results/metadata/
+results/analysis/
+results/apple-intelligence/
+results/platform-probe/
+results/*.zip
+results/*.tar.gz
+!results/README.md
+
+# Never publish model containers, weights or Apple binaries
+*.mlmodelc
+*.mlpackage
+*.e5
+*.hwx
+*.bundle
+*.mil
+*.dSYM
+assets/
+models/
+weights/
+
+# Local tooling
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+*.log
+tmp/

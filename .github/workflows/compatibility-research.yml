@@ -1,0 +1,134 @@
+name: Architecture compatibility research
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - "tests/**"
+      - ".github/workflows/compatibility-research.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: compatibility-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit-tests:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run tests
+        run: python3 -m unittest discover -s tests -v
+
+  platform-probe:
+    name: E5 platform probe (${{ matrix.label }})
+    runs-on: ${{ matrix.label }}
+    timeout-minutes: 60
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        label: [macos-26, macos-15]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Host facts
+        run: |
+          set -euo pipefail
+          mkdir -p results/system-info
+          {
+            echo "label=${{ matrix.label }}"
+            uname -a
+            sw_vers
+            echo "hw.model: $(sysctl -n hw.model)"
+            echo "hw.ncpu: $(sysctl -n hw.ncpu)"
+            echo "hw.memsize: $(sysctl -n hw.memsize)"
+            echo "hv_vmm_present: $(sysctl -n kern.hv_vmm_present 2>/dev/null || echo n/a)"
+            echo "cpu.brand: $(sysctl -n machdep.cpu.brand_string 2>/dev/null || echo n/a)"
+          } | tee results/system-info/runner.txt
+
+      - name: Swift / Xcode availability
+        run: |
+          set -uo pipefail
+          { swift --version; xcodebuild -version; xcrun --show-sdk-version; } \
+            > results/system-info/toolchain.txt 2>&1 || true
+          cat results/system-info/toolchain.txt
+
+      - name: Install coremltools
+        run: |
+          set -uo pipefail
+          python3 -m venv /tmp/cml
+          /tmp/cml/bin/python -m pip install --quiet --upgrade pip
+          /tmp/cml/bin/python -m pip install --quiet coremltools \
+            >> results/system-info/coremltools-install.txt 2>&1 \
+            && echo "coremltools installed" || echo "coremltools install failed"
+          /tmp/cml/bin/python -c "import coremltools; print(coremltools.__version__)" \
+            >> results/system-info/coremltools-install.txt 2>&1 || true
+          cat results/system-info/coremltools-install.txt | tail -5
+
+      - name: E5 platform probe
+        run: |
+          set -uo pipefail
+          PY=python3
+          if [ -x /tmp/cml/bin/python ]; then PY=/tmp/cml/bin/python; fi
+          "$PY" scripts/coreml_platform_probe.py \
+            -o results/platform-probe/platform-probe.json 2>&1 | tail -40
+          cat results/platform-probe/platform-probe.json 2>/dev/null | head -60 || true
+
+      - name: Apple Intelligence catalogue state
+        run: |
+          set -uo pipefail
+          python3 scripts/apple_intelligence_probe.py \
+            -o results/apple-intelligence/probe.json || true
+          if command -v modelcatalogdump >/dev/null 2>&1; then
+            modelcatalogdump > results/apple-intelligence/modelcatalogdump.txt 2>&1 || true
+            grep -c "✅" results/apple-intelligence/modelcatalogdump.txt || true
+          else
+            echo "modelcatalogdump is not present in this image" \
+              > results/apple-intelligence/modelcatalogdump.missing.txt
+          fi
+
+      - name: Sanitize artefacts
+        if: always()
+        run: python3 scripts/sanitize_results.py results --report results/sanitization.json
+
+      - name: Upload probe artefacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: platform-probe-${{ matrix.label }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30
+
+  compare:
+    name: Compare artefacts
+    needs: [platform-probe]
+    if: always() && needs.platform-probe.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Show collected files
+        run: find artifacts -maxdepth 3 -type f | head -50
+      - name: Compare macOS images if both inventories exist
+        run: |
+          set -uo pipefail
+          A=$(ls -d artifacts/inventory-macos-26 2>/dev/null || true)
+          B=$(ls -d artifacts/inventory-macos-15 2>/dev/null || true)
+          python3 scripts/compare_available.py artifacts || true

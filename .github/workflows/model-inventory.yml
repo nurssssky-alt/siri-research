@@ -1,0 +1,113 @@
+name: Model inventory
+
+on:
+  workflow_dispatch:
+    inputs:
+      full_scan:
+        description: "Scan every root without pruning simulator runtimes"
+        type: boolean
+        default: false
+      roots:
+        description: "Space-separated roots to scan"
+        type: string
+        default: "/System/Library /Library /usr/local/share"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - ".github/workflows/model-inventory.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: model-inventory-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  inventory:
+    name: Inventory (${{ matrix.label }})
+    runs-on: ${{ matrix.label }}
+    timeout-minutes: 60
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        label: [macos-26, macos-15]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Runner identity
+        run: |
+          set -euo pipefail
+          mkdir -p results/system-info
+          {
+            echo "label=${{ matrix.label }}"
+            echo "runner_os=${{ runner.os }}"
+            echo "runner_arch=${{ runner.arch }}"
+            uname -a
+            sw_vers
+            sysctl -n hw.model hw.ncpu hw.memsize 2>/dev/null || true
+            sysctl -n kern.hv_vmm_present 2>/dev/null || true
+          } > results/system-info/runner.txt
+          cat results/system-info/runner.txt
+
+      - name: Collect system information
+        run: bash scripts/collect_system_info.sh results/system-info
+
+      - name: ANE and Metal probes
+        run: |
+          set -uo pipefail
+          swiftc -O scripts/probes/ane_probe.swift -o /tmp/ane_probe && /tmp/ane_probe > results/system-info/ane-probe.txt 2>&1 || echo "ane_probe failed" >> results/system-info/ane-probe.txt
+          swiftc -O scripts/probes/metal_probe.swift -o /tmp/metal_probe && /tmp/metal_probe > results/system-info/metal-probe.txt 2>&1 || echo "metal_probe failed" >> results/system-info/metal-probe.txt
+          cat results/system-info/ane-probe.txt results/system-info/metal-probe.txt || true
+
+      - name: Discover model artefacts
+        env:
+          FULL_SCAN: ${{ inputs.full_scan && '1' || '0' }}
+          ROOTS: ${{ inputs.roots }}
+        run: |
+          set -euo pipefail
+          bash scripts/discover_models.sh results/inventory/models.tsv ${ROOTS:-/System/Library /Library /usr/local/share}
+          wc -l results/inventory/models.tsv
+
+      - name: Inspect artefact metadata
+        run: |
+          set -euo pipefail
+          python3 scripts/inspect_metadata.py results/inventory/models.tsv \
+            -o results/inventory/metadata.json
+
+      - name: Summarise inventory
+        run: |
+          set -euo pipefail
+          python3 scripts/analyze_inventory.py results/inventory/models.tsv \
+            --metadata results/inventory/metadata.json \
+            -o results/inventory/summary.json \
+            --markdown results/inventory/SUMMARY.md \
+            --title "Model inventory on ${{ matrix.label }}"
+
+      - name: Apple Intelligence catalogue probe
+        run: |
+          set -uo pipefail
+          python3 scripts/apple_intelligence_probe.py \
+            -o results/apple-intelligence/probe.json || echo "probe failed" > results/apple-intelligence/probe.error.txt
+          if command -v modelcatalogdump >/dev/null 2>&1; then
+            modelcatalogdump > results/apple-intelligence/modelcatalogdump.txt 2>&1 || true
+          fi
+          if command -v modelmanagerdump >/dev/null 2>&1; then
+            modelmanagerdump > results/apple-intelligence/modelmanagerdump.txt 2>&1 || true
+          fi
+          ls -la results/apple-intelligence || true
+
+      - name: Sanitize artefacts
+        if: always()
+        run: python3 scripts/sanitize_results.py results --report results/sanitization.json
+
+      - name: Upload inventory artefacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: inventory-${{ matrix.label }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30
