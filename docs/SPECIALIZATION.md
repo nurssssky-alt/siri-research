@@ -157,6 +157,18 @@ ships both. The generalisation to H13 is the one extrapolation in this
 document, and it is why the remaining experiment in
 [`NEXT_STEPS.md`](NEXT_STEPS.md) matters.
 
+Two later measurements narrow that gap without a container, and neither
+contradicts the extrapolation:
+
+* the compiler itself reports `H13` and `H13G` as two platforms of one family,
+  with the SoC ids this document reads out of the descriptors
+  ([`PLATFORMS.md`](PLATFORMS.md));
+* the ANE coprocessor firmware of the A14 and the M1 differs by 38 bytes out of
+  5,079,065, all link metadata ([`ANE_FIRMWARE.md`](ANE_FIRMWARE.md)).
+
+What is still missing is the one thing neither can give: an `H13G`-compiled
+graph body and an `H13`-compiled graph body of the same model, side by side.
+
 ## The descriptor itself is one byte apart
 
 The `<PLATFORM>.e5` files of one container are the same size and, compared
