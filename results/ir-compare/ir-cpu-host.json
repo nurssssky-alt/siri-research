@@ -1,0 +1,638 @@
+{
+  "meta": {
+    "mil": "model.mil",
+    "mil_sha256": "4d75365bacc75fb99928fd620e6d9bdccdcf2476eb1b572510554048d35b9920",
+    "compute_units": "cpu",
+    "espresso": "/System/Library/PrivateFrameworks/Espresso.framework/Versions/A/Espresso",
+    "driver": "/tmp/e5drv"
+  },
+  "report": {
+    "reference": "H13",
+    "runs": [
+      {
+        "platform": "H13",
+        "argv": [
+          "/tmp/e5drv",
+          "/System/Library/PrivateFrameworks/Espresso.framework/Versions/A/Espresso",
+          "-i",
+          "/System/Library/DuetExpertCenter/Assets/Assets.bundle/AssetData/ATXSlotResolutionMLModel.mlmodelc/model.mil",
+          "--e5-platforms",
+          "H13",
+          "--e5-compute-units",
+          "cpu",
+          "--e5-dump-ir-only",
+          "-o",
+          "/tmp/e5diff/H13"
+        ],
+        "returncode": 0,
+        "stderr": ""
+      },
+      {
+        "platform": "H13G",
+        "argv": [
+          "/tmp/e5drv",
+          "/System/Library/PrivateFrameworks/Espresso.framework/Versions/A/Espresso",
+          "-i",
+          "/System/Library/DuetExpertCenter/Assets/Assets.bundle/AssetData/ATXSlotResolutionMLModel.mlmodelc/model.mil",
+          "--e5-platforms",
+          "H13G",
+          "--e5-compute-units",
+          "cpu",
+          "--e5-dump-ir-only",
+          "-o",
+          "/tmp/e5diff/H13G"
+        ],
+        "returncode": 0,
+        "stderr": ""
+      },
+      {
+        "platform": "H14",
+        "argv": [
+          "/tmp/e5drv",
+          "/System/Library/PrivateFrameworks/Espresso.framework/Versions/A/Espresso",
+          "-i",
+          "/System/Library/DuetExpertCenter/Assets/Assets.bundle/AssetData/ATXSlotResolutionMLModel.mlmodelc/model.mil",
+          "--e5-platforms",
+          "H14",
+          "--e5-compute-units",
+          "cpu",
+          "--e5-dump-ir-only",
+          "-o",
+          "/tmp/e5diff/H14"
+        ],
+        "returncode": 0,
+        "stderr": ""
+      },
+      {
+        "platform": "H16G",
+        "argv": [
+          "/tmp/e5drv",
+          "/System/Library/PrivateFrameworks/Espresso.framework/Versions/A/Espresso",
+          "-i",
+          "/System/Library/DuetExpertCenter/Assets/Assets.bundle/AssetData/ATXSlotResolutionMLModel.mlmodelc/model.mil",
+          "--e5-platforms",
+          "H16G",
+          "--e5-compute-units",
+          "cpu",
+          "--e5-dump-ir-only",
+          "-o",
+          "/tmp/e5diff/H16G"
+        ],
+        "returncode": 0,
+        "stderr": ""
+      },
+      {
+        "platform": "H17G",
+        "argv": [
+          "/tmp/e5drv",
+          "/System/Library/PrivateFrameworks/Espresso.framework/Versions/A/Espresso",
+          "-i",
+          "/System/Library/DuetExpertCenter/Assets/Assets.bundle/AssetData/ATXSlotResolutionMLModel.mlmodelc/model.mil",
+          "--e5-platforms",
+          "H17G",
+          "--e5-compute-units",
+          "cpu",
+          "--e5-dump-ir-only",
+          "-o",
+          "/tmp/e5diff/H17G"
+        ],
+        "returncode": 0,
+        "stderr": ""
+      }
+    ],
+    "files": {
+      "H13G": {
+        "rows": [
+          {
+            "file": "<platform>.bundle/0_dumped_Optimized_InputOfMILCompilerForE5.mil",
+            "state": "identical",
+            "reference_size": 76400,
+            "size": 76400
+          },
+          {
+            "file": "<platform>.bundle/<platform>.bundle/10_dumped_Segmenter.mil",
+            "state": "identical",
+            "reference_size": 48810,
+            "size": 48810
+          },
+          {
+            "file": "<platform>.bundle/<platform>.bundle/11_dumped_SegmentsIOTransformer.mil",
+            "state": "identical",
+            "reference_size": 49074,
+            "size": 49074
+          },
+          {
+            "file": "<platform>.bundle/<platform>.bundle/12_dumped_ConvertNoOpFunctions.mil",
+            "state": "identical",
+            "reference_size": 49074,
+            "size": 49074
+          },
+          {
+            "file": "<platform>.bundle/<platform>.bundle/13_dumped_FlexibleShapeTransformer.mil",
+            "state": "identical",
+            "reference_size": 49082,
+            "size": 49082
+          },
+          {
+            "file": "<platform>.bundle/<platform>.bundle/14_dumped_PruneNoOpTransfers.mil",
+            "state": "identical",
+            "reference_size": 48717,
+            "size": 48717
+          },
+          {
+            "file": "<platform>.bundle/<platform>.bundle/15_dumped_AlignCalleeWithCallOp.mil",
+            "state": "identical",
+            "reference_size": 48682,
+            "size": 48682
+          },
+          {
+            "file": "<platform>.bundle/<platform>.bundle/16_dumped_E5BackendToE5RTLowering.mil",
+            "state": "identical",
+            "reference_size": 879,
+            "size": 879
+          },
+          {
+            "file": "<platform>.bundle/<platform>.bundle/9_dumped_CanonicalizeForPlatform.mil",
+            "state": "identical",
+            "reference_size": 47983,
+            "size": 47983
+          },
+          {
+            "file": "<platform>.bundle/<platform>.bundle/main/main_bnns/bnns_program.mil",
+            "state": "identical",
+            "reference_size": 48109,
+            "size": 48109
+          },
+          {
+            "file": "<platform>.bundle/<platform>.bundle/main/main_bnns/weights.bin",
+            "state": "identical",
+            "reference_size": 372,
+            "size": 372
+          },
+          {
+            "file": "<platform>.bundle/jit.bundle/1_dumped_CanonicalizeForPlatform.mil",
+            "state": "identical",
+            "reference_size": 76909,
+            "size": 76909
+          },
+          {
+            "file": "<platform>.bundle/jit.bundle/2_dumped_Segmenter.mil",
+            "state": "identical",
+            "reference_size": 77808,
+            "size": 77808
+          },
+          {
+            "file": "<platform>.bundle/jit.bundle/3_dumped_SegmentsIOTransformer.mil",
+            "state": "identical",
+            "reference_size": 78072,
+            "size": 78072
+          },
+          {
+            "file": "<platform>.bundle/jit.bundle/4_dumped_ConvertNoOpFunctions.mil",
+            "state": "identical",
+            "reference_size": 78072,
+            "size": 78072
+          },
+          {
+            "file": "<platform>.bundle/jit.bundle/5_dumped_FlexibleShapeTransformer.mil",
+            "state": "identical",
+            "reference_size": 78080,
+            "size": 78080
+          },
+          {
+            "file": "<platform>.bundle/jit.bundle/6_dumped_PruneNoOpTransfers.mil",
+            "state": "identical",
+            "reference_size": 77683,
+            "size": 77683
+          },
+          {
+            "file": "<platform>.bundle/jit.bundle/7_dumped_AlignCalleeWithCallOp.mil",
+            "state": "identical",
+            "reference_size": 77620,
+            "size": 77620
+          },
+          {
+            "file": "<platform>.bundle/jit.bundle/8_dumped_E5BackendToE5RTLowering.mil",
+            "state": "identical",
+            "reference_size": 950,
+            "size": 950
+          },
+          {
+            "file": "<platform>.bundle/jit.bundle/main/main_jit_call/jit_call.mil",
+            "state": "identical",
+            "reference_size": 76411,
+            "size": 76411
+          },
+          {
+            "file": "<platform>.bundle/jit.bundle/main/main_jit_call/weights.bin",
+            "state": "identical",
+            "reference_size": 372,
+            "size": 372
+          }
+        ],
+        "identical": 21,
+        "total": 21,
+        "all_identical": true
+      },
+      "H14": {
+        "rows": [
+          {
+            "file": "<platform>.bundle/0_dumped_Optimized_InputOfMILCompilerForE5.mil",
+            "state": "identical",
+            "reference_size": 76400,
+            "size": 76400
+          },
+          {
+            "file": "<platform>.bundle/<platform>.bundle/10_dumped_Segmenter.mil",
+            "state": "identical",
+            "reference_size": 48810,
+            "size": 48810
+          },
+          {
+            "file": "<platform>.bundle/<platform>.bundle/11_dumped_SegmentsIOTransformer.mil",
+            "state": "identical",
+            "reference_size": 49074,
+            "size": 49074
+          },
+          {
+            "file": "<platform>.bundle/<platform>.bundle/12_dumped_ConvertNoOpFunctions.mil",
+            "state": "identical",
+            "reference_size": 49074,
+            "size": 49074
+          },
+          {
+            "file": "<platform>.bundle/<platform>.bundle/13_dumped_FlexibleShapeTransformer.mil",
+            "state": "identical",
+            "reference_size": 49082,
+            "size": 49082
+          },
+          {
+            "file": "<platform>.bundle/<platform>.bundle/14_dumped_PruneNoOpTransfers.mil",
+            "state": "identical",
+            "reference_size": 48717,
+            "size": 48717
+          },
+          {
+            "file": "<platform>.bundle/<platform>.bundle/15_dumped_AlignCalleeWithCallOp.mil",
+            "state": "identical",
+            "reference_size": 48682,
+            "size": 48682
+          },
+          {
+            "file": "<platform>.bundle/<platform>.bundle/16_dumped_E5BackendToE5RTLowering.mil",
+            "state": "identical",
+            "reference_size": 879,
+            "size": 879
+          },
+          {
+            "file": "<platform>.bundle/<platform>.bundle/9_dumped_CanonicalizeForPlatform.mil",
+            "state": "identical",
+            "reference_size": 47983,
+            "size": 47983
+          },
+          {
+            "file": "<platform>.bundle/<platform>.bundle/main/main_bnns/bnns_program.mil",
+            "state": "identical",
+            "reference_size": 48109,
+            "size": 48109
+          },
+          {
+            "file": "<platform>.bundle/<platform>.bundle/main/main_bnns/weights.bin",
+            "state": "identical",
+            "reference_size": 372,
+            "size": 372
+          },
+          {
+            "file": "<platform>.bundle/jit.bundle/1_dumped_CanonicalizeForPlatform.mil",
+            "state": "identical",
+            "reference_size": 76909,
+            "size": 76909
+          },
+          {
+            "file": "<platform>.bundle/jit.bundle/2_dumped_Segmenter.mil",
+            "state": "identical",
+            "reference_size": 77808,
+            "size": 77808
+          },
+          {
+            "file": "<platform>.bundle/jit.bundle/3_dumped_SegmentsIOTransformer.mil",
+            "state": "identical",
+            "reference_size": 78072,
+            "size": 78072
+          },
+          {
+            "file": "<platform>.bundle/jit.bundle/4_dumped_ConvertNoOpFunctions.mil",
+            "state": "identical",
+            "reference_size": 78072,
+            "size": 78072
+          },
+          {
+            "file": "<platform>.bundle/jit.bundle/5_dumped_FlexibleShapeTransformer.mil",
+            "state": "identical",
+            "reference_size": 78080,
+            "size": 78080
+          },
+          {
+            "file": "<platform>.bundle/jit.bundle/6_dumped_PruneNoOpTransfers.mil",
+            "state": "identical",
+            "reference_size": 77683,
+            "size": 77683
+          },
+          {
+            "file": "<platform>.bundle/jit.bundle/7_dumped_AlignCalleeWithCallOp.mil",
+            "state": "identical",
+            "reference_size": 77620,
+            "size": 77620
+          },
+          {
+            "file": "<platform>.bundle/jit.bundle/8_dumped_E5BackendToE5RTLowering.mil",
+            "state": "identical",
+            "reference_size": 950,
+            "size": 950
+          },
+          {
+            "file": "<platform>.bundle/jit.bundle/main/main_jit_call/jit_call.mil",
+            "state": "identical",
+            "reference_size": 76411,
+            "size": 76411
+          },
+          {
+            "file": "<platform>.bundle/jit.bundle/main/main_jit_call/weights.bin",
+            "state": "identical",
+            "reference_size": 372,
+            "size": 372
+          }
+        ],
+        "identical": 21,
+        "total": 21,
+        "all_identical": true
+      },
+      "H16G": {
+        "rows": [
+          {
+            "file": "<platform>.bundle/0_dumped_Optimized_InputOfMILCompilerForE5.mil",
+            "state": "identical",
+            "reference_size": 76400,
+            "size": 76400
+          },
+          {
+            "file": "<platform>.bundle/<platform>.bundle/10_dumped_Segmenter.mil",
+            "state": "identical",
+            "reference_size": 48810,
+            "size": 48810
+          },
+          {
+            "file": "<platform>.bundle/<platform>.bundle/11_dumped_SegmentsIOTransformer.mil",
+            "state": "identical",
+            "reference_size": 49074,
+            "size": 49074
+          },
+          {
+            "file": "<platform>.bundle/<platform>.bundle/12_dumped_ConvertNoOpFunctions.mil",
+            "state": "identical",
+            "reference_size": 49074,
+            "size": 49074
+          },
+          {
+            "file": "<platform>.bundle/<platform>.bundle/13_dumped_FlexibleShapeTransformer.mil",
+            "state": "identical",
+            "reference_size": 49082,
+            "size": 49082
+          },
+          {
+            "file": "<platform>.bundle/<platform>.bundle/14_dumped_PruneNoOpTransfers.mil",
+            "state": "identical",
+            "reference_size": 48717,
+            "size": 48717
+          },
+          {
+            "file": "<platform>.bundle/<platform>.bundle/15_dumped_AlignCalleeWithCallOp.mil",
+            "state": "identical",
+            "reference_size": 48682,
+            "size": 48682
+          },
+          {
+            "file": "<platform>.bundle/<platform>.bundle/16_dumped_E5BackendToE5RTLowering.mil",
+            "state": "identical",
+            "reference_size": 879,
+            "size": 879
+          },
+          {
+            "file": "<platform>.bundle/<platform>.bundle/9_dumped_CanonicalizeForPlatform.mil",
+            "state": "identical",
+            "reference_size": 47983,
+            "size": 47983
+          },
+          {
+            "file": "<platform>.bundle/<platform>.bundle/main/main_bnns/bnns_program.mil",
+            "state": "identical",
+            "reference_size": 48109,
+            "size": 48109
+          },
+          {
+            "file": "<platform>.bundle/<platform>.bundle/main/main_bnns/weights.bin",
+            "state": "identical",
+            "reference_size": 372,
+            "size": 372
+          },
+          {
+            "file": "<platform>.bundle/jit.bundle/1_dumped_CanonicalizeForPlatform.mil",
+            "state": "identical",
+            "reference_size": 76909,
+            "size": 76909
+          },
+          {
+            "file": "<platform>.bundle/jit.bundle/2_dumped_Segmenter.mil",
+            "state": "identical",
+            "reference_size": 77808,
+            "size": 77808
+          },
+          {
+            "file": "<platform>.bundle/jit.bundle/3_dumped_SegmentsIOTransformer.mil",
+            "state": "identical",
+            "reference_size": 78072,
+            "size": 78072
+          },
+          {
+            "file": "<platform>.bundle/jit.bundle/4_dumped_ConvertNoOpFunctions.mil",
+            "state": "identical",
+            "reference_size": 78072,
+            "size": 78072
+          },
+          {
+            "file": "<platform>.bundle/jit.bundle/5_dumped_FlexibleShapeTransformer.mil",
+            "state": "identical",
+            "reference_size": 78080,
+            "size": 78080
+          },
+          {
+            "file": "<platform>.bundle/jit.bundle/6_dumped_PruneNoOpTransfers.mil",
+            "state": "identical",
+            "reference_size": 77683,
+            "size": 77683
+          },
+          {
+            "file": "<platform>.bundle/jit.bundle/7_dumped_AlignCalleeWithCallOp.mil",
+            "state": "identical",
+            "reference_size": 77620,
+            "size": 77620
+          },
+          {
+            "file": "<platform>.bundle/jit.bundle/8_dumped_E5BackendToE5RTLowering.mil",
+            "state": "identical",
+            "reference_size": 950,
+            "size": 950
+          },
+          {
+            "file": "<platform>.bundle/jit.bundle/main/main_jit_call/jit_call.mil",
+            "state": "identical",
+            "reference_size": 76411,
+            "size": 76411
+          },
+          {
+            "file": "<platform>.bundle/jit.bundle/main/main_jit_call/weights.bin",
+            "state": "identical",
+            "reference_size": 372,
+            "size": 372
+          }
+        ],
+        "identical": 21,
+        "total": 21,
+        "all_identical": true
+      },
+      "H17G": {
+        "rows": [
+          {
+            "file": "<platform>.bundle/0_dumped_Optimized_InputOfMILCompilerForE5.mil",
+            "state": "identical",
+            "reference_size": 76400,
+            "size": 76400
+          },
+          {
+            "file": "<platform>.bundle/<platform>.bundle/10_dumped_Segmenter.mil",
+            "state": "identical",
+            "reference_size": 48810,
+            "size": 48810
+          },
+          {
+            "file": "<platform>.bundle/<platform>.bundle/11_dumped_SegmentsIOTransformer.mil",
+            "state": "identical",
+            "reference_size": 49074,
+            "size": 49074
+          },
+          {
+            "file": "<platform>.bundle/<platform>.bundle/12_dumped_ConvertNoOpFunctions.mil",
+            "state": "identical",
+            "reference_size": 49074,
+            "size": 49074
+          },
+          {
+            "file": "<platform>.bundle/<platform>.bundle/13_dumped_FlexibleShapeTransformer.mil",
+            "state": "identical",
+            "reference_size": 49082,
+            "size": 49082
+          },
+          {
+            "file": "<platform>.bundle/<platform>.bundle/14_dumped_PruneNoOpTransfers.mil",
+            "state": "identical",
+            "reference_size": 48717,
+            "size": 48717
+          },
+          {
+            "file": "<platform>.bundle/<platform>.bundle/15_dumped_AlignCalleeWithCallOp.mil",
+            "state": "identical",
+            "reference_size": 48682,
+            "size": 48682
+          },
+          {
+            "file": "<platform>.bundle/<platform>.bundle/16_dumped_E5BackendToE5RTLowering.mil",
+            "state": "identical",
+            "reference_size": 879,
+            "size": 879
+          },
+          {
+            "file": "<platform>.bundle/<platform>.bundle/9_dumped_CanonicalizeForPlatform.mil",
+            "state": "identical",
+            "reference_size": 47983,
+            "size": 47983
+          },
+          {
+            "file": "<platform>.bundle/<platform>.bundle/main/main_bnns/bnns_program.mil",
+            "state": "identical",
+            "reference_size": 48109,
+            "size": 48109
+          },
+          {
+            "file": "<platform>.bundle/<platform>.bundle/main/main_bnns/weights.bin",
+            "state": "identical",
+            "reference_size": 372,
+            "size": 372
+          },
+          {
+            "file": "<platform>.bundle/jit.bundle/1_dumped_CanonicalizeForPlatform.mil",
+            "state": "identical",
+            "reference_size": 76909,
+            "size": 76909
+          },
+          {
+            "file": "<platform>.bundle/jit.bundle/2_dumped_Segmenter.mil",
+            "state": "identical",
+            "reference_size": 77808,
+            "size": 77808
+          },
+          {
+            "file": "<platform>.bundle/jit.bundle/3_dumped_SegmentsIOTransformer.mil",
+            "state": "identical",
+            "reference_size": 78072,
+            "size": 78072
+          },
+          {
+            "file": "<platform>.bundle/jit.bundle/4_dumped_ConvertNoOpFunctions.mil",
+            "state": "identical",
+            "reference_size": 78072,
+            "size": 78072
+          },
+          {
+            "file": "<platform>.bundle/jit.bundle/5_dumped_FlexibleShapeTransformer.mil",
+            "state": "identical",
+            "reference_size": 78080,
+            "size": 78080
+          },
+          {
+            "file": "<platform>.bundle/jit.bundle/6_dumped_PruneNoOpTransfers.mil",
+            "state": "identical",
+            "reference_size": 77683,
+            "size": 77683
+          },
+          {
+            "file": "<platform>.bundle/jit.bundle/7_dumped_AlignCalleeWithCallOp.mil",
+            "state": "identical",
+            "reference_size": 77620,
+            "size": 77620
+          },
+          {
+            "file": "<platform>.bundle/jit.bundle/8_dumped_E5BackendToE5RTLowering.mil",
+            "state": "identical",
+            "reference_size": 950,
+            "size": 950
+          },
+          {
+            "file": "<platform>.bundle/jit.bundle/main/main_jit_call/jit_call.mil",
+            "state": "identical",
+            "reference_size": 76411,
+            "size": 76411
+          },
+          {
+            "file": "<platform>.bundle/jit.bundle/main/main_jit_call/weights.bin",
+            "state": "identical",
+            "reference_size": 372,
+            "size": 372
+          }
+        ],
+        "identical": 21,
+        "total": 21,
+        "all_identical": true
+      }
+    }
+  }
+}

@@ -94,6 +94,25 @@ Three outcomes, each decisive on its own:
 Nothing here needs a developer account, a jailbreak, or a modified system file,
 and the output contains no weight, no user path and no identifier.
 
+## The two experiments that remain, in order
+
+1. **Compile one ML Program for `H13,H13G` on a Mac with a Neural Engine.**
+   `scripts/e5_ir_compare.py --compute-units ane,cpu`, ten minutes, no Apple
+   asset. Success means `main_ane/model.hwx` exists for both targets and differs
+   only in metadata; failure means Apple's own compiler refuses the cross-SoC
+   build, which would be the first direct evidence against the assumption. See
+   [`PLATFORMS.md`](PLATFORMS.md).
+2. **Run the same graph on both devices and compare placement and arithmetic.**
+   `scripts/run_xplat_probe.sh` on an M1 iPad or Mac and on the A14 phone; the
+   probe reports which operations go to `neuralEngine` and whether the numbers
+   match. See [`CROSS_DEVICE.md`](CROSS_DEVICE.md).
+
+Both are read-only, both use public API only, and both produce JSON that contains
+no weights and no device identifiers. Everything else on this page is cheaper
+but strictly weaker: the firmware comparison
+([`ANE_FIRMWARE.md`](ANE_FIRMWARE.md)) and the platform table
+([`PLATFORMS.md`](PLATFORMS.md)) narrow the question without answering it.
+
 ## Infrastructure gaps
 
 - GitHub-hosted ARM64 macOS runners are virtual machines without an ANE:

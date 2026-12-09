@@ -137,6 +137,11 @@ of metadata.
 | The compiled graph is per *family*: phone and Mac variants of one family differ by 0.0115 %, neighbouring families by 40 %+ | **measured** | `H16`/`H16G`, `H17`/`H17G` byte comparison, `results/specialization/graph-diff.md` |
 | `H13` = A14 (t8101), `H13G` = M1 (t8103) | **proven** | each `.e5` descriptor carries its SoC: `H13` → 0x8101 = t8101 = A14, `H13G` → 0x8103 = t8103 = M1, `H16` → t8130 = A17 Pro, `H16G` → t8132 = M4 |
 | An M1-compiled `H13G` graph executes correctly on an A14 ANE | **not contradicted, still unmeasured on hardware** | same family, same generation number, graph bodies equal within 0.0115 % for the families that could be compared; the H13/H13G pair itself was never in one container |
+| `H13` and `H13G` are two platforms of one family, distinguished only by SoC id and ANE codename | **proven** | `--query-e5-platforms` and `--query-e5-platform-families`: `H13 = t8101 = sicily`, `H13G = t8103 = tonga`, family `H13`; `results/platforms/` |
+| The ANE coprocessor firmware of the A14 and the M1 is the same program | **measured** | 38 differing bytes of 5,079,065, all link metadata; `docs/ANE_FIRMWARE.md` |
+| Firmware differs more between OS families than between the two chips | **measured, one pair** | M1 iPadOS versus M1 macOS: 69,432 bytes (1.37 %); A14 iOS versus M1 iPadOS: 38 bytes |
+| The compiler front end treats every platform identically | **measured, and it is a null result** | 21/21 stages byte-identical for `H13`, `H13G`, `H14`, `H16G`, `H17G` with `--compute-units cpu`; the ANE backend requires ANE hardware |
+| Cross-family firmware is a different program | **measured** | 85.76 % / 86.91 % / 88.03 % / 88.04 % differing bytes against `H13` |
 | Apple Intelligence models are downloadable on an A14 device | **refuted for the observed case** | the device received an H17-only payload; catalogue readiness is per device class |
 | Linwood/Siri AI features are enabled on A14 | **refuted** | `_siriLinwoodSupported: 0` on the device |
 
@@ -154,6 +159,38 @@ Three independent mechanisms each would have to fail for a flat "no":
 Only (2) is demonstrated, and it is demonstrated for *one* asset. That is why
 the accurate conclusion is "blocked by asset selection and by an unmeasured
 instruction-set question", not "architecturally impossible".
+
+## The six questions this stage was asked
+
+1. **Do the needed models exist in `H13`/`H13G` variants?** Not in any container
+   that could be inspected. Every M-series container seen ships a `G` payload
+   only, and no container ships both members of a family. The desktop image
+   does carry phone-family weights for some models (`model.H13.espresso.hwx`),
+   so the payload can exist; it is not shipped for Apple Intelligence models.
+2. **Can `H13`/`H13G` graph equivalence be confirmed directly?** Not from
+   shipped artifacts, and not on this hardware. What *can* be confirmed is that
+   the compiler lists them as one family, that the A14 and M1 ANE firmware are
+   the same program to within 38 bytes, and that the front end emits identical
+   IR for both. The ANE code generator is the missing step, and it needs an ANE.
+3. **How much do iPadOS M1 models differ from iOS?** The graph question cannot
+   be answered from the restore images, because the iPadOS system volume is
+   AEA-encrypted. What is readable — the ANE firmware — differs from iOS by less
+   than the chip-to-chip difference inside a family, and by far less than
+   macOS differs from iPadOS.
+4. **Is there evidence of MPSGraph-level compatibility between M1 and A14?**
+   No. The only MPSGraph observation in the field notes is an abort in
+   `TGOnDeviceInferenceProviderService`, which is a failure of a different
+   provider on the target device, not a cross-chip comparison.
+5. **What still blocks an asset even with compatible models?** Seven gates, in
+   order: asset selection, the specialisation step, OS/framework version, asset
+   integrity, the auxiliary resources, the eligibility check, and the runtime
+   compute path. [`INTEGRATION.md`](INTEGRATION.md) lists the evidence for each.
+6. **Which next experiment gives the most information?** Compile one ML Program
+   for `H13,H13G` on a Mac with a Neural Engine
+   (`scripts/e5_ir_compare.py --compute-units ane,cpu`). Ten minutes, no Apple
+   asset, and it converts the one remaining extrapolation into a measurement or
+   a refutation. [`PLATFORMS.md`](PLATFORMS.md) has the exact command and how to
+   read the result.
 
 ## How to settle the remaining question
 

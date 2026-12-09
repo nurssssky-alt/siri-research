@@ -1,5 +1,11 @@
 # The E5 platform taxonomy
 
+> **Authoritative table:** [`PLATFORMS.md`](PLATFORMS.md) records the platform
+> list straight out of Apple's compiler (`--query-e5-platforms`,
+> `--query-e5-platform-families`), including SoC ids and ANE codenames. The
+> reconstruction below explains how that list is used by the loader; where the
+> two disagree, the dump in `results/platforms/` wins.
+
 Everything in this document is extracted from Apple binaries that ship on a
 normal machine: the `Espresso` framework (foundation of the E5 compiler and
 loader), `ANECompiler`, and the diagnostic strings they expose. Nothing is

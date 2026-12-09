@@ -16,6 +16,9 @@ simulator runtime unless stated otherwise.
 | `CoreML` | `/System/Library/Frameworks/CoreML.framework` (in shared cache) |
 | `modelcatalogdump`, `modelmanagerdump` | `/usr/bin/` |
 | `coremlcompiler` | `/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/coremlcompiler` |
+| host `Espresso` with the AOT driver | `/System/Library/PrivateFrameworks/Espresso.framework/Versions/A/Espresso` |
+| ANE firmware, A14 and M1 | `Firmware/ane/*.im4p` inside the iOS 27, iPadOS 27 and `UniversalMac` 27 restore images |
+| restore-image listing | Apple's `updates.cdn-apple.com` content, read with `scripts/ipsw_listing.py`; device URLs from `api.ipsw.me` |
 
 `<simruntime>` = `/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot`.
 
@@ -60,6 +63,20 @@ com.apple.if.planner.uaf.metadata            (IgnoreOSCompatibility: true)
 com.apple.if.planner.nlrouter.tokenizer      {nlrouter.language}, {ae.language}
 com.apple.if.planner.nlrouter.base           {nlrouter.language}, {ae.language}
 ```
+
+## Restore images used
+
+| device | identifier | what was taken |
+| --- | --- | --- |
+| iPhone 12 Pro | `iPhone13,3` | `Firmware/ane/h13_ane_fw_styx_d5x.im4p` |
+| iPad Air 4 | `iPad13,1` | `Firmware/ane/h13_ane_fw_styx_j30x.im4p` |
+| iPad Pro 12.9" 5th gen | `iPad13,8` | `Firmware/ane/h13_ane_fw_styx_j5x.im4p` |
+| iPhone 13 Pro | `iPhone14,2` | `Firmware/ane/h14_ane_fw_bia_d6x.im4p` |
+| iPad Pro 11" 4th gen | `iPad14,3` | `Firmware/ane/h14_ane_fw_bia_j6x.im4p` |
+| MacBook Pro 13" M1 | `MacBookPro17,1` | the whole `Firmware/ane/` directory of `UniversalMac_27.2.1_26B131_Restore.ipsw` |
+
+Only the versions listed by `api.ipsw.me` at the time of the run were used, and
+no image was downloaded in full: members were extracted by range request.
 
 ## Public references checked
 

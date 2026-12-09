@@ -1,0 +1,382 @@
+{
+  "families": [
+    "H7",
+    "H9",
+    "H10",
+    "H11",
+    "H12",
+    "H13",
+    "H14",
+    "H15",
+    "H16",
+    "H17",
+    "H18",
+    "M9",
+    "M10",
+    "M11"
+  ],
+  "family_of": {
+    "H10": "H10",
+    "H10P": "H10",
+    "H11": "H11",
+    "H11G": "H11",
+    "H11P": "H11",
+    "H12": "H12",
+    "H12P": "H12",
+    "H13": "H13",
+    "H13C": "H13",
+    "H13D": "H13",
+    "H13G": "H13",
+    "H13P": "H13",
+    "H13S": "H13",
+    "H14": "H14",
+    "H14C": "H14",
+    "H14D": "H14",
+    "H14G": "H14",
+    "H14G.N301": "H14",
+    "H14P": "H14",
+    "H14S": "H14",
+    "H15": "H15",
+    "H15C": "H15",
+    "H15D": "H15",
+    "H15G": "H15",
+    "H15M": "H15",
+    "H15P": "H15",
+    "H15S": "H15",
+    "H16": "H16",
+    "H16C": "H16",
+    "H16G": "H16",
+    "H16G.Exclave": "H16",
+    "H16P": "H16",
+    "H16S": "H16",
+    "H17": "H17",
+    "H17.Exclave": "H17",
+    "H17C": "H17",
+    "H17G": "H17",
+    "H17G.N301a": "H17",
+    "H17P": "H17",
+    "H17S": "H17",
+    "H18": "H18",
+    "H18.Exclave": "H18",
+    "H18P": "H18",
+    "H7": "H7",
+    "H7P": "H7",
+    "H9": "H9",
+    "H9G": "H9",
+    "H9P": "H9",
+    "M10": "M10",
+    "M11": "M11",
+    "M9": "M9"
+  },
+  "platforms": [
+    {
+      "codename": "skye",
+      "platform": "H10",
+      "soc": "t8015",
+      "soc_inherited": false
+    },
+    {
+      "codename": null,
+      "platform": "H10P",
+      "soc": "t8015",
+      "soc_inherited": true
+    },
+    {
+      "codename": "cyprus",
+      "platform": "H11",
+      "soc": "t8020",
+      "soc_inherited": false
+    },
+    {
+      "codename": null,
+      "platform": "H11P",
+      "soc": "t8020",
+      "soc_inherited": true
+    },
+    {
+      "codename": "aruba",
+      "platform": "H11G",
+      "soc": "t8027",
+      "soc_inherited": false
+    },
+    {
+      "codename": "cebu",
+      "platform": "H12",
+      "soc": "t8030",
+      "soc_inherited": false
+    },
+    {
+      "codename": null,
+      "platform": "H12P",
+      "soc": "t8030",
+      "soc_inherited": true
+    },
+    {
+      "codename": "sicily",
+      "platform": "H13",
+      "soc": "t8101",
+      "soc_inherited": false
+    },
+    {
+      "codename": null,
+      "platform": "H13P",
+      "soc": "t8101",
+      "soc_inherited": true
+    },
+    {
+      "codename": "jadec",
+      "platform": "H13C",
+      "soc": "t6001",
+      "soc_inherited": false
+    },
+    {
+      "codename": "jaded",
+      "platform": "H13D",
+      "soc": "t6002",
+      "soc_inherited": false
+    },
+    {
+      "codename": "tonga",
+      "platform": "H13G",
+      "soc": "t8103",
+      "soc_inherited": false
+    },
+    {
+      "codename": "jades",
+      "platform": "H13S",
+      "soc": "t6000",
+      "soc_inherited": false
+    },
+    {
+      "codename": "ellis",
+      "platform": "H14",
+      "soc": "t8110",
+      "soc_inherited": false
+    },
+    {
+      "codename": null,
+      "platform": "H14P",
+      "soc": "t8110",
+      "soc_inherited": true
+    },
+    {
+      "codename": "rhodesc",
+      "platform": "H14C",
+      "soc": "t6021",
+      "soc_inherited": false
+    },
+    {
+      "codename": "rhodesd",
+      "platform": "H14D",
+      "soc": "t6022",
+      "soc_inherited": false
+    },
+    {
+      "codename": "staten",
+      "platform": "H14G",
+      "soc": "t8112",
+      "soc_inherited": false
+    },
+    {
+      "codename": null,
+      "platform": "H14G.N301",
+      "soc": "t8112.N301",
+      "soc_inherited": false
+    },
+    {
+      "codename": "rhodess",
+      "platform": "H14S",
+      "soc": "t6020",
+      "soc_inherited": false
+    },
+    {
+      "codename": "crete",
+      "platform": "H15",
+      "soc": "t8120",
+      "soc_inherited": false
+    },
+    {
+      "codename": null,
+      "platform": "H15P",
+      "soc": "t8120",
+      "soc_inherited": true
+    },
+    {
+      "codename": "palma",
+      "platform": "H15C",
+      "soc": "t6031",
+      "soc_inherited": false
+    },
+    {
+      "codename": "palmad",
+      "platform": "H15D",
+      "soc": "t6032",
+      "soc_inherited": false
+    },
+    {
+      "codename": "ibiza",
+      "platform": "H15G",
+      "soc": "t8122",
+      "soc_inherited": false
+    },
+    {
+      "codename": "palmam",
+      "platform": "H15M",
+      "soc": "t6034",
+      "soc_inherited": false
+    },
+    {
+      "codename": "lobos",
+      "platform": "H15S",
+      "soc": "t6030",
+      "soc_inherited": false
+    },
+    {
+      "codename": "coll",
+      "platform": "H16",
+      "soc": "t8130",
+      "soc_inherited": false
+    },
+    {
+      "codename": null,
+      "platform": "H16P",
+      "soc": "t8130",
+      "soc_inherited": true
+    },
+    {
+      "codename": "brava",
+      "platform": "H16C",
+      "soc": "t6041",
+      "soc_inherited": false
+    },
+    {
+      "codename": "donan",
+      "platform": "H16G",
+      "soc": "t8132",
+      "soc_inherited": false
+    },
+    {
+      "codename": "donan-exclave",
+      "platform": "H16G.Exclave",
+      "soc": "t8132.Exclave",
+      "soc_inherited": false
+    },
+    {
+      "codename": "bravas",
+      "platform": "H16S",
+      "soc": "t6040",
+      "soc_inherited": false
+    },
+    {
+      "codename": "tahiti",
+      "platform": "H17",
+      "soc": "t8140",
+      "soc_inherited": false
+    },
+    {
+      "codename": null,
+      "platform": "H17P",
+      "soc": "t8140",
+      "soc_inherited": true
+    },
+    {
+      "codename": "tahiti-exclave",
+      "platform": "H17.Exclave",
+      "soc": "t8140.Exclave",
+      "soc_inherited": false
+    },
+    {
+      "codename": "sotrac",
+      "platform": "H17C",
+      "soc": "t6050.VariantC",
+      "soc_inherited": false
+    },
+    {
+      "codename": "hidra",
+      "platform": "H17G",
+      "soc": "t8142",
+      "soc_inherited": false
+    },
+    {
+      "codename": null,
+      "platform": "H17G.N301a",
+      "soc": "t8142.N301a",
+      "soc_inherited": false
+    },
+    {
+      "codename": "sotras",
+      "platform": "H17S",
+      "soc": "t6050.VariantS",
+      "soc_inherited": false
+    },
+    {
+      "codename": "thera",
+      "platform": "H18",
+      "soc": "t8150",
+      "soc_inherited": false
+    },
+    {
+      "codename": null,
+      "platform": "H18P",
+      "soc": "t8150",
+      "soc_inherited": true
+    },
+    {
+      "codename": "thera-exclave",
+      "platform": "H18.Exclave",
+      "soc": "t8150.Exclave",
+      "soc_inherited": false
+    },
+    {
+      "codename": null,
+      "platform": "H7",
+      "soc": "t7000",
+      "soc_inherited": false
+    },
+    {
+      "codename": "fiji",
+      "platform": "H7P",
+      "soc": "t7000",
+      "soc_inherited": true
+    },
+    {
+      "codename": null,
+      "platform": "H9",
+      "soc": "t8010",
+      "soc_inherited": false
+    },
+    {
+      "codename": "cayman",
+      "platform": "H9P",
+      "soc": "t8010",
+      "soc_inherited": true
+    },
+    {
+      "codename": "myst",
+      "platform": "H9G",
+      "soc": "t8011",
+      "soc_inherited": false
+    },
+    {
+      "codename": null,
+      "platform": "M10",
+      "soc": "t8301",
+      "soc_inherited": false
+    },
+    {
+      "codename": "caicos",
+      "platform": "M11",
+      "soc": "t8310",
+      "soc_inherited": false
+    },
+    {
+      "codename": "intel",
+      "platform": "M9",
+      "soc": "t8006",
+      "soc_inherited": false
+    }
+  ],
+  "source": {
+    "file": "/tmp/sim_platforms.txt"
+  }
+}

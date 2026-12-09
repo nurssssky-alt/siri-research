@@ -8,6 +8,10 @@ results/platform-probe/
 results/*.zip
 results/*.tar.gz
 !results/README.md
+!results/specialization/
+!results/platforms/
+!results/ir-compare/
+!results/xplat/
 
 # Never publish model containers, weights or Apple binaries
 *.mlmodelc

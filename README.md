@@ -25,6 +25,15 @@ ever observed, because neither test host could download one. See
 [`docs/SPECIALIZATION.md`](docs/SPECIALIZATION.md) for the measurements and
 [`docs/RESEARCH.md`](docs/RESEARCH.md) for the uncertainty that remains.
 
+Two later lines of evidence narrow that gap without needing a container:
+
+- Apple's own compiler answers `--query-e5-platforms`: `H13 = t8101 = sicily`
+  and `H13G = t8103 = tonga` are two platforms of the family `H13`, which is how
+  the shipped `.e5` descriptors are built too ([`docs/PLATFORMS.md`](docs/PLATFORMS.md)).
+- The ANE coprocessor firmware that ships in every restore image differs between
+  the A14 and the M1 by **38 bytes out of 5,079,065**, and all 38 are link
+  metadata, not code ([`docs/ANE_FIRMWARE.md`](docs/ANE_FIRMWARE.md)).
+
 Everything here is collected without modifying the machine, without
 entitlement or eligibility bypasses, and without downloading or publishing a
 single model weight.
@@ -71,6 +80,10 @@ build artefacts and never committed.
 
 - [`docs/RESEARCH.md`](docs/RESEARCH.md) - the question, the method, what is proven and what is not
 - [`docs/SPECIALIZATION.md`](docs/SPECIALIZATION.md) - per-chip bundles, the compiler's own target list, and how much two chips really differ
+- [`docs/PLATFORMS.md`](docs/PLATFORMS.md) - the ANE platform table from Apple's compiler, and the compile-for-both-chips experiment
+- [`docs/ANE_FIRMWARE.md`](docs/ANE_FIRMWARE.md) - the ANE coprocessor firmware of A14 and M1 compared byte for byte
+- [`docs/CROSS_DEVICE.md`](docs/CROSS_DEVICE.md) - the ten-minute cross-device test, and the read-only collection kit
+- [`docs/INTEGRATION.md`](docs/INTEGRATION.md) - the seven gates an asset must pass after the graph question is settled
 - [`docs/ARCHITECTURE_MATRIX.md`](docs/ARCHITECTURE_MATRIX.md) - the E5 platform taxonomy extracted from the binaries
 - [`docs/MODEL_INVENTORY.md`](docs/MODEL_INVENTORY.md) - what actually ships on macOS and in the iOS simulator runtime
 - [`docs/EXPERIMENTS.md`](docs/EXPERIMENTS.md) - every experiment, with commands and results

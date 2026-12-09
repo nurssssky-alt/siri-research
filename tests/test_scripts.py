@@ -18,7 +18,10 @@ SCRIPTS = os.path.join(ROOT, "scripts")
 sys.path.insert(0, SCRIPTS)
 
 import analyze_inventory  # noqa: E402
+import ane_firmware_diff  # noqa: E402
+import ane_firmware_matrix  # noqa: E402
 import compare_models  # noqa: E402
+import e5_platforms  # noqa: E402
 import sanitize_results  # noqa: E402
 
 TSV_HEADER = "kind\tpath\tsize_kib\tfile_count\tarch_variants\tmtime_iso\n"
@@ -193,10 +196,6 @@ class ScriptSmokeTests(unittest.TestCase):
         self.assertEqual(result["variant_change_count"], 1)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class SpecializationTests(unittest.TestCase):
     """The per-chip bundle inspector works on synthetic trees only."""
 
@@ -281,3 +280,90 @@ class VariantFromFileNameTests(unittest.TestCase):
             found.update(names)
         self.assertIn("H13", found)
         self.assertIn("H17", found)
+
+class PlatformTableTests(unittest.TestCase):
+    """The Espresso platform dump is a flat cell stream; parse it faithfully."""
+
+    DUMP = ("H13 | t8101 | sicily | H13P | H13C | t6001 | jadec | "
+            "H13G | t8103 | tonga | H14G.N301 | t8112.N301 | H18 | t8150 | thera | "
+            "M11 | t8310 | caicos | jit | universal\n")
+
+    def test_platforms_keep_soc_and_codename(self) -> None:
+        records = e5_platforms.parse_platforms(self.DUMP)
+        by_name = {record["platform"]: record for record in records}
+        self.assertEqual(by_name["H13"]["soc"], "t8101")
+        self.assertEqual(by_name["H13"]["codename"], "sicily")
+        self.assertEqual(by_name["H13G"]["soc"], "t8103")
+        self.assertEqual(by_name["H13G"]["codename"], "tonga")
+        self.assertEqual(by_name["H14G.N301"]["soc"], "t8112.N301")
+
+    def test_variant_inherits_family_soc(self) -> None:
+        records = e5_platforms.inherit_soc(e5_platforms.parse_platforms(self.DUMP))
+        by_name = {record["platform"]: record for record in records}
+        self.assertEqual(by_name["H13P"]["soc"], "t8101")
+        self.assertTrue(by_name["H13P"]["soc_inherited"])
+        self.assertFalse(by_name["H13"]["soc_inherited"])
+
+    def test_family_drops_variant_suffix(self) -> None:
+        self.assertEqual(e5_platforms.family_of("H13G"), "H13")
+        self.assertEqual(e5_platforms.family_of("H13"), "H13")
+        self.assertEqual(e5_platforms.family_of("H17.Exclave"), "H17")
+        self.assertEqual(e5_platforms.family_of("M11"), "M11")
+
+    def test_families_are_deduplicated_and_sorted(self) -> None:
+        families = e5_platforms.parse_families(self.DUMP)
+        self.assertEqual(families, ["H13", "H14", "H18", "M11"])
+
+
+class FirmwareTests(unittest.TestCase):
+    """Firmware comparison works on synthetic im4p files, no Apple image needed."""
+
+    def build(self, path: str, uuid_bytes: bytes, banner: str) -> str:
+        import struct as _struct
+
+        mh_magic = b"\xcf\xfa\xed\xfe"
+        header = mh_magic + _struct.pack("<IIIIIII", 0x0100000C, 0, 2, 1, 24, 0, 0)
+        uuid_command = _struct.pack("<II", 0x1B, 24) + uuid_bytes
+        payload = header + uuid_command + b"\x00" * 64 + banner.encode("ascii") + b"\x00" * 64
+        wrapper = b"\x30\x83\x00\x00\x00\x16\x04IM4P\x16\x04anef\x16\x011"
+        with open(path, "wb") as handle:
+            handle.write(wrapper + payload)
+        return path
+
+    def test_only_the_uuid_differs(self) -> None:
+        tmp = tempfile.mkdtemp(prefix="siriai-fw-")
+        left = self.build(os.path.join(tmp, "a.im4p"), b"A" * 16, "release Oct 7 2026")
+        right = self.build(os.path.join(tmp, "b.im4p"), b"B" * 16, "release Oct 7 2026")
+        result = ane_firmware_diff.compare(left, right)
+        self.assertEqual(result["differing_bytes"], 16)
+        kinds = [note["kind"] for note in result["ranges"]]
+        self.assertEqual(kinds, ["uuid"])
+        self.assertEqual(result["ranges"][0]["length"], 16)
+
+    def test_banner_change_is_attributed_to_the_string(self) -> None:
+        tmp = tempfile.mkdtemp(prefix="siriai-fw-")
+        left = self.build(os.path.join(tmp, "a.im4p"), b"A" * 16, "release 22:46:50")
+        right = self.build(os.path.join(tmp, "b.im4p"), b"A" * 16, "release 22:48:03")
+        result = ane_firmware_diff.compare(left, right)
+        # "22:46:50" against "22:48:03" differs in three positions.
+        self.assertEqual(result["differing_bytes"], 3)
+        self.assertEqual({note["kind"] for note in result["ranges"]}, {"banner"})
+
+    def test_matrix_reports_size_mismatch_instead_of_a_percentage(self) -> None:
+        tmp = tempfile.mkdtemp(prefix="siriai-fwm-")
+        short = self.build(os.path.join(tmp, "short.im4p"), b"A" * 16, "release a")
+        long = self.build(os.path.join(tmp, "long.im4p"), b"A" * 16, "release a" + "x" * 40)
+        manifest = write(os.path.join(tmp, "manifest.json"), json.dumps({"samples": [
+            {"label": "short", "file": short, "soc": "t8101", "platform": "H13"},
+            {"label": "long", "file": long, "soc": "t8103", "platform": "H13G"},
+        ]}))
+        samples = ane_firmware_matrix.load_manifest(manifest)
+        described, pairs = ane_firmware_matrix.matrix(samples)
+        self.assertEqual(len(described), 2)
+        self.assertEqual(len(pairs), 1)
+        self.assertEqual(pairs[0]["state"], "size differs")
+        self.assertIsNone(pairs[0]["percent_differing"])
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,14 +1,25 @@
 # Collected artefacts
 
 This directory is where the scripts write their output. Everything except this
-file and `specialization/` is git-ignored: the artefacts describe a specific
+file, `specialization/`, `platforms/`, `ir-compare/` and `xplat/` is
+git-ignored: the artefacts describe a specific
 machine, and some of them can contain hostnames or user paths. CI uploads them
 as a build artefact instead, after `scripts/sanitize_results.py` has run.
 
-`specialization/` is committed on purpose. It holds only container names,
-platform names, sizes, short hashes, 16-byte graph headers and the compiler
-command line Apple recorded inside the artifact — no weight, no user path, no
-device or account identifier. It is the evidence behind
+Four directories are committed on purpose: `specialization/`, `platforms/`,
+`ir-compare/` and `xplat/`. Together they hold container names, platform names,
+sizes, short hashes, 16-byte graph headers, compiler stage names, per-operation
+compute-device assignments and timings — no weights, no user path, no device or
+account identifier.
+
+`firmware/` is deliberately **not** committed: it would only contain hashes and
+byte counts of Apple-signed firmware, which is redundant with the table in
+[`docs/ANE_FIRMWARE.md`](../docs/ANE_FIRMWARE.md), and the manifest names local
+files.
+
+`specialization/` holds only container names, platform names, sizes, short
+hashes, 16-byte graph headers and the compiler command line Apple recorded
+inside the artifact. It is the evidence behind
 [`docs/SPECIALIZATION.md`](../docs/SPECIALIZATION.md), so it belongs in the
 repository rather than in a build artefact.
 

@@ -167,3 +167,45 @@ and the Mac variant of one family.
 Limits: the H13/H13G pair never co-occurs in one container here, so their
 0.0115 % relationship is inferred from H16/H16G and H17/H17G, not measured
 directly. Details in `docs/SPECIALIZATION.md`.
+
+## E11 - Do the A14 and the M1 run the same ANE coprocessor firmware?
+
+Restore images carry `Firmware/ane/*.im4p`, which is the ANE's own program.
+Extracted by HTTP range request (`scripts/ipsw_listing.py`), parsed as IM4P over
+a Mach-O image, compared byte for byte (`scripts/ane_firmware_diff.py`).
+
+Result: A14 iOS against M1 iPadOS, **38 differing bytes of 5,079,065**
+(0.0007 %), all of them link metadata: two 16-byte UUIDs, the banner build time,
+the `__d5x__`/`__j5x__` tag and the rtbuddy timestamp. A15 against M2 behaves
+the same way (39 bytes). M1 iPadOS against M1 macOS differs in 69,432 bytes
+(1.37 %) despite the same tag. Cross-family differs by 85–88 %.
+See [`ANE_FIRMWARE.md`](ANE_FIRMWARE.md).
+
+## E12 - What does Apple's compiler say the platforms and families are?
+
+`AOTCompilerDriver --query-e5-platforms` and `--query-e5-platform-families`,
+called through `scripts/probes/e5_aot_driver.cpp`. The two dumps committed in
+`results/platforms/` (host macOS 26.7.1 and iOS 26.5 simulator runtime) are
+identical cell for cell: `H13 = t8101 = sicily`, `H13G = t8103 = tonga`, both in
+family `H13`. See [`PLATFORMS.md`](PLATFORMS.md).
+
+## E13 - Does the front end compile differently for different platforms?
+
+One ML Program, five platforms (`H13`, `H13G`, `H14`, `H16G`, `H17G`),
+`scripts/e5_ir_compare.py --compute-units cpu`. **21 of 21 stages are
+byte-identical** for every platform, including the stage named
+`CanonicalizeForPlatform`. The control that makes this a null result rather than
+a discovery: with `--compute-units cpu` no ANE backend runs at all, so the
+comparison cannot see the platform. Requesting `ane,cpu` on a machine without a
+Neural Engine is accepted and silently produces a BNNS-only program — no
+`main_ane`, no `.hwx`. On Apple silicon with an ANE the same command is the
+decisive experiment. See [`PLATFORMS.md`](PLATFORMS.md).
+
+## E14 - Does Core ML place the same graph on the ANE on both chips?
+
+`scripts/probes/xplat_probe.swift` reports per-operation compute device via
+`MLComputePlan`, then runs the model with deterministic input. Verified on
+x86_64 macOS 26.7.1 against a system ML Program: 182 operations on `cpu`, 0 on
+`neuralEngine`, 254 unassigned (`const`, `cast`) — the negative control, in
+`results/xplat/host-no-neural-engine.json`. The device-side measurement itself
+needs the two devices; [`CROSS_DEVICE.md`](CROSS_DEVICE.md) has the kit.

@@ -70,3 +70,42 @@ structure information; the grouping in `ARCHITECTURE_MATRIX.md` is a
 reconstruction. Treat the table as evidence of adjacency, not of a parsed
 struct. The authoritative per-device answer is the runtime family list from
 `GetPlatformBundleNamesForPlatform`, which is why experiment E5 exists.
+
+## 10. The ANE backend needs an ANE, and says so only sometimes
+
+`AOTCompilerDriver --query-e5-platforms` works everywhere, and compiling with
+`--e5-compute-units cpu` works on any Mac. Asking for the ANE backend is a
+different matter:
+
+* on an x86_64 Mac it is **accepted silently** and produces a BNNS program:
+  one segment, `backend = string("bnns")`, no `main_ane`, no `model.hwx`
+  (`results/ir-compare/ir-ane-host.json`);
+* inside the iOS simulator it fails outright with
+  `ANE backend validation on incompatible OS`.
+
+So the same command that answers the question on an M-series Mac returns a
+plausible-looking wrong answer on a machine without a Neural Engine. Any
+"compiled for both platforms" result must be checked for `main_ane` in the
+output tree, not for an exit code of 0.
+
+## 11. Restore images are encrypted where it matters
+
+`Firmware/` in an iOS or iPadOS restore image is plain, and that is where the
+ANE coprocessor firmware lives. Everything else — the dyld cache,
+`ModelCatalog`, MobileAsset metadata, the shipped `.e5` bundles — sits inside
+`*.dmg.aea`, which is AEA-encrypted. iPadOS-versus-iOS model differences
+therefore cannot be read offline; they have to come from a device.
+
+The macOS `UniversalMac_*.ipsw` is the exception: it carries the ANE firmware of
+every generation in one file, which is what made the firmware matrix possible.
+
+## 12. A ZIP listing needs ZIP64 and a working TLS stack
+
+`scripts/ipsw_listing.py` reads an 11–25 GB image over HTTP range requests. Two
+things were learned the hard way: the largest images put the central directory
+behind the ZIP64 extra field, where only the fields masked with `0xFFFFFFFF` are
+widened, in a fixed order; and the system Python on the machines used here has
+no usable CA bundle for `updates.cdn-apple.com`, so `curl` is the transport.
+`zlib.decompress(payload, -zlib.MAX_WBITS)` is correct for a stored-then-deflated
+member read through a range request; `decompressobj` returns silently truncated
+data instead of raising.

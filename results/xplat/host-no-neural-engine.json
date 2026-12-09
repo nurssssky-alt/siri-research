@@ -1,0 +1,57 @@
+{
+  "computeUnits" : "all",
+  "inputShapes" : {
+    "input_feature_vector" : "1x84 fp32"
+  },
+  "milliseconds" : [
+    0.927,
+    0.395,
+    0.48,
+    0.567,
+    0.612
+  ],
+  "model" : "ATXSlotResolutionMLModel",
+  "operationsByDevice" : {
+    "cpu" : 182,
+    "gpu" : 0,
+    "neuralEngine" : 0,
+    "unknown" : 254
+  },
+  "operatorDevices" : {
+    "add" : "cpu",
+    "cast" : "unassigned",
+    "concat" : "cpu",
+    "const" : "unassigned",
+    "equal" : "cpu",
+    "expand_dims" : "cpu",
+    "fill" : "cpu",
+    "greater" : "cpu",
+    "greater_equal" : "cpu",
+    "less" : "cpu",
+    "less_equal" : "cpu",
+    "linear" : "cpu",
+    "log" : "cpu",
+    "logical_and" : "cpu",
+    "logical_not" : "cpu",
+    "logical_or" : "cpu",
+    "mul" : "cpu",
+    "non_zero" : "cpu",
+    "not_equal" : "cpu",
+    "real_div" : "cpu",
+    "reduce_sum" : "cpu",
+    "scatter_nd" : "cpu",
+    "select" : "cpu",
+    "shape" : "cpu",
+    "slice_by_index" : "cpu",
+    "tile" : "cpu"
+  },
+  "outputShapes" : {
+    "score" : " fp32"
+  },
+  "outputValues" : {
+    "score" : [
+      -63936
+    ]
+  },
+  "planAvailable" : true
+}
