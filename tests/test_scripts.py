@@ -21,7 +21,9 @@ import analyze_inventory  # noqa: E402
 import ane_firmware_diff  # noqa: E402
 import ane_firmware_matrix  # noqa: E402
 import compare_models  # noqa: E402
+import e5_ir_compare  # noqa: E402
 import e5_platforms  # noqa: E402
+import ipsw_listing  # noqa: E402
 import sanitize_results  # noqa: E402
 
 TSV_HEADER = "kind\tpath\tsize_kib\tfile_count\tarch_variants\tmtime_iso\n"
@@ -313,6 +315,61 @@ class PlatformTableTests(unittest.TestCase):
     def test_families_are_deduplicated_and_sorted(self) -> None:
         families = e5_platforms.parse_families(self.DUMP)
         self.assertEqual(families, ["H13", "H14", "H18", "M11"])
+
+
+class IpwListingTests(unittest.TestCase):
+    """The range-request reader parses a real central directory, no network."""
+
+    def test_central_entries_match_zipfile(self) -> None:
+        import zipfile
+
+        tmp = tempfile.mkdtemp(prefix="siriai-zip-")
+        path = os.path.join(tmp, "fake.ipsw")
+        with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as archive:
+            archive.writestr("Firmware/ane/one.im4p", b"payload-one" * 10)
+            archive.writestr("Firmware/ane/two.im4p", b"payload-two" * 20)
+        with open(path, "rb") as handle:
+            blob = handle.read()
+
+        class FakeArchive:
+            """Enough of RemoteZip to feed the parser without a network."""
+
+            def central_directory(self):
+                start = blob.index(ipsw_listing.CENTRAL_SIG)
+                end = blob.index(ipsw_listing.EOCD_SIG, start)
+                declared = 2
+                return blob[start:end], declared
+
+        records = list(ipsw_listing.central_entries(FakeArchive()))
+        found = [item for item in records if "name" in item]
+        self.assertEqual(records[-1]["declared_entries"], 2)
+        names = sorted(item["name"] for item in found)
+        self.assertEqual(names, ["Firmware/ane/one.im4p", "Firmware/ane/two.im4p"])
+        by_name = {item["name"]: item for item in found}
+        self.assertEqual(by_name["Firmware/ane/one.im4p"]["size"], 110)
+        self.assertEqual(by_name["Firmware/ane/one.im4p"]["method"], 8)
+
+
+class IrCompareTests(unittest.TestCase):
+    """Stage comparison normalises the target name out of the paths."""
+
+    def test_platform_name_is_normalised(self) -> None:
+        self.assertEqual(
+            e5_ir_compare.normalise("run/H13G.bundle/main/main_bnns/x.mil", "H13G"),
+            "run/<platform>.bundle/main/main_bnns/x.mil")
+
+    def test_identical_and_different_are_separated(self) -> None:
+        tmp = tempfile.mkdtemp(prefix="siriai-ir-")
+        for platform, body in (("H13", b"same"), ("H13G", b"same"), ("H14", b"other")):
+            target = os.path.join(tmp, platform + ".bundle", "main")
+            os.makedirs(target)
+            with open(os.path.join(target, "stage.mil"), "wb") as handle:
+                handle.write(body)
+        report = e5_ir_compare.compare(tmp, "H13", ["H13G", "H14"])
+        self.assertTrue(report["files"]["H13G"]["all_identical"])
+        self.assertFalse(report["files"]["H14"]["all_identical"])
+        rows = {row["file"]: row["state"] for row in report["files"]["H14"]["rows"]}
+        self.assertEqual(list(rows.values()), ["different"])
 
 
 class FirmwareTests(unittest.TestCase):
