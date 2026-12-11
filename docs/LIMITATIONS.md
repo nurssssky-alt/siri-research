@@ -29,14 +29,25 @@ how to produce them; `results/` has no `m1/` directory and
 `scripts/compare_device_reports.py` prints `missing` for every pair. Any A14-versus-M1
 conclusion is currently unwritten, and that is deliberate.
 
-## 3. No A14 measurements exist yet either
+## 3. The A14 run answers a narrower question than the one asked
 
-The app builds for iOS, but no run has been recorded from the iPhone 12 Pro.
-`results/a14/` is absent rather than empty or filled with theoretical values.
-The reason is recorded in the commit history: the device was not reachable
-(`devicectl` reported `unavailable`, no USB transport, no Wi-Fi tunnel) at the
-time of the last attempt. This is an operational gap, not a technical one — the
-code path is written and compiles for the target.
+`results/a14/coreml-a14.json` holds 64 reports from an iPhone 12 Pro (A14,
+iOS 27.0.1): all executed, all numerically correct, **zero operations placed on
+the Neural Engine by any of the four compute policies**. See
+[`A14_RESULTS.md`](A14_RESULTS.md).
+
+That is a real measurement and it is a negative one, but it is a negative result
+about *these sixteen models*, not about the silicon. Every artefact is small
+(median latency 27–97 µs, sample-to-sample spread around 24 %), and Core ML's
+planner reports the Neural Engine as a *supported* device for only two
+operations out of the twenty-three observed — `ios16.relu` and `ios17.linear`, in
+`M08-fp16` alone — and prefers the CPU for both.
+
+So the original question ("does a graph execute on the A14's Neural Engine")
+remains unanswered, because no graph in this suite was ever planned there. What
+the run establishes is that asking politely is not enough: `cpuAndNeuralEngine`
+does not move a small model onto the Neural Engine. Whether a large one, or an
+ahead-of-time compiled one, would be moved is untested.
 
 ## 4. The Intel host cannot answer the MPSGraph question
 

@@ -64,7 +64,12 @@ public struct DeviceIdentity: Codable {
 
 public enum DeviceProbe {
     public static func identity() -> DeviceIdentity {
-        let hw = sysctlString("hw.model") ?? sysctlString("hw.machine") ?? "unknown"
+        // `hw.machine` is the marketing model (`iPhone13,3`); `hw.model` is the
+        // board (`D53pAP`). They are not interchangeable: on iOS 27 the board id
+        // is what `hw.model` returns, so a lookup keyed on `hw.model` silently
+        // resolves to nothing and the report loses its SoC. Prefer the machine
+        // identifier, keep the board as a fallback, and report both.
+        let hw = sysctlString("hw.machine") ?? sysctlString("hw.model") ?? "unknown"
         let processor = sysctlString("machdep.cpu.brand_string")
         let soc = Self.socName(hwModel: hw, cpuBrand: processor)
         return DeviceIdentity(

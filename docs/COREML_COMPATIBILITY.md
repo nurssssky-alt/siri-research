@@ -73,6 +73,38 @@ the reference by filename stem with `-fp16` / `-int8` falling back to the base
 id. Comparing an int8 model's output to a float reference would produce a large
 error and a correct-looking failure.
 
+## Observed on an A14
+
+Measured on an iPhone 12 Pro, iOS 27.0.1, 20 iterations, all four policies
+(`docs/A14_RESULTS.md`). Every model executed and matched its reference. The
+plans did not assign a single operation to the Neural Engine:
+
+| id | operations | where the plan put them |
+| --- | --- | --- |
+| M01 | 10 | all `cpu` |
+| M02 | 3 | all `cpu` |
+| M03 | 12 | all `cpu` |
+| M04 | 9 | all `cpu` |
+| M05 | 15 | all `cpu` |
+| M06 | 10 | all `cpu` |
+| M07 | 2 | all `cpu` |
+| M08 | 2 | all `cpu` |
+| M08-fp16 | 4 | all `cpu`; `relu` and `linear` list `neural_engine` as *supported*, preferred `cpu` |
+| M08-int8 | 3 | 2 `cpu`, 1 `unassigned` (`constexpr_affine_dequantize`) |
+| M09 | 21 | all `cpu` |
+| M10-s1 … s5 | 1 each | `cpu` |
+
+Two consequences. The prediction in the section above was that "a negative
+result on M07 is a finding" — it is now an observation: `M07`, with the largest
+convolution in the suite, is still planned entirely onto the CPU. And
+`M08-fp16` is the only artefact where the planner admits the possibility at all,
+which makes precision a variable worth isolating: the same graph at fp32
+(`M08`) does not list the Neural Engine for either of those operations.
+
+What this does not show is that the A14 cannot use its Neural Engine. It shows
+that Core ML declined, for models this small. See `docs/A14_RESULTS.md` for the
+list of explanations worth testing, and `LIMITATIONS.md` §3.
+
 ## Verification status
 
 `scripts/check_references.py` loads every package CPU-only and compares against

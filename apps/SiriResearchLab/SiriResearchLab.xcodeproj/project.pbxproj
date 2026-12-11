@@ -15,6 +15,7 @@
 		AA0000000000000000000106 /* ReportsSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000006 /* ReportsSection.swift */; };
 		AA0000000000000000000107 /* ResearchCore in Frameworks */ = {isa = PBXBuildFile; productRef = AA0000000000000000000201 /* ResearchCore */; };
 		AA0000000000000000000108 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000007 /* Assets.xcassets */; };
+		AA0000000000000000000109 /* generated in Resources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000000A /* generated */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -27,6 +28,7 @@
 		AA0000000000000000000007 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		AA0000000000000000000008 /* SiriResearchLab.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SiriResearchLab.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		AA0000000000000000000009 /* ResearchCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = ResearchCore; path = ../../../packages/ResearchCore; sourceTree = "<group>"; };
+		AA000000000000000000000A /* generated */ = {isa = PBXFileReference; lastKnownFileType = folder; name = generated; path = ../../../models/generated; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -56,6 +58,7 @@
 				AA0000000000000000000002 /* ExperimentStore.swift */,
 				AA0000000000000000000403 /* Views */,
 				AA0000000000000000000007 /* Assets.xcassets */,
+				AA000000000000000000000A /* generated */,
 			);
 			path = Sources;
 			sourceTree = "<group>";
@@ -143,6 +146,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				AA0000000000000000000108 /* Assets.xcassets in Resources */,
+				AA0000000000000000000109 /* generated in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -33,6 +33,18 @@ public struct ReferenceBundle: Codable {
 public enum ExperimentRunner {
 
     /// One model, one policy, every stage recorded.
+    /// Set RESEARCH_TRACE=1 to print each stage as it completes.
+    ///
+    /// A device run cannot be stepped through in a debugger without changing
+    /// what is being measured, and a stalled run that prints nothing is
+    /// indistinguishable from a slow one. This is the cheapest way to tell
+    /// those apart.
+    static func trace(_ message: @autoclosure () -> String) {
+        guard ProcessInfo.processInfo.environment["RESEARCH_TRACE"] == "1" else { return }
+        print("[trace] \(message())")
+        fflush(stdout)
+    }
+
     public static func runSingle(model source: URL, policy: ComputePolicy,
                                 identity: DeviceIdentity,
                                 settings: RunSettings = RunSettings(),
@@ -44,7 +56,11 @@ public enum ExperimentRunner {
         metrics.processMemoryBytes = MemoryProbe.residentBytes()
         let thermalStart = ThermalProbe.current.rawValue
 
-        let id = reference?.id ?? source.deletingPathExtension().lastPathComponent
+        // The artefact's own name is authoritative. Taking the id from the
+        // reference collapsed M08, M08-fp16 and M08-int8 into one "M08", and
+        // the five M10 steps into one "M10" — which made a comparison average
+        // three different models together without saying so.
+        let id = source.deletingPathExtension().lastPathComponent
         let title = reference?.title
         let precision: Precision = {
             switch reference?.precision {
@@ -56,6 +72,7 @@ public enum ExperimentRunner {
             }
         }()
 
+        trace("\(id) \(policy.rawValue): start")
         var experiment = ExperimentId(
             id: id, kind: "coreml", title: title,
             computePolicy: policy, precision: precision
@@ -67,7 +84,8 @@ public enum ExperimentRunner {
         stages.generated = Stage(ok: !sourceHash.isEmpty,
                                  detail: source.lastPathComponent)
 
-        // Stage 2: compile.
+        trace("\(id) \(policy.rawValue): compile")
+                // Stage 2: compile.
         var modelURL = source
         do {
             let (prepared, ms) = try CoreMLRunner.prepare(source, into: nil)
@@ -84,7 +102,8 @@ public enum ExperimentRunner {
                           errors: errors, thermalStart: thermalStart)
         }
 
-        // Stage 3: load.
+        trace("\(id) \(policy.rawValue): load")
+                // Stage 3: load.
         let model: MLModel
         do {
             let started = DispatchTime.now().uptimeNanoseconds
@@ -103,11 +122,13 @@ public enum ExperimentRunner {
                           errors: errors, thermalStart: thermalStart)
         }
 
-        // Stage 4: the plan. Absent on old OS versions, which is not a failure.
+        trace("\(id) \(policy.rawValue): plan")
+                // Stage 4: the plan. Absent on old OS versions, which is not a failure.
         let plan = await CoreMLRunner.inspectPlan(modelURL: modelURL, policy: policy)
         stages.planBuilt = plan.map { Stage(ok: true, detail: "\($0.totalOperations) operations") }
 
-        // Stage 5: execute.
+        trace("\(id) \(policy.rawValue): execute")
+                // Stage 5: execute.
         var correctness: Correctness?
         do {
             let inputs = try makeInputs(model: model, reference: reference)

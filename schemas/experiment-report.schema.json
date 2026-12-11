@@ -42,7 +42,8 @@
       "additionalProperties": false,
       "required": ["id", "kind", "compute_policy"],
       "properties": {
-        "id": { "type": "string", "pattern": "^(M[0-9]{2}|MP[0-9]{2})$" },
+        "id": { "type": "string", "pattern": "^(M[0-9]{2}(-fp16|-int8|-s[0-9]+)?|MP[0-9]{2})$",
+        "description": "The artefact's own identifier: M01..M10, with a precision suffix for a quantised variant and a step suffix for a pipeline stage, or MP01.. for MPSGraph cases. The suffix is part of the identity: M08, M08-fp16 and M08-int8 are different models and must not be averaged together." },
         "kind": { "enum": ["coreml", "mpsgraph"] },
         "title": { "type": "string" },
         "model_sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },

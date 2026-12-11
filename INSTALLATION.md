@@ -131,6 +131,46 @@ rebuild to renew.
 off mid-build. Reconnect and rebuild; `xcodebuild` does not retry a destination
 that disappears.
 
+### Headless run
+
+Tapping a button cannot be reproduced by anyone else, and on a physical phone it
+cannot be observed from the host. Launch with an argument instead:
+
+```sh
+xcrun devicectl device process launch --device <UDID> \
+    com.nurssssky.SiriResearchLab -- -autoRun YES -iterations 20
+```
+
+The suite starts on its own, keeps the screen awake, stops at a thermal state of
+`serious`, and writes `Documents/siri-research.json` after every run, so a
+partial suite leaves behind exactly what it measured.
+
+Pass a value. `-autoRun` alone reads as false, because `NSArgumentDomain` parses
+`-key value` pairs and a bare flag takes the next token as its value.
+
+Add `-RESEARCH_TRACE YES` to print each stage as it completes; without it a
+stalled run is indistinguishable from a slow one.
+
+### Pull a report off the device
+
+```sh
+xcrun devicectl device copy from --device <UDID> \
+    --domain-type appDataContainer \
+    --domain-identifier com.nurssssky.SiriResearchLab \
+    --source Documents/siri-research.json \
+    --destination results/a14/coreml-a14.json
+```
+
+### Reinstalling keeps the old reports
+
+Reports append. After a re-install, the container still holds the previous run,
+so a "clean" 64-run suite produces 128 reports. Uninstall first when you want a
+clean record:
+
+```sh
+xcrun devicectl device uninstall app --device <UDID> com.nurssssky.SiriResearchLab
+```
+
 ### Running without signing, to check the code compiles
 
 ```sh

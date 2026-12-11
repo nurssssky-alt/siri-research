@@ -19,6 +19,8 @@ sys.path.insert(0, SCRIPTS)
 
 import analyze_inventory  # noqa: E402
 import ane_firmware_diff  # noqa: E402
+import compare_device_reports  # noqa: E402
+import validate_reports  # noqa: E402
 import ane_firmware_matrix  # noqa: E402
 import compare_models  # noqa: E402
 import e5_ir_compare  # noqa: E402
@@ -420,6 +422,125 @@ class FirmwareTests(unittest.TestCase):
         self.assertEqual(len(pairs), 1)
         self.assertEqual(pairs[0]["state"], "size differs")
         self.assertIsNone(pairs[0]["percent_differing"])
+
+
+class ReportValidationTests(unittest.TestCase):
+    """The report tooling, exercised on reports built here.
+
+    A validator that only ever sees well-formed input has not been shown to do
+    anything, so each test breaks one property deliberately.
+    """
+
+    def report(self, **overrides):
+        report = {
+            "schema_version": 1,
+            "report_id": "0F0F0F0F-0000-0000-0000-000000000000",
+            "generated_at": "2026-01-01T00:00:00Z",
+            "generator": {"name": "ResearchCore", "version": "1",
+                          "hardware_kind": "neural_engine_present"},
+            "device": {"model": "iPhone13,3", "soc": "A14", "os_name": "iOS",
+                       "os_version": "27.0.1", "os_build": "24A446",
+                       "architecture": "arm64", "memory_bytes": 5993496576,
+                       "processor_count": 6},
+            "experiment": {"id": "M01", "kind": "coreml", "title": "dense",
+                           "compute_policy": "cpuOnly", "precision": "fp32",
+                           "model_sha256": "a" * 64},
+            "runtime": {"status": "ok", "backend_verified": False,
+                        "thermal_state_at_start": "nominal",
+                        "thermal_state_at_end": "nominal",
+                        "low_power_mode": False},
+            "stages": {"generated": {"ok": True}, "compiled": {"ok": True},
+                       "loaded": {"ok": True}, "plan_built": {"ok": True},
+                       "executed": {"ok": True}},
+            "metrics": {"median_latency_ms": 1.5, "iterations": 20},
+        }
+        report.update(overrides)
+        return report
+
+    def problems(self, report):
+        schema = validate_reports.load_schema()
+        return (validate_reports.builtin_validate(report, schema)
+                + validate_reports.check_consistency(report)
+                + validate_reports.check_privacy(report))
+
+    def test_a_clean_report_passes(self) -> None:
+        self.assertEqual(self.problems(self.report()), [])
+
+    def test_variant_identifiers_are_valid(self) -> None:
+        # M08, M08-fp16 and M08-int8 are different artefacts. Collapsing them
+        # into one id made a comparison average three models together, so the
+        # suffix has to be legal in the schema and has to survive.
+        for identifier in ("M08", "M08-fp16", "M08-int8", "M10-s3", "MP01"):
+            experiment = dict(self.report()["experiment"], id=identifier)
+            self.assertEqual(self.problems(self.report(experiment=experiment)), [],
+                             identifier)
+
+    def test_a_status_of_ok_without_execution_is_caught(self) -> None:
+        report = self.report()
+        report["stages"] = dict(report["stages"], executed={"ok": False})
+        self.assertTrue(any("stages.executed" in p for p in self.problems(report)))
+
+    def test_plan_counts_must_add_up(self) -> None:
+        report = self.report()
+        report["compute_plan"] = {"total_operations": 5, "cpu": 2, "gpu": 1,
+                                  "neural_engine": 0, "unassigned": 0}
+        self.assertTrue(any("sum to" in p for p in self.problems(report)))
+
+    def test_a_zero_latency_is_rejected_as_a_missing_value(self) -> None:
+        report = self.report()
+        report["metrics"] = dict(report["metrics"], median_latency_ms=0)
+        self.assertTrue(any("must be omitted" in p for p in self.problems(report)))
+
+    def test_a_passing_verdict_needs_a_measurement(self) -> None:
+        report = self.report()
+        report["correctness"] = {"passed": True, "reference": "cpu_generated",
+                                 "max_abs_error": None}
+        self.assertTrue(any("max_abs_error" in p for p in self.problems(report)))
+
+    def test_identifiers_are_rejected(self) -> None:
+        report = self.report()
+        report["device"] = dict(report["device"], udid="00008101-000808263422001E")
+        self.assertTrue(any("forbidden key" in p for p in self.problems(report)))
+
+    def test_an_unknown_key_is_rejected(self) -> None:
+        report = self.report()
+        report["stages"] = dict(report["stages"], planBuilt={"ok": True})
+        self.assertTrue(any("unexpected key" in p for p in self.problems(report)))
+
+
+class DeviceReportComparisonTests(unittest.TestCase):
+    def test_a_pair_missing_on_one_side_is_missing_not_zero(self) -> None:
+        left = [{"experiment": {"id": "M01", "compute_policy": "cpuOnly"},
+                 "metrics": {"median_latency_ms": 1.0, "iterations": 20},
+                 "stages": {"executed": {"ok": True}}}]
+        found = compare_device_reports.finding(left, [])
+        self.assertEqual(found["status"], "missing")
+        self.assertEqual(found["missing_on"], "b")
+        self.assertNotIn("ratio_b_over_a", found)
+
+    def test_different_iteration_counts_are_not_compared(self) -> None:
+        left = [{"experiment": {"id": "M01", "compute_policy": "cpuOnly"},
+                 "metrics": {"median_latency_ms": 1.0, "iterations": 20},
+                 "stages": {"executed": {"ok": True}}}]
+        right = [{"experiment": {"id": "M01", "compute_policy": "cpuOnly"},
+                  "metrics": {"median_latency_ms": 2.0, "iterations": 5},
+                  "stages": {"executed": {"ok": True}}}]
+        # Different keys are different groups, so nothing is paired.
+        grouped_left = {"M01|cpuOnly|20": left}
+        grouped_right = {"M01|cpuOnly|5": right}
+        summary = compare_device_reports.summarise(grouped_left, grouped_right)
+        self.assertEqual(summary["compared"], 0)
+
+    def test_the_direction_of_a_ratio_is_stated(self) -> None:
+        left = [{"experiment": {"id": "M01", "compute_policy": "cpuOnly"},
+                 "metrics": {"median_latency_ms": 4.0, "iterations": 20},
+                 "stages": {"executed": {"ok": True}}}]
+        right = [{"experiment": {"id": "M01", "compute_policy": "cpuOnly"},
+                  "metrics": {"median_latency_ms": 1.0, "iterations": 20},
+                  "stages": {"executed": {"ok": True}}}]
+        found = compare_device_reports.finding(left, right)
+        self.assertIn("faster", found["reading"])
+        self.assertAlmostEqual(found["ratio_b_over_a"], 0.25)
 
 
 if __name__ == "__main__":

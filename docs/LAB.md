@@ -111,6 +111,22 @@ each case in its own child process and records the signal. That is why a suite
 of eight failures is still a useful result: it says the host cannot answer the
 question, in a way that can be checked.
 
+## What it found
+
+Two runs exist, and neither answers the original question.
+
+On the Intel host: 64 runs, all correct, no Neural Engine in any plan, which is
+the right answer for a machine that has none. On the iPhone 12 Pro (A14, iOS 27):
+also 64 runs, also all correct, also **no operation placed on the Neural Engine
+under any of the four policies**. Ten models, sixteen artefacts, four policies,
+and Core ML's planner never chose the Neural Engine once — it did not even list
+it as a supported device for twenty-one of the twenty-three operations observed.
+[`A14_RESULTS.md`](A14_RESULTS.md) sets out what that means and what it does not.
+
+The short version: a negative result about the models, not yet about the
+hardware. A model small enough to run in 30 microseconds does not give the
+planner a reason to move a tensor off the CPU, and this suite is full of them.
+
 ## Reading a report
 
 ```sh

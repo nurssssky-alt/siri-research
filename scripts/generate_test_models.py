@@ -569,15 +569,23 @@ def emit(model: Model, out_dir: Path, quiet=False, suffix: str = "") -> dict:
         "files": [],
     }
     examples = reference_payload(model)
-    reference = {
-        "schema_version": SCHEMA_VERSION,
-        "id": model.id,
-        "title": model.title,
-        "precision": model.precision,
-        "tolerance": model.tolerance,
-        "inputs": {k: as_json(v) for k, v in examples["inputs"].items()},
-        "outputs": {"output": as_json(examples["outputs"])},
-    }
+
+    def build_reference(identifier: str, precision: str) -> dict:
+        # The reference carries the variant's own identifier, not the family's.
+        # M08-fp16 and M08-int8 are different artefacts with different numerics,
+        # and a report that calls all three "M08" makes them impossible to tell
+        # apart — and lets a comparison average three models into one.
+        return {
+            "schema_version": SCHEMA_VERSION,
+            "id": identifier,
+            "title": model.title,
+            "precision": precision,
+            "tolerance": model.tolerance,
+            "inputs": {k: as_json(v) for k, v in examples["inputs"].items()},
+            "outputs": {"output": as_json(examples["outputs"])},
+        }
+
+    reference = build_reference(f"{model.id}{suffix}", model.precision)
     ref_path = out_dir / f"{model.id}{suffix}.reference.json"
     ref_path.write_text(json.dumps(reference, indent=1))
 
@@ -589,15 +597,16 @@ def emit(model: Model, out_dir: Path, quiet=False, suffix: str = "") -> dict:
         if variant == "fp16":
             p = convert(model, out_dir, ct.precision.FLOAT16, "-fp16")
             record["files"].append({"path": p.name, "sha256": sha256_path(p), "precision": "fp16"})
-            # The variant is the same graph at a lower precision, so it is
-            # checked against the same reference, with the same tolerance.
+            # The variant is the same graph at a lower precision, so the
+            # numbers are checked against the same reference, with the same
+            # tolerance. Only the identifier and the stated precision differ.
             (out_dir / f"{model.id}-fp16.reference.json").write_text(
-                json.dumps(reference, indent=1))
+                json.dumps(build_reference(f"{model.id}-fp16", "fp16"), indent=1))
         elif variant == "int8":
             p = quantize_int8(package)
             record["files"].append({"path": p.name, "sha256": sha256_path(p), "precision": "int8"})
             (out_dir / f"{model.id}-int8.reference.json").write_text(
-                json.dumps(reference, indent=1))
+                json.dumps(build_reference(f"{model.id}-int8", "int8"), indent=1))
 
     record["reference"] = ref_path.name
     if not quiet:

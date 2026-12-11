@@ -25,8 +25,14 @@ because this host's Metal driver does not implement the graphs. Those files are
 committed because a documented failure is evidence — it is the reason no A14
 number can be compared against this machine.
 
-`a14/` is where the iPhone 12 Pro run belongs. It stays absent until the app has
-actually run there: an empty folder would be a claim with nothing behind it.
+`a14/coreml-a14.json` is the iPhone 12 Pro run: 64 reports from one clean suite,
+all executed, all numerically correct, and no operation placed on the Neural
+Engine under any policy. Read `docs/A14_RESULTS.md` before quoting a number from
+it — the latency figures are below the measurement floor.
+
+`m1/` does not exist, and will not until someone runs the protocol in
+`docs/M1_CONTRIBUTION.md`. An empty folder would be a claim with nothing behind
+it.
 
 `specialization/` holds only container names, platform names, sizes, short
 hashes, 16-byte graph headers and the compiler command line Apple recorded

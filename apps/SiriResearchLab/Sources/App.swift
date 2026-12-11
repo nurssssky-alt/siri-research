@@ -71,6 +71,13 @@ struct RootView: View {
             }
             .background(Theme.canvas)
         }
+        .task {
+            // Headless entry point; see ExperimentStore.autoRun.
+            if store.autoRun && !store.running {
+                store.section = .coreML
+                store.runAllPolicies()
+            }
+        }
     }
 }
 

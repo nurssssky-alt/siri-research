@@ -152,11 +152,12 @@ State of the instrument, honestly:
   `process terminated by signal 6` in `results/intel/mps-host.json`. That is not
   a working GPU path; it is a documented dead end, and no timing from it should
   be quoted.
-- The app builds for both iOS and macOS and launches on the host. It has **not**
-  run on the iPhone 12 Pro: at the last attempt `xcrun devicectl` reported the
-  device as `unavailable` with no USB transport and no Wi-Fi tunnel. Nothing has
-  been recorded into `results/a14/`, and nothing will be until it actually runs
-  there.
+- The app builds for both iOS and macOS, has been signed, installed and run on
+  the iPhone 12 Pro, and `results/a14/coreml-a14.json` holds what it produced:
+  64 reports, all executed, all numerically correct, **zero operations placed on
+  the Neural Engine under any policy**. Read
+  [`A14_RESULTS.md`](A14_RESULTS.md) before quoting any of it, because the
+  interesting part is why the plan refused.
 - **No M1 measurements exist.** [`M1_CONTRIBUTION.md`](M1_CONTRIBUTION.md) is the
   protocol for producing them.
 
@@ -170,18 +171,26 @@ consistent evidence, not proof — see [`LIMITATIONS.md`](LIMITATIONS.md) §1.
 
 ### The immediate next steps, in order
 
-1. Get the iPhone 12 Pro reachable: a cable, or Wi-Fi sync with the phone
-   unlocked. `xcrun devicectl list devices` must report a transport before
-   anything else is worth attempting.
-2. Sign and install the app (`INSTALLATION.md` has the exact commands), trust
-   the developer certificate on the device, and run *Run all policies* at 20
-   iterations.
-3. Pull the export into `results/a14/`, then run
-   `scripts/validate_reports.py results/a14` and
-   `scripts/compare_device_reports.py results/a14 results/intel`.
-4. Recruit the M1 run described in [`M1_CONTRIBUTION.md`](M1_CONTRIBUTION.md).
-   Until that exists, the A14-versus-M1 question has no data on one side, and
-   the comparison script says `missing` instead of inventing a number.
+1. **Build a model big enough that the planner has to choose.** The A14 run
+   placed nothing on the Neural Engine, and the most likely reason is that the
+   shapes are microseconds of work. Regenerate `M05`/`M07` at ten times the
+   width and re-run: if the plan still refuses, the explanation is not cost, and
+   the next candidates are the conversion target, the runtime compile path and
+   the OS version. This is the single highest-value experiment available.
+2. **Compare runtime-compiled against AOT-compiled.** `MLModel.compileModel` on
+   device is not the same path as `coremlcompiler` ahead of time, and
+   [`CROSS_DEVICE.md`](CROSS_DEVICE.md) already shows the compiler making
+   different choices. If an AOT package is planned onto the Neural Engine and a
+   runtime-compiled one is not, that is a finding about Core ML, not about the
+   A14.
+3. **Recruit the M1 run** described in
+   [`M1_CONTRIBUTION.md`](M1_CONTRIBUTION.md). Until that exists, the
+   A14-versus-M1 question has no data on one side, and the comparison script
+   says `missing` instead of inventing a number.
+4. Treat the 27–97 µs latencies as below the measurement floor. They are
+   recorded, they are correct arithmetic, and they are not a policy comparison:
+   the median sample-to-sample spread is 24 %. Any latency claim needs a model
+   that runs for milliseconds.
 
 ### A path to verifying execution, if it is ever wanted
 
