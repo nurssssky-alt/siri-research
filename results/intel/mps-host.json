@@ -1,0 +1,322 @@
+[
+  {
+    "device" : {
+      "architecture" : "x86_64",
+      "memory_bytes" : 34359738368,
+      "model" : "MacPro7,1",
+      "os_build" : "25G241",
+      "os_name" : "macOS",
+      "os_version" : "26.7.1",
+      "processor_count" : 12,
+      "soc" : "Intel"
+    },
+    "errors" : [
+      {
+        "message" : "process terminated by signal 6",
+        "stage" : "executed"
+      }
+    ],
+    "experiment" : {
+      "compute_policy" : "mpsGraphDevice",
+      "id" : "MP01",
+      "kind" : "mpsgraph",
+      "title" : "matmul"
+    },
+    "generated_at" : "2026-12-11T11:24:44Z",
+    "generator" : {
+      "hardware_kind" : "neural_engine_absent",
+      "name" : "ResearchCore",
+      "version" : "1"
+    },
+    "notes" : "isolated child process; MPSGraph aborts are not catchable in-process",
+    "report_id" : "A861B3AD-4624-431E-9536-0840D87DB813",
+    "runtime" : {
+      "backend_evidence" : "graph runtime aborted the process",
+      "backend_verified" : false,
+      "status" : "failed",
+      "thermal_state_at_end" : "nominal",
+      "thermal_state_at_start" : "nominal"
+    },
+    "schema_version" : 1
+  },
+  {
+    "device" : {
+      "architecture" : "x86_64",
+      "memory_bytes" : 34359738368,
+      "model" : "MacPro7,1",
+      "os_build" : "25G241",
+      "os_name" : "macOS",
+      "os_version" : "26.7.1",
+      "processor_count" : 12,
+      "soc" : "Intel"
+    },
+    "errors" : [
+      {
+        "message" : "process terminated by signal 6",
+        "stage" : "executed"
+      }
+    ],
+    "experiment" : {
+      "compute_policy" : "mpsGraphDevice",
+      "id" : "MP02",
+      "kind" : "mpsgraph",
+      "title" : "batched_matmul"
+    },
+    "generated_at" : "2026-12-11T11:25:30Z",
+    "generator" : {
+      "hardware_kind" : "neural_engine_absent",
+      "name" : "ResearchCore",
+      "version" : "1"
+    },
+    "notes" : "isolated child process; MPSGraph aborts are not catchable in-process",
+    "report_id" : "A258765B-8AB3-4939-A459-293CF5B5D2FE",
+    "runtime" : {
+      "backend_evidence" : "graph runtime aborted the process",
+      "backend_verified" : false,
+      "status" : "failed",
+      "thermal_state_at_end" : "nominal",
+      "thermal_state_at_start" : "nominal"
+    },
+    "schema_version" : 1
+  },
+  {
+    "device" : {
+      "architecture" : "x86_64",
+      "memory_bytes" : 34359738368,
+      "model" : "MacPro7,1",
+      "os_build" : "25G241",
+      "os_name" : "macOS",
+      "os_version" : "26.7.1",
+      "processor_count" : 12,
+      "soc" : "Intel"
+    },
+    "errors" : [
+      {
+        "message" : "process terminated by signal 6",
+        "stage" : "executed"
+      }
+    ],
+    "experiment" : {
+      "compute_policy" : "mpsGraphDevice",
+      "id" : "MP03",
+      "kind" : "mpsgraph",
+      "title" : "softmax"
+    },
+    "generated_at" : "2026-12-11T11:25:32Z",
+    "generator" : {
+      "hardware_kind" : "neural_engine_absent",
+      "name" : "ResearchCore",
+      "version" : "1"
+    },
+    "notes" : "isolated child process; MPSGraph aborts are not catchable in-process",
+    "report_id" : "BBEDDFD3-9094-4591-829A-393AF5EF37E2",
+    "runtime" : {
+      "backend_evidence" : "graph runtime aborted the process",
+      "backend_verified" : false,
+      "status" : "failed",
+      "thermal_state_at_end" : "nominal",
+      "thermal_state_at_start" : "nominal"
+    },
+    "schema_version" : 1
+  },
+  {
+    "device" : {
+      "architecture" : "x86_64",
+      "memory_bytes" : 34359738368,
+      "model" : "MacPro7,1",
+      "os_build" : "25G241",
+      "os_name" : "macOS",
+      "os_version" : "26.7.1",
+      "processor_count" : 12,
+      "soc" : "Intel"
+    },
+    "errors" : [
+      {
+        "message" : "process terminated by signal 6",
+        "stage" : "executed"
+      }
+    ],
+    "experiment" : {
+      "compute_policy" : "mpsGraphDevice",
+      "id" : "MP04",
+      "kind" : "mpsgraph",
+      "title" : "layer_norm"
+    },
+    "generated_at" : "2026-12-11T11:25:34Z",
+    "generator" : {
+      "hardware_kind" : "neural_engine_absent",
+      "name" : "ResearchCore",
+      "version" : "1"
+    },
+    "notes" : "isolated child process; MPSGraph aborts are not catchable in-process",
+    "report_id" : "60C1FAFD-BDAB-4C22-A7ED-9A8F96A58663",
+    "runtime" : {
+      "backend_evidence" : "graph runtime aborted the process",
+      "backend_verified" : false,
+      "status" : "failed",
+      "thermal_state_at_end" : "nominal",
+      "thermal_state_at_start" : "nominal"
+    },
+    "schema_version" : 1
+  },
+  {
+    "device" : {
+      "architecture" : "x86_64",
+      "memory_bytes" : 34359738368,
+      "model" : "MacPro7,1",
+      "os_build" : "25G241",
+      "os_name" : "macOS",
+      "os_version" : "26.7.1",
+      "processor_count" : 12,
+      "soc" : "Intel"
+    },
+    "errors" : [
+      {
+        "message" : "process terminated by signal 6",
+        "stage" : "executed"
+      }
+    ],
+    "experiment" : {
+      "compute_policy" : "mpsGraphDevice",
+      "id" : "MP05",
+      "kind" : "mpsgraph",
+      "title" : "rms_norm"
+    },
+    "generated_at" : "2026-12-11T11:25:35Z",
+    "generator" : {
+      "hardware_kind" : "neural_engine_absent",
+      "name" : "ResearchCore",
+      "version" : "1"
+    },
+    "notes" : "isolated child process; MPSGraph aborts are not catchable in-process",
+    "report_id" : "E1DDDA67-7A64-4E23-B1C4-B31DAA544D82",
+    "runtime" : {
+      "backend_evidence" : "graph runtime aborted the process",
+      "backend_verified" : false,
+      "status" : "failed",
+      "thermal_state_at_end" : "nominal",
+      "thermal_state_at_start" : "nominal"
+    },
+    "schema_version" : 1
+  },
+  {
+    "device" : {
+      "architecture" : "x86_64",
+      "memory_bytes" : 34359738368,
+      "model" : "MacPro7,1",
+      "os_build" : "25G241",
+      "os_name" : "macOS",
+      "os_version" : "26.7.1",
+      "processor_count" : 12,
+      "soc" : "Intel"
+    },
+    "errors" : [
+      {
+        "message" : "process terminated by signal 6",
+        "stage" : "executed"
+      }
+    ],
+    "experiment" : {
+      "compute_policy" : "mpsGraphDevice",
+      "id" : "MP06",
+      "kind" : "mpsgraph",
+      "title" : "attention"
+    },
+    "generated_at" : "2026-12-11T11:25:36Z",
+    "generator" : {
+      "hardware_kind" : "neural_engine_absent",
+      "name" : "ResearchCore",
+      "version" : "1"
+    },
+    "notes" : "isolated child process; MPSGraph aborts are not catchable in-process",
+    "report_id" : "8BC41E2D-FA13-43EE-96B0-D7B2A16D50B1",
+    "runtime" : {
+      "backend_evidence" : "graph runtime aborted the process",
+      "backend_verified" : false,
+      "status" : "failed",
+      "thermal_state_at_end" : "nominal",
+      "thermal_state_at_start" : "nominal"
+    },
+    "schema_version" : 1
+  },
+  {
+    "device" : {
+      "architecture" : "x86_64",
+      "memory_bytes" : 34359738368,
+      "model" : "MacPro7,1",
+      "os_build" : "25G241",
+      "os_name" : "macOS",
+      "os_version" : "26.7.1",
+      "processor_count" : 12,
+      "soc" : "Intel"
+    },
+    "errors" : [
+      {
+        "message" : "process terminated by signal 6",
+        "stage" : "executed"
+      }
+    ],
+    "experiment" : {
+      "compute_policy" : "mpsGraphDevice",
+      "id" : "MP07",
+      "kind" : "mpsgraph",
+      "title" : "reshape_broadcast"
+    },
+    "generated_at" : "2026-12-11T11:25:37Z",
+    "generator" : {
+      "hardware_kind" : "neural_engine_absent",
+      "name" : "ResearchCore",
+      "version" : "1"
+    },
+    "notes" : "isolated child process; MPSGraph aborts are not catchable in-process",
+    "report_id" : "EAE0E1AD-E90D-4ED8-B2E9-C58B75AD0205",
+    "runtime" : {
+      "backend_evidence" : "graph runtime aborted the process",
+      "backend_verified" : false,
+      "status" : "failed",
+      "thermal_state_at_end" : "nominal",
+      "thermal_state_at_start" : "nominal"
+    },
+    "schema_version" : 1
+  },
+  {
+    "device" : {
+      "architecture" : "x86_64",
+      "memory_bytes" : 34359738368,
+      "model" : "MacPro7,1",
+      "os_build" : "25G241",
+      "os_name" : "macOS",
+      "os_version" : "26.7.1",
+      "processor_count" : 12,
+      "soc" : "Intel"
+    },
+    "errors" : [
+      {
+        "message" : "process terminated by signal 6",
+        "stage" : "executed"
+      }
+    ],
+    "experiment" : {
+      "compute_policy" : "mpsGraphDevice",
+      "id" : "MP08",
+      "kind" : "mpsgraph",
+      "title" : "fp16_arithmetic"
+    },
+    "generated_at" : "2026-12-11T11:25:39Z",
+    "generator" : {
+      "hardware_kind" : "neural_engine_absent",
+      "name" : "ResearchCore",
+      "version" : "1"
+    },
+    "notes" : "isolated child process; MPSGraph aborts are not catchable in-process",
+    "report_id" : "CDC02F3B-4847-4337-AED0-12C3417138EC",
+    "runtime" : {
+      "backend_evidence" : "graph runtime aborted the process",
+      "backend_verified" : false,
+      "status" : "failed",
+      "thermal_state_at_end" : "nominal",
+      "thermal_state_at_start" : "nominal"
+    },
+    "schema_version" : 1
+  }
+]

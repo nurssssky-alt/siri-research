@@ -128,3 +128,67 @@ but strictly weaker: the firmware comparison
   `_ANEVirtualPlatformClient requestWithVirtualANEModel:`. If a VM can be given
   a paravirtualised ANE, a runner *could* exercise the ANE path - but that
   requires a host that exposes it, which hosted runners do not document.
+
+## Stage 3: the lab that produces the measurements
+
+The two experiments above need an instrument that did not exist in this
+repository. `packages/ResearchCore` and `apps/SiriResearchLab` are that
+instrument: a Swift package with a `researchctl` CLI and a SwiftUI app that runs
+ten generated models under four Core ML compute policies, reads
+`MLComputePlan` for each, times executions and checks outputs against numpy
+references. See [`LAB.md`](LAB.md) for what it does and
+[`BENCHMARK_PROTOCOL.md`](BENCHMARK_PROTOCOL.md) for the conditions a run must
+satisfy to count.
+
+State of the instrument, honestly:
+
+- The package builds and its 34 tests pass. It has been run on the Intel host
+  in this repository: **64 reports, all executed, all 64 passing their
+  correctness comparison against the reference, and zero operations placed on
+  any Neural Engine** — which is the correct result for a part that has none. Those reports
+  are in `results/intel/coreml-host.json`.
+- The MPSGraph suite runs each of its eight cases in a child process because this
+  host's Metal driver aborts on `mps.placeholder`. All eight are recorded as
+  `process terminated by signal 6` in `results/intel/mps-host.json`. That is not
+  a working GPU path; it is a documented dead end, and no timing from it should
+  be quoted.
+- The app builds for both iOS and macOS and launches on the host. It has **not**
+  run on the iPhone 12 Pro: at the last attempt `xcrun devicectl` reported the
+  device as `unavailable` with no USB transport and no Wi-Fi tunnel. Nothing has
+  been recorded into `results/a14/`, and nothing will be until it actually runs
+  there.
+- **No M1 measurements exist.** [`M1_CONTRIBUTION.md`](M1_CONTRIBUTION.md) is the
+  protocol for producing them.
+
+### What the instrument still cannot do
+
+`MLComputePlan` reports placement, not execution. Every report sets
+`runtime.backend_verified` to `false`, because no profiler is involved and no
+public API states which unit executed a given operation. A plan that assigns
+operations to the Neural Engine plus a latency that only makes sense there is
+consistent evidence, not proof — see [`LIMITATIONS.md`](LIMITATIONS.md) §1.
+
+### The immediate next steps, in order
+
+1. Get the iPhone 12 Pro reachable: a cable, or Wi-Fi sync with the phone
+   unlocked. `xcrun devicectl list devices` must report a transport before
+   anything else is worth attempting.
+2. Sign and install the app (`INSTALLATION.md` has the exact commands), trust
+   the developer certificate on the device, and run *Run all policies* at 20
+   iterations.
+3. Pull the export into `results/a14/`, then run
+   `scripts/validate_reports.py results/a14` and
+   `scripts/compare_device_reports.py results/a14 results/intel`.
+4. Recruit the M1 run described in [`M1_CONTRIBUTION.md`](M1_CONTRIBUTION.md).
+   Until that exists, the A14-versus-M1 question has no data on one side, and
+   the comparison script says `missing` instead of inventing a number.
+
+### A path to verifying execution, if it is ever wanted
+
+The only way to turn placement into proof on a stock device is a hardware
+counter or a trace, and neither is public. The nearest legitimate substitute is
+a latency argument strong enough to exclude the CPU: run the same graph under
+`cpuOnly` and `cpuAndNeuralEngine`, and show that the second is faster than the
+CPU can plausibly be for that shape. That is an inference and would be recorded
+as one — it does not set `backend_verified`, and it should not be described as
+having done so.

@@ -1,21 +1,32 @@
 # Collected artefacts
 
-This directory is where the scripts write their output. Everything except this
-file, `specialization/`, `platforms/`, `ir-compare/` and `xplat/` is
-git-ignored: the artefacts describe a specific
-machine, and some of them can contain hostnames or user paths. CI uploads them
-as a build artefact instead, after `scripts/sanitize_results.py` has run.
+This directory is where the scripts write their output. Most of it is
+git-ignored: an artefact that describes one machine can carry a hostname or a
+user path, so CI uploads that kind as a build artefact after
+`scripts/sanitize_results.py` has run.
 
-Four directories are committed on purpose: `specialization/`, `platforms/`,
-`ir-compare/` and `xplat/`. Together they hold container names, platform names,
-sizes, short hashes, 16-byte graph headers, compiler stage names, per-operation
-compute-device assignments and timings — no weights, no user path, no device or
-account identifier.
+Six directories are committed on purpose: `specialization/`, `platforms/`,
+`ir-compare/`, `xplat/` and the two experiment folders `intel/` and `a14/`.
+Together they hold container names, platform names, sizes, short hashes,
+16-byte graph headers, compiler stage names, per-operation compute-device
+assignments and timings — no weights, no user path, no device or account
+identifier. The experiment folders hold reports in the format described by
+[`schemas/experiment-report.schema.json`](../schemas/experiment-report.schema.json),
+which has no field for an identifier in the first place.
 
 `firmware/` is deliberately **not** committed: it would only contain hashes and
 byte counts of Apple-signed firmware, which is redundant with the table in
 [`docs/ANE_FIRMWARE.md`](../docs/ANE_FIRMWARE.md), and the manifest names local
 files.
+
+`intel/` holds what the Intel host actually produced: Core ML runs with no
+Neural Engine in any plan, and the MPSGraph suite where every case aborts
+because this host's Metal driver does not implement the graphs. Those files are
+committed because a documented failure is evidence — it is the reason no A14
+number can be compared against this machine.
+
+`a14/` is where the iPhone 12 Pro run belongs. It stays absent until the app has
+actually run there: an empty folder would be a claim with nothing behind it.
 
 `specialization/` holds only container names, platform names, sizes, short
 hashes, 16-byte graph headers and the compiler command line Apple recorded
